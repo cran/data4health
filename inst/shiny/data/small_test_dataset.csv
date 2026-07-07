@@ -1,0 +1,1001 @@
+"id","sexo","edad","enfermedad","DT_SIN_PRI","provincia","pac_hos"
+1,"male",0,"discarded",2024-01-30,"Arendelle",NA
+2,"mujer",43,"severe dengue",2024-06-15,"Zootopia",NA
+3,"mujer",38,"discarded",2024-03-27,"Radiator Springs",NA
+4,"M",65,"discarded",2024-02-12,"Zootopia","Hospital B"
+5,"male",25,"discarded",2024-05-21,"Agrabah",NA
+6,"F",58,"discarded",2024-06-11,"San Fransokyo ",NA
+7,"mujer",43,"dengue",2024-04-16,"Monstropolis","Hospital A"
+8,"M",2,"severe dengue",2024-01-31,"Atlantica",NA
+9,"mujer",82,"severe dengue",2024-02-07,"Zootopia",NA
+10,"mujer",31,"dengue",2024-05-09,"Radiator Springs",NA
+11,"female",85,"discarded",2024-06-02,"San Fransokyo ","Hospital B"
+12,"male",73,"severe dengue",2024-02-14,"Radiator Springs",NA
+13,"female",8,"dengue with warning signs",2024-05-06,"Monstropolis",NA
+14,"male",12,"severe dengue",2024-04-26,"San Fransokyo ",NA
+15,"female",1,"dengue",2024-01-12,"Arendelle",NA
+16,"male",35,"severe dengue",2024-03-19,"Zootopia","Hospital A"
+17,"M",2,"severe dengue",2024-04-14,"Atlantica",NA
+18,"female",8,"severe dengue",2024-03-16,"Radiator Springs",NA
+19,"M",78,"severe dengue",2024-04-07,"Monstropolis",NA
+20,"male",61,"dengue with warning signs",2024-01-16,"Monstropolis",NA
+21,"male",87,"dengue",2024-01-12,"Agrabah",NA
+22,"female",59,"discarded",2024-06-18,"Zootopia",NA
+23,"F",66,"dengue with warning signs",2024-05-25,"Monstropolis",NA
+24,"F",54,"dengue with warning signs",2024-01-07,"Atlantica",NA
+25,"mujer",57,"discarded",2024-02-15,"Zootopia","Hospital A"
+26,"female",86,"discarded",2024-05-12,"Agrabah",NA
+27,"F",3,"dengue",2024-02-19,"Motunui",NA
+28,"mujer",22,"dengue",2024-03-07,"Motunui",NA
+29,"female",82,"dengue",2024-01-17,"Monstropolis","Hospital A"
+30,"mujer",82,"dengue",2024-05-24,"Monstropolis",NA
+31,"F",5,"severe dengue",2024-03-11,"Agrabah",NA
+32,"M",32,"dengue with warning signs",2024-01-03,"Motunui","Hospital B"
+33,"female",11,"severe dengue",2024-02-24,"San Fransokyo ",NA
+34,"mujer",20,"dengue",2024-06-27,"Motunui",NA
+35,"female",22,"dengue with warning signs",2024-06-21,"Atlantica",NA
+36,"F",33,"dengue with warning signs",2024-02-03,"Monstropolis",NA
+37,"male",4,"severe dengue",2024-06-19,"Arendelle",NA
+38,"male",75,"dengue",2024-01-31,"Monstropolis",NA
+39,"M",44,"dengue",2024-06-13,"Zootopia","Hospital A"
+40,"male",83,"dengue",2024-02-05,"Motunui",NA
+41,"male",68,"dengue",2024-01-22,"Radiator Springs",NA
+42,"male",55,"dengue",2024-05-17,"Radiator Springs","Hospital B"
+43,"mujer",68,"dengue with warning signs",2024-05-14,"Arendelle",NA
+44,"female",62,"severe dengue",2024-03-17,"Arendelle",NA
+45,"male",85,"dengue",2024-03-11,"Agrabah",NA
+46,"mujer",25,"discarded",2024-03-05,"Agrabah","Hospital B"
+47,"female",23,"severe dengue",2024-03-15,"Arendelle",NA
+48,"M",73,"discarded",2024-03-06,"Atlantica","Hospital A"
+49,"male",86,"discarded",2024-03-15,"San Fransokyo ",NA
+50,"female",79,"dengue with warning signs",2024-05-16,"San Fransokyo ","Hospital A"
+51,"mujer",21,"dengue",2024-02-16,"Monstropolis",NA
+52,"M",66,"discarded",2024-06-26,"Agrabah",NA
+53,"male",61,"discarded",2024-06-01,"Monstropolis",NA
+54,"M",20,"severe dengue",2024-05-18,"Radiator Springs",NA
+55,"female",4,"discarded",2024-03-11,"Monstropolis",NA
+56,"M",58,"severe dengue",2024-02-11,"Atlantica",NA
+57,"M",70,"discarded",2024-05-22,"San Fransokyo ",NA
+58,"mujer",20,"dengue with warning signs",2024-06-17,"Motunui","Hospital B"
+59,"female",27,"dengue",2024-04-04,"Zootopia",NA
+60,"female",71,"severe dengue",2024-02-17,"Radiator Springs",NA
+61,"mujer",65,"discarded",2024-04-26,"Agrabah",NA
+62,"M",69,"severe dengue",2024-02-04,"Monstropolis","Hospital A"
+63,"male",10,"dengue",2024-01-26,"Atlantica",NA
+64,"mujer",4,"dengue",2024-06-18,"Agrabah",NA
+65,"M",61,"dengue with warning signs",2024-02-25,"San Fransokyo ",NA
+66,"female",19,"severe dengue",2024-02-25,"Motunui",NA
+67,"male",66,"dengue with warning signs",2024-03-24,"Zootopia",NA
+68,"mujer",22,"dengue",2024-06-04,"Motunui","Hospital B"
+69,"female",46,"dengue",2024-02-22,"Atlantica",NA
+70,"mujer",5,"discarded",2024-03-14,"Monstropolis",NA
+71,"male",38,"discarded",2024-01-28,"Zootopia",NA
+72,"mujer",82,"severe dengue",2024-01-10,"Zootopia",NA
+73,"F",19,"dengue with warning signs",2024-02-24,"Arendelle","Hospital B"
+74,"female",87,"dengue",2024-02-28,"Atlantica",NA
+75,"male",55,"severe dengue",2024-05-23,"Monstropolis",NA
+76,"F",48,"dengue",2024-01-29,"San Fransokyo ",NA
+77,"mujer",18,"discarded",2024-05-14,"Monstropolis",NA
+78,"M",38,"dengue",2024-06-07,"Atlantica",NA
+79,"male",4,"dengue with warning signs",2024-05-29,"Atlantica",NA
+80,"M",1,"dengue",2024-04-17,"Atlantica",NA
+81,"F",41,"dengue",2024-01-24,"Monstropolis",NA
+82,"female",53,"dengue with warning signs",2024-05-20,"San Fransokyo ",NA
+83,"M",70,"dengue",2024-02-29,"Motunui",NA
+84,"F",10,"dengue",2024-06-04,"Agrabah","Hospital B"
+85,"M",83,"discarded",2024-05-01,"Agrabah",NA
+86,"F",63,"dengue",2024-03-31,"San Fransokyo ",NA
+87,"female",75,"severe dengue",2024-03-02,"Arendelle",NA
+88,"mujer",9,"dengue",2024-03-22,"Zootopia",NA
+89,"female",51,"dengue",2024-06-23,"Arendelle",NA
+90,"male",65,"discarded",2024-03-19,"Radiator Springs","Hospital B"
+91,"M",8,"dengue",2024-03-06,"Agrabah",NA
+92,"M",31,"dengue",2024-02-23,"Monstropolis",NA
+93,"F",45,"dengue",2024-01-19,"Arendelle",NA
+94,"female",57,"discarded",2024-06-13,"Zootopia",NA
+95,"female",46,"dengue with warning signs",2024-02-09,"Arendelle",NA
+96,"male",17,"discarded",2024-06-03,"Radiator Springs",NA
+97,"F",23,"dengue with warning signs",2024-04-08,"Radiator Springs",NA
+98,"mujer",86,"dengue with warning signs",2024-05-13,"Motunui",NA
+99,"M",40,"discarded",2024-02-25,"Radiator Springs",NA
+100,"M",35,"severe dengue",2024-03-04,"Monstropolis",NA
+101,"mujer",32,"discarded",2024-01-11,"Atlantica",NA
+102,"mujer",7,"severe dengue",2024-03-11,"Arendelle",NA
+103,"female",82,"dengue with warning signs",2024-05-18,"Monstropolis",NA
+104,"M",84,"discarded",2024-05-07,"San Fransokyo ",NA
+105,"F",33,"discarded",2024-02-08,"Atlantica",NA
+106,"mujer",7,"dengue",2024-03-26,"Arendelle",NA
+107,"M",58,"dengue",2024-05-08,"Agrabah",NA
+108,"female",88,"dengue with warning signs",2024-01-29,"Radiator Springs",NA
+109,"female",89,"discarded",2024-01-16,"Motunui",NA
+110,"male",18,"dengue",2024-05-09,"Zootopia",NA
+111,"mujer",20,"discarded",2024-05-04,"Zootopia",NA
+112,"male",22,"severe dengue",2024-02-23,"Agrabah",NA
+113,"F",30,"severe dengue",2024-04-10,"Motunui",NA
+114,"F",53,"severe dengue",2024-03-01,"Zootopia",NA
+115,"male",72,"dengue with warning signs",2024-06-15,"Agrabah",NA
+116,"F",34,"dengue",2024-01-08,"Monstropolis",NA
+117,"F",20,"dengue with warning signs",2024-01-09,"Zootopia","Hospital A"
+118,"mujer",71,"severe dengue",2024-06-05,"Agrabah","Hospital A"
+119,"F",79,"dengue",2024-04-12,"Zootopia",NA
+120,"F",7,"discarded",2024-02-18,"Agrabah",NA
+121,"female",52,"discarded",2024-05-23,"Arendelle","Hospital B"
+122,"mujer",59,"severe dengue",2024-06-15,"Radiator Springs",NA
+123,"male",47,"severe dengue",2024-04-18,"San Fransokyo ",NA
+124,"mujer",88,"dengue",2024-01-30,"Atlantica",NA
+125,"mujer",32,"discarded",2024-02-28,"Monstropolis",NA
+126,"F",74,"dengue with warning signs",2024-05-06,"Atlantica","Hospital A"
+127,"mujer",16,"dengue",2024-02-23,"Monstropolis",NA
+128,"mujer",37,"dengue",2024-06-26,"Atlantica",NA
+129,"F",44,"dengue",2024-03-02,"Monstropolis",NA
+130,"female",31,"dengue with warning signs",2024-02-15,"San Fransokyo ",NA
+131,"M",40,"dengue",2024-06-03,"San Fransokyo ",NA
+132,"male",63,"dengue with warning signs",2024-01-28,"Arendelle",NA
+133,"F",53,"dengue",2024-02-10,"Zootopia",NA
+134,"F",80,"discarded",2024-06-08,"Atlantica",NA
+135,"M",36,"discarded",2024-06-14,"Atlantica",NA
+136,"female",16,"discarded",2024-03-03,"Arendelle",NA
+137,"mujer",79,"dengue",2024-03-10,"Atlantica",NA
+138,"male",45,"dengue with warning signs",2024-05-05,"Atlantica","Hospital A"
+139,"F",9,"discarded",2024-02-25,"Monstropolis",NA
+140,"female",65,"severe dengue",2024-06-16,"Monstropolis",NA
+141,"M",84,"severe dengue",2024-02-13,"Motunui",NA
+142,"mujer",10,"discarded",2024-05-30,"Motunui",NA
+143,"mujer",72,"severe dengue",2024-05-15,"Zootopia","Hospital B"
+144,"male",46,"severe dengue",2024-03-10,"San Fransokyo ",NA
+145,"F",47,"dengue",2024-01-14,"Atlantica",NA
+146,"M",17,"discarded",2024-01-17,"Zootopia","Hospital B"
+147,"male",72,"severe dengue",2024-03-07,"Monstropolis",NA
+148,"male",74,"dengue with warning signs",2024-03-06,"Arendelle",NA
+149,"F",52,"dengue with warning signs",2024-01-29,"San Fransokyo ",NA
+150,"male",6,"discarded",2024-02-17,"San Fransokyo ",NA
+151,"female",78,"dengue",2024-04-26,"Atlantica",NA
+152,"female",67,"dengue",2024-03-24,"Atlantica",NA
+153,"female",57,"severe dengue",2024-03-09,"Arendelle",NA
+154,"mujer",86,"severe dengue",2024-02-26,"Arendelle",NA
+155,"F",41,"dengue with warning signs",2024-03-08,"Agrabah",NA
+156,"F",10,"dengue with warning signs",2024-03-16,"Arendelle",NA
+157,"male",60,"dengue with warning signs",2024-02-21,"Monstropolis","Hospital B"
+158,"F",19,"severe dengue",2024-06-27,"Atlantica",NA
+159,"female",87,"severe dengue",2024-05-12,"Radiator Springs","Hospital B"
+160,"male",36,"dengue with warning signs",2024-03-18,"Radiator Springs",NA
+161,"female",26,"discarded",2024-03-24,"Agrabah",NA
+162,"female",1,"discarded",2024-03-18,"Motunui",NA
+163,"F",58,"severe dengue",2024-06-22,"Agrabah","Hospital B"
+164,"male",58,"dengue with warning signs",2024-02-08,"Zootopia","Hospital A"
+165,"male",30,"dengue",2024-05-29,"Motunui",NA
+166,"M",21,"severe dengue",2024-06-17,"San Fransokyo ",NA
+167,"mujer",37,"discarded",2024-05-03,"Radiator Springs",NA
+168,"F",6,"dengue with warning signs",2024-05-14,"Zootopia",NA
+169,"female",83,"severe dengue",2024-06-14,"Motunui",NA
+170,"F",87,"dengue with warning signs",2024-04-03,"Radiator Springs",NA
+171,"female",14,"severe dengue",2024-03-17,"Radiator Springs",NA
+172,"M",62,"severe dengue",2024-05-15,"Atlantica","Hospital B"
+173,"male",69,"discarded",2024-06-19,"Motunui",NA
+174,"female",38,"severe dengue",2024-06-27,"Radiator Springs",NA
+175,"F",42,"dengue",2024-04-21,"Agrabah",NA
+176,"F",65,"discarded",2024-06-17,"San Fransokyo ",NA
+177,"male",28,"dengue",2024-06-14,"Radiator Springs",NA
+178,"mujer",24,"dengue with warning signs",2024-03-04,"Radiator Springs",NA
+179,"male",57,"severe dengue",2024-05-07,"Atlantica","Hospital B"
+180,"M",0,"severe dengue",2024-01-16,"Atlantica",NA
+181,"mujer",90,"dengue with warning signs",2024-02-28,"Motunui",NA
+182,"M",82,"dengue",2024-02-27,"Radiator Springs",NA
+183,"male",87,"dengue with warning signs",2024-02-29,"Atlantica",NA
+184,"mujer",74,"dengue",2024-06-14,"Atlantica","Hospital A"
+185,"male",19,"dengue with warning signs",2024-01-31,"Monstropolis",NA
+186,"mujer",42,"severe dengue",2024-05-04,"Zootopia",NA
+187,"F",38,"severe dengue",2024-05-06,"Atlantica",NA
+188,"F",87,"dengue",2024-05-02,"Motunui",NA
+189,"female",74,"dengue with warning signs",2024-04-26,"Atlantica",NA
+190,"M",9,"dengue with warning signs",2024-03-15,"San Fransokyo ",NA
+191,"M",41,"dengue",2024-01-05,"Radiator Springs",NA
+192,"female",17,"discarded",2024-02-24,"Motunui",NA
+193,"F",81,"dengue",2024-05-09,"Atlantica",NA
+194,"F",43,"discarded",2024-04-23,"Monstropolis",NA
+195,"mujer",89,"dengue with warning signs",2024-01-26,"Monstropolis",NA
+196,"male",54,"severe dengue",2024-02-14,"Radiator Springs",NA
+197,"F",56,"severe dengue",2024-06-28,"Motunui","Hospital A"
+198,"F",62,"dengue",2024-03-14,"Monstropolis",NA
+199,"mujer",56,"severe dengue",2024-04-01,"Radiator Springs",NA
+200,"male",50,"dengue with warning signs",2024-01-02,"Monstropolis",NA
+201,"mujer",43,"severe dengue",2024-03-04,"Monstropolis",NA
+202,"F",29,"severe dengue",2024-01-24,"Arendelle",NA
+203,"female",90,"dengue",2024-06-22,"Agrabah",NA
+204,"M",61,"severe dengue",2024-05-12,"Motunui",NA
+205,"F",88,"dengue with warning signs",2024-01-03,"San Fransokyo ",NA
+206,"M",5,"dengue",2024-05-29,"San Fransokyo ",NA
+207,"mujer",32,"dengue with warning signs",2024-01-09,"Atlantica",NA
+208,"F",73,"dengue with warning signs",2024-04-30,"Monstropolis",NA
+209,"male",50,"dengue with warning signs",2024-03-18,"Arendelle",NA
+210,"F",81,"severe dengue",2024-04-19,"Motunui",NA
+211,"M",60,"dengue with warning signs",2024-04-18,"Radiator Springs",NA
+212,"F",49,"severe dengue",2024-05-24,"Atlantica",NA
+213,"mujer",35,"dengue with warning signs",2024-03-25,"Monstropolis",NA
+214,"M",50,"severe dengue",2024-03-31,"Zootopia","Hospital B"
+215,"female",51,"dengue with warning signs",2024-03-20,"Zootopia",NA
+216,"mujer",8,"dengue",2024-02-11,"Monstropolis",NA
+217,"female",76,"discarded",2024-03-17,"San Fransokyo ",NA
+218,"mujer",58,"discarded",2024-05-07,"Atlantica",NA
+219,"male",72,"dengue with warning signs",2024-02-27,"Zootopia","Hospital B"
+220,"female",43,"discarded",2024-01-22,"Monstropolis",NA
+221,"F",76,"severe dengue",2024-05-10,"Atlantica",NA
+222,"female",84,"severe dengue",2024-01-22,"Agrabah",NA
+223,"M",33,"severe dengue",2024-02-25,"Monstropolis",NA
+224,"M",31,"dengue with warning signs",2024-03-12,"San Fransokyo ",NA
+225,"male",47,"dengue",2024-04-25,"Radiator Springs",NA
+226,"female",16,"discarded",2024-04-03,"San Fransokyo ","Hospital B"
+227,"M",37,"dengue",2024-02-29,"Atlantica",NA
+228,"female",25,"severe dengue",2024-03-23,"Zootopia",NA
+229,"F",16,"dengue with warning signs",2024-06-28,"Monstropolis",NA
+230,"F",14,"discarded",2024-04-05,"San Fransokyo ",NA
+231,"mujer",9,"severe dengue",2024-02-29,"Zootopia",NA
+232,"mujer",80,"dengue",2024-02-29,"Monstropolis",NA
+233,"female",24,"discarded",2024-06-23,"Monstropolis","Hospital B"
+234,"M",13,"dengue with warning signs",2024-01-04,"Zootopia",NA
+235,"mujer",47,"dengue",2024-05-06,"Radiator Springs",NA
+236,"female",79,"dengue",2024-04-23,"Atlantica",NA
+237,"mujer",88,"discarded",2024-02-12,"Motunui","Hospital B"
+238,"male",47,"dengue",2024-01-09,"Agrabah",NA
+239,"F",21,"dengue with warning signs",2024-01-10,"Atlantica",NA
+240,"F",14,"dengue with warning signs",2024-01-20,"Zootopia",NA
+241,"M",84,"dengue",2024-01-10,"Radiator Springs",NA
+242,"mujer",40,"discarded",2024-02-23,"San Fransokyo ",NA
+243,"M",80,"discarded",2024-03-09,"San Fransokyo ",NA
+244,"M",34,"dengue",2024-02-15,"Zootopia",NA
+245,"male",37,"severe dengue",2024-01-28,"Monstropolis",NA
+246,"M",25,"dengue with warning signs",2024-05-13,"Zootopia",NA
+247,"female",43,"severe dengue",2024-06-22,"Monstropolis",NA
+248,"F",21,"discarded",2024-02-09,"Agrabah",NA
+249,"female",2,"severe dengue",2024-03-26,"Zootopia",NA
+250,"F",7,"dengue with warning signs",2024-05-29,"Motunui","Hospital A"
+251,"F",83,"severe dengue",2024-01-06,"Radiator Springs",NA
+252,"mujer",41,"dengue with warning signs",2024-01-01,"Radiator Springs",NA
+253,"male",3,"discarded",2024-04-25,"Monstropolis",NA
+254,"M",84,"dengue",2024-05-01,"Radiator Springs",NA
+255,"male",26,"severe dengue",2024-06-21,"Agrabah","Hospital A"
+256,"mujer",58,"severe dengue",2024-05-04,"Zootopia",NA
+257,"male",70,"dengue",2024-04-22,"Zootopia",NA
+258,"female",25,"discarded",2024-05-25,"Atlantica",NA
+259,"female",56,"discarded",2024-03-31,"Arendelle",NA
+260,"male",22,"discarded",2024-05-31,"Arendelle",NA
+261,"male",70,"dengue with warning signs",2024-04-20,"Agrabah",NA
+262,"female",9,"discarded",2024-02-15,"Radiator Springs",NA
+263,"male",9,"discarded",2024-06-05,"Arendelle",NA
+264,"M",20,"severe dengue",2024-05-27,"Radiator Springs","Hospital A"
+265,"M",55,"severe dengue",2024-02-06,"Motunui",NA
+266,"F",21,"dengue with warning signs",2024-04-14,"Arendelle","Hospital B"
+267,"mujer",29,"severe dengue",2024-04-10,"Radiator Springs",NA
+268,"M",24,"discarded",2024-03-11,"Monstropolis","Hospital A"
+269,"F",11,"dengue with warning signs",2024-01-22,"Radiator Springs",NA
+270,"mujer",83,"severe dengue",2024-04-02,"Monstropolis",NA
+271,"female",24,"dengue with warning signs",2024-06-13,"Motunui",NA
+272,"female",39,"discarded",2024-03-17,"Motunui",NA
+273,"male",57,"severe dengue",2024-03-17,"Atlantica",NA
+274,"M",14,"severe dengue",2024-04-10,"Zootopia",NA
+275,"mujer",1,"discarded",2024-01-17,"Arendelle",NA
+276,"mujer",43,"dengue",2024-03-07,"San Fransokyo ",NA
+277,"F",67,"discarded",2024-06-17,"Radiator Springs","Hospital A"
+278,"mujer",41,"severe dengue",2024-03-11,"Radiator Springs",NA
+279,"F",22,"discarded",2024-02-01,"Atlantica",NA
+280,"mujer",35,"severe dengue",2024-01-03,"Agrabah",NA
+281,"female",76,"discarded",2024-06-22,"San Fransokyo ",NA
+282,"M",73,"dengue with warning signs",2024-02-25,"Motunui","Hospital B"
+283,"mujer",20,"dengue with warning signs",2024-05-25,"Motunui",NA
+284,"M",71,"discarded",2024-01-12,"Agrabah",NA
+285,"M",77,"discarded",2024-01-15,"Agrabah",NA
+286,"female",39,"dengue with warning signs",2024-05-03,"Arendelle","Hospital B"
+287,"female",53,"dengue",2024-05-26,"San Fransokyo ","Hospital B"
+288,"F",56,"severe dengue",2024-03-30,"Motunui",NA
+289,"M",55,"dengue with warning signs",2024-06-12,"Agrabah",NA
+290,"M",80,"discarded",2024-05-24,"Arendelle",NA
+291,"female",52,"dengue",2024-05-11,"San Fransokyo ",NA
+292,"male",54,"dengue with warning signs",2024-06-14,"Monstropolis",NA
+293,"female",20,"dengue",2024-05-04,"Motunui",NA
+294,"male",38,"dengue with warning signs",2024-06-11,"Arendelle",NA
+295,"male",20,"dengue with warning signs",2024-05-24,"Zootopia",NA
+296,"male",50,"discarded",2024-02-18,"San Fransokyo ",NA
+297,"M",54,"dengue",2024-05-25,"Zootopia",NA
+298,"F",2,"severe dengue",2024-01-04,"San Fransokyo ",NA
+299,"M",14,"dengue",2024-03-13,"San Fransokyo ","Hospital B"
+300,"M",16,"dengue",2024-04-03,"San Fransokyo ",NA
+301,"F",10,"severe dengue",2024-05-15,"Motunui",NA
+302,"female",73,"dengue with warning signs",2024-04-29,"Atlantica",NA
+303,"F",6,"dengue",2024-01-26,"Motunui",NA
+304,"mujer",71,"dengue with warning signs",2024-03-18,"Atlantica",NA
+305,"male",47,"severe dengue",2024-05-20,"Monstropolis",NA
+306,"male",44,"severe dengue",2024-04-03,"Agrabah",NA
+307,"F",60,"discarded",2024-01-16,"Monstropolis",NA
+308,"F",39,"severe dengue",2024-05-21,"San Fransokyo ",NA
+309,"male",22,"severe dengue",2024-03-08,"Agrabah",NA
+310,"M",15,"discarded",2024-03-10,"San Fransokyo ",NA
+311,"M",31,"severe dengue",2024-03-07,"Arendelle",NA
+312,"M",27,"dengue with warning signs",2024-05-01,"Agrabah",NA
+313,"F",78,"discarded",2024-02-18,"Arendelle","Hospital A"
+314,"mujer",36,"dengue",2024-05-17,"San Fransokyo ",NA
+315,"female",78,"dengue with warning signs",2024-02-26,"Monstropolis",NA
+316,"F",38,"discarded",2024-03-03,"Zootopia",NA
+317,"M",66,"severe dengue",2024-06-02,"Atlantica","Hospital A"
+318,"mujer",8,"dengue with warning signs",2024-05-24,"Atlantica","Hospital A"
+319,"mujer",16,"dengue",2024-02-18,"Atlantica","Hospital A"
+320,"female",88,"discarded",2024-06-26,"Atlantica","Hospital A"
+321,"M",45,"severe dengue",2024-02-10,"Motunui","Hospital B"
+322,"female",59,"dengue with warning signs",2024-04-21,"Motunui",NA
+323,"male",0,"dengue",2024-04-11,"Motunui","Hospital A"
+324,"female",40,"dengue with warning signs",2024-05-29,"Zootopia",NA
+325,"M",45,"dengue with warning signs",2024-02-11,"Atlantica",NA
+326,"M",62,"severe dengue",2024-04-15,"Arendelle",NA
+327,"M",18,"severe dengue",2024-04-14,"Motunui",NA
+328,"F",45,"dengue with warning signs",2024-06-23,"Monstropolis",NA
+329,"male",78,"dengue with warning signs",2024-02-22,"Radiator Springs",NA
+330,"female",13,"discarded",2024-04-11,"Radiator Springs",NA
+331,"F",84,"discarded",2024-02-05,"Arendelle",NA
+332,"M",10,"dengue with warning signs",2024-02-22,"San Fransokyo ",NA
+333,"F",21,"severe dengue",2024-01-02,"Arendelle",NA
+334,"male",18,"dengue with warning signs",2024-03-23,"Motunui",NA
+335,"M",83,"discarded",2024-06-26,"Motunui",NA
+336,"F",51,"dengue",2024-02-02,"Radiator Springs",NA
+337,"F",57,"discarded",2024-02-23,"Atlantica",NA
+338,"F",25,"dengue",2024-02-24,"Atlantica",NA
+339,"male",39,"discarded",2024-01-16,"Agrabah",NA
+340,"male",75,"severe dengue",2024-06-28,"Atlantica",NA
+341,"male",88,"discarded",2024-06-19,"San Fransokyo ",NA
+342,"mujer",59,"discarded",2024-02-28,"Radiator Springs",NA
+343,"mujer",8,"dengue with warning signs",2024-06-07,"Motunui",NA
+344,"F",36,"dengue with warning signs",2024-05-27,"Motunui",NA
+345,"female",33,"dengue",2024-01-03,"Arendelle",NA
+346,"male",19,"discarded",2024-04-18,"Radiator Springs",NA
+347,"male",9,"severe dengue",2024-04-26,"Zootopia",NA
+348,"F",85,"severe dengue",2024-03-13,"San Fransokyo ",NA
+349,"female",47,"discarded",2024-05-11,"Atlantica",NA
+350,"mujer",9,"dengue",2024-04-24,"Radiator Springs",NA
+351,"F",46,"dengue with warning signs",2024-03-02,"Radiator Springs",NA
+352,"mujer",71,"dengue with warning signs",2024-03-29,"Radiator Springs","Hospital A"
+353,"female",57,"dengue",2024-03-15,"Motunui",NA
+354,"male",15,"severe dengue",2024-01-20,"Monstropolis",NA
+355,"mujer",48,"dengue with warning signs",2024-03-29,"Atlantica",NA
+356,"mujer",2,"discarded",2024-05-31,"Radiator Springs",NA
+357,"mujer",43,"dengue",2024-03-01,"Motunui",NA
+358,"mujer",41,"dengue",2024-01-26,"San Fransokyo ",NA
+359,"mujer",62,"dengue",2024-06-10,"San Fransokyo ",NA
+360,"female",49,"severe dengue",2024-04-11,"San Fransokyo ",NA
+361,"F",28,"severe dengue",2024-01-04,"San Fransokyo ","Hospital A"
+362,"F",40,"dengue with warning signs",2024-05-16,"Arendelle",NA
+363,"male",11,"dengue",2024-04-11,"San Fransokyo ",NA
+364,"male",83,"dengue with warning signs",2024-05-25,"Monstropolis",NA
+365,"female",19,"dengue with warning signs",2024-06-11,"Monstropolis",NA
+366,"female",8,"dengue",2024-04-13,"Atlantica",NA
+367,"M",26,"dengue",2024-04-15,"Motunui","Hospital A"
+368,"female",58,"dengue",2024-04-21,"Monstropolis",NA
+369,"mujer",7,"discarded",2024-06-22,"San Fransokyo ",NA
+370,"F",18,"dengue",2024-04-21,"Agrabah",NA
+371,"male",8,"discarded",2024-01-30,"Zootopia",NA
+372,"mujer",47,"severe dengue",2024-04-23,"Atlantica","Hospital B"
+373,"M",14,"severe dengue",2024-02-06,"Arendelle",NA
+374,"mujer",49,"dengue with warning signs",2024-03-13,"Monstropolis",NA
+375,"M",25,"discarded",2024-05-18,"Arendelle",NA
+376,"male",67,"dengue with warning signs",2024-01-18,"Monstropolis",NA
+377,"mujer",21,"severe dengue",2024-04-22,"Zootopia","Hospital A"
+378,"F",55,"dengue",2024-05-19,"Monstropolis","Hospital A"
+379,"female",23,"dengue with warning signs",2024-06-18,"Zootopia",NA
+380,"mujer",77,"dengue with warning signs",2024-02-09,"Radiator Springs",NA
+381,"M",83,"discarded",2024-04-09,"Atlantica",NA
+382,"female",81,"severe dengue",2024-06-05,"Arendelle",NA
+383,"male",79,"dengue with warning signs",2024-05-31,"Atlantica","Hospital A"
+384,"male",30,"severe dengue",2024-06-01,"Radiator Springs",NA
+385,"mujer",80,"dengue with warning signs",2024-04-11,"Motunui",NA
+386,"female",51,"dengue with warning signs",2024-05-05,"Radiator Springs","Hospital A"
+387,"mujer",40,"dengue with warning signs",2024-02-21,"Radiator Springs",NA
+388,"M",62,"dengue with warning signs",2024-05-16,"Atlantica","Hospital A"
+389,"female",45,"discarded",2024-04-18,"Zootopia",NA
+390,"mujer",68,"discarded",2024-06-25,"Arendelle",NA
+391,"F",61,"dengue with warning signs",2024-01-07,"Atlantica","Hospital A"
+392,"female",49,"dengue with warning signs",2024-03-16,"Zootopia",NA
+393,"mujer",70,"dengue",2024-02-29,"Monstropolis","Hospital B"
+394,"male",79,"severe dengue",2024-03-13,"San Fransokyo ",NA
+395,"male",16,"severe dengue",2024-02-28,"Radiator Springs",NA
+396,"M",41,"severe dengue",2024-05-28,"Monstropolis",NA
+397,"male",55,"severe dengue",2024-03-03,"Radiator Springs",NA
+398,"F",5,"discarded",2024-05-25,"Zootopia",NA
+399,"mujer",14,"severe dengue",2024-03-15,"Zootopia",NA
+400,"female",47,"dengue",2024-05-25,"Radiator Springs",NA
+401,"F",62,"dengue",2024-02-27,"Arendelle",NA
+402,"F",57,"dengue with warning signs",2024-03-19,"San Fransokyo ","Hospital B"
+403,"F",36,"discarded",2024-01-05,"Atlantica","Hospital A"
+404,"female",13,"severe dengue",2024-05-18,"Monstropolis",NA
+405,"female",67,"discarded",2024-03-15,"Zootopia","Hospital A"
+406,"female",81,"discarded",2024-03-27,"Arendelle",NA
+407,"female",44,"dengue",2024-01-13,"Agrabah",NA
+408,"F",60,"dengue with warning signs",2024-04-29,"Atlantica",NA
+409,"male",66,"dengue with warning signs",2024-05-11,"Radiator Springs",NA
+410,"male",73,"dengue",2024-03-19,"Arendelle",NA
+411,"F",52,"dengue",2024-05-30,"Monstropolis",NA
+412,"female",45,"dengue",2024-05-21,"Arendelle",NA
+413,"M",4,"severe dengue",2024-05-10,"Agrabah",NA
+414,"male",80,"discarded",2024-01-03,"Zootopia",NA
+415,"F",57,"severe dengue",2024-01-30,"Arendelle",NA
+416,"M",63,"dengue",2024-02-21,"Arendelle","Hospital A"
+417,"female",21,"dengue with warning signs",2024-03-03,"Arendelle",NA
+418,"female",87,"dengue",2024-01-08,"San Fransokyo ",NA
+419,"mujer",77,"dengue with warning signs",2024-01-21,"Radiator Springs",NA
+420,"mujer",61,"dengue with warning signs",2024-06-22,"Monstropolis",NA
+421,"male",36,"dengue with warning signs",2024-03-12,"Agrabah",NA
+422,"F",12,"discarded",2024-04-03,"Radiator Springs",NA
+423,"F",1,"severe dengue",2024-04-04,"Zootopia",NA
+424,"female",71,"dengue",2024-04-28,"Atlantica",NA
+425,"male",71,"dengue with warning signs",2024-03-30,"Motunui","Hospital A"
+426,"M",42,"severe dengue",2024-04-23,"Atlantica",NA
+427,"F",44,"dengue with warning signs",2024-05-01,"Agrabah",NA
+428,"male",16,"severe dengue",2024-02-04,"Agrabah",NA
+429,"female",11,"discarded",2024-02-21,"Monstropolis",NA
+430,"M",56,"dengue",2024-01-19,"Agrabah",NA
+431,"male",2,"dengue with warning signs",2024-03-08,"Monstropolis",NA
+432,"mujer",36,"dengue with warning signs",2024-03-04,"Agrabah",NA
+433,"mujer",42,"severe dengue",2024-03-09,"Arendelle",NA
+434,"M",39,"discarded",2024-02-23,"Motunui",NA
+435,"mujer",52,"severe dengue",2024-06-08,"Zootopia",NA
+436,"mujer",54,"discarded",2024-04-25,"San Fransokyo ",NA
+437,"F",49,"dengue",2024-03-13,"Agrabah",NA
+438,"female",27,"discarded",2024-02-22,"Agrabah",NA
+439,"mujer",66,"dengue with warning signs",2024-06-02,"Radiator Springs",NA
+440,"M",48,"dengue",2024-04-20,"Agrabah",NA
+441,"female",61,"discarded",2024-02-01,"Monstropolis",NA
+442,"male",2,"dengue with warning signs",2024-02-29,"Monstropolis",NA
+443,"male",42,"severe dengue",2024-03-24,"Motunui",NA
+444,"F",21,"discarded",2024-01-01,"Agrabah","Hospital A"
+445,"male",57,"dengue with warning signs",2024-01-09,"Motunui","Hospital A"
+446,"male",44,"severe dengue",2024-01-07,"Motunui",NA
+447,"M",65,"discarded",2024-06-12,"Monstropolis",NA
+448,"F",12,"dengue",2024-02-28,"Zootopia",NA
+449,"mujer",48,"severe dengue",2024-02-18,"Atlantica",NA
+450,"F",11,"dengue",2024-06-24,"San Fransokyo ",NA
+451,"M",40,"severe dengue",2024-02-16,"Radiator Springs",NA
+452,"male",5,"dengue",2024-02-22,"Zootopia",NA
+453,"mujer",76,"severe dengue",2024-02-29,"Monstropolis",NA
+454,"female",69,"discarded",2024-02-13,"San Fransokyo ",NA
+455,"F",27,"discarded",2024-02-15,"Agrabah",NA
+456,"male",20,"severe dengue",2024-01-27,"Radiator Springs",NA
+457,"mujer",20,"severe dengue",2024-03-07,"Monstropolis",NA
+458,"female",86,"severe dengue",2024-06-06,"Motunui",NA
+459,"F",38,"discarded",2024-01-26,"Zootopia",NA
+460,"F",12,"dengue with warning signs",2024-03-19,"Agrabah",NA
+461,"mujer",0,"discarded",2024-03-03,"Radiator Springs",NA
+462,"F",43,"discarded",2024-05-21,"Motunui",NA
+463,"male",45,"dengue with warning signs",2024-04-05,"San Fransokyo ",NA
+464,"M",61,"discarded",2024-06-03,"Monstropolis","Hospital B"
+465,"F",55,"dengue",2024-03-22,"San Fransokyo ",NA
+466,"F",6,"dengue with warning signs",2024-02-02,"Monstropolis",NA
+467,"female",30,"severe dengue",2024-01-23,"Zootopia",NA
+468,"F",1,"dengue with warning signs",2024-03-28,"Zootopia","Hospital B"
+469,"male",47,"severe dengue",2024-05-01,"Motunui",NA
+470,"male",75,"severe dengue",2024-02-17,"Atlantica",NA
+471,"F",7,"dengue",2024-03-26,"Motunui",NA
+472,"F",87,"severe dengue",2024-04-08,"Radiator Springs",NA
+473,"mujer",23,"dengue with warning signs",2024-03-06,"Monstropolis",NA
+474,"M",87,"discarded",2024-04-27,"San Fransokyo ",NA
+475,"F",30,"dengue with warning signs",2024-01-12,"Arendelle",NA
+476,"mujer",88,"dengue",2024-01-22,"Atlantica",NA
+477,"F",13,"dengue with warning signs",2024-01-28,"Arendelle",NA
+478,"female",24,"dengue",2024-06-18,"Motunui",NA
+479,"F",24,"severe dengue",2024-06-10,"Arendelle","Hospital A"
+480,"M",7,"discarded",2024-03-30,"Arendelle",NA
+481,"F",13,"discarded",2024-04-20,"Arendelle","Hospital A"
+482,"male",89,"severe dengue",2024-05-08,"Monstropolis",NA
+483,"F",39,"discarded",2024-06-27,"Arendelle",NA
+484,"male",29,"discarded",2024-02-04,"Radiator Springs",NA
+485,"F",19,"dengue",2024-04-14,"Motunui",NA
+486,"female",44,"discarded",2024-01-30,"San Fransokyo ",NA
+487,"male",76,"discarded",2024-01-12,"Monstropolis","Hospital A"
+488,"F",51,"discarded",2024-03-07,"Radiator Springs",NA
+489,"female",1,"severe dengue",2024-03-03,"Monstropolis",NA
+490,"F",68,"discarded",2024-05-15,"San Fransokyo ",NA
+491,"female",27,"dengue with warning signs",2024-04-05,"Atlantica",NA
+492,"mujer",5,"discarded",2024-03-31,"Motunui",NA
+493,"F",89,"severe dengue",2024-06-24,"Zootopia",NA
+494,"female",47,"severe dengue",2024-01-02,"Agrabah",NA
+495,"M",38,"dengue",2024-01-13,"Motunui",NA
+496,"mujer",71,"severe dengue",2024-03-25,"Radiator Springs",NA
+497,"male",55,"severe dengue",2024-05-03,"Motunui",NA
+498,"mujer",83,"severe dengue",2024-04-11,"San Fransokyo ",NA
+499,"F",54,"dengue with warning signs",2024-04-29,"Agrabah",NA
+500,"female",51,"discarded",2024-03-25,"Motunui",NA
+501,"M",30,"dengue",2024-01-31,"Motunui",NA
+502,"male",39,"dengue",2024-01-29,"Motunui",NA
+503,"F",4,"discarded",2024-06-26,"Arendelle",NA
+504,"F",37,"dengue",2024-05-04,"Atlantica",NA
+505,"F",81,"discarded",2024-02-07,"Monstropolis","Hospital A"
+506,"male",9,"dengue with warning signs",2024-06-05,"Zootopia",NA
+507,"mujer",18,"dengue with warning signs",2024-03-15,"Radiator Springs",NA
+508,"F",73,"dengue with warning signs",2024-05-16,"Atlantica",NA
+509,"mujer",60,"discarded",2024-06-12,"Zootopia","Hospital B"
+510,"M",46,"discarded",2024-03-06,"Agrabah",NA
+511,"male",73,"discarded",2024-02-05,"Arendelle",NA
+512,"female",23,"dengue",2024-04-13,"Motunui",NA
+513,"F",21,"severe dengue",2024-04-07,"San Fransokyo ","Hospital A"
+514,"male",61,"dengue with warning signs",2024-02-21,"Arendelle",NA
+515,"male",78,"dengue with warning signs",2024-05-27,"Agrabah",NA
+516,"mujer",82,"discarded",2024-01-08,"San Fransokyo ",NA
+517,"male",32,"dengue",2024-05-17,"Radiator Springs",NA
+518,"female",57,"dengue with warning signs",2024-03-06,"Arendelle",NA
+519,"M",10,"dengue",2024-05-16,"Radiator Springs",NA
+520,"M",17,"dengue with warning signs",2024-02-01,"Atlantica",NA
+521,"female",10,"severe dengue",2024-04-05,"San Fransokyo ","Hospital B"
+522,"M",27,"dengue",2024-03-24,"Radiator Springs",NA
+523,"M",53,"discarded",2024-01-09,"Atlantica",NA
+524,"male",9,"dengue",2024-04-17,"Atlantica",NA
+525,"female",77,"dengue",2024-02-08,"Agrabah",NA
+526,"F",10,"severe dengue",2024-06-06,"Agrabah",NA
+527,"F",77,"dengue",2024-05-20,"Radiator Springs",NA
+528,"M",7,"severe dengue",2024-03-12,"Monstropolis",NA
+529,"female",33,"discarded",2024-02-08,"Zootopia",NA
+530,"female",81,"discarded",2024-01-29,"Agrabah",NA
+531,"M",1,"severe dengue",2024-03-15,"Monstropolis",NA
+532,"mujer",39,"dengue with warning signs",2024-03-15,"San Fransokyo ",NA
+533,"male",44,"severe dengue",2024-01-17,"Atlantica",NA
+534,"female",66,"dengue",2024-05-26,"San Fransokyo ","Hospital A"
+535,"male",29,"severe dengue",2024-02-04,"Radiator Springs",NA
+536,"mujer",89,"dengue",2024-05-25,"Arendelle",NA
+537,"male",38,"dengue with warning signs",2024-03-01,"Monstropolis",NA
+538,"female",53,"severe dengue",2024-01-06,"Agrabah",NA
+539,"mujer",11,"discarded",2024-01-23,"Motunui",NA
+540,"female",6,"dengue",2024-02-17,"Monstropolis",NA
+541,"female",67,"dengue",2024-06-04,"Atlantica",NA
+542,"female",40,"dengue with warning signs",2024-06-17,"Arendelle",NA
+543,"M",35,"severe dengue",2024-05-17,"Monstropolis","Hospital B"
+544,"M",54,"dengue with warning signs",2024-03-05,"Atlantica",NA
+545,"mujer",67,"dengue with warning signs",2024-04-20,"Motunui",NA
+546,"female",18,"severe dengue",2024-04-22,"Monstropolis","Hospital B"
+547,"mujer",40,"dengue with warning signs",2024-05-17,"Radiator Springs",NA
+548,"F",33,"discarded",2024-06-06,"Zootopia",NA
+549,"F",10,"dengue",2024-03-21,"Radiator Springs",NA
+550,"F",66,"dengue",2024-05-28,"San Fransokyo ",NA
+551,"mujer",43,"discarded",2024-02-14,"Motunui",NA
+552,"female",27,"severe dengue",2024-05-25,"Atlantica",NA
+553,"F",50,"dengue",2024-02-25,"Agrabah",NA
+554,"female",79,"dengue with warning signs",2024-05-09,"Motunui","Hospital A"
+555,"mujer",27,"dengue",2024-06-13,"Atlantica",NA
+556,"F",16,"discarded",2024-05-30,"San Fransokyo ",NA
+557,"F",40,"discarded",2024-01-14,"Arendelle",NA
+558,"F",18,"discarded",2024-06-28,"Agrabah",NA
+559,"male",80,"dengue",2024-04-21,"Arendelle","Hospital B"
+560,"male",45,"discarded",2024-03-10,"Radiator Springs",NA
+561,"F",70,"severe dengue",2024-02-20,"Radiator Springs",NA
+562,"female",35,"severe dengue",2024-02-06,"Motunui","Hospital B"
+563,"female",63,"dengue with warning signs",2024-03-19,"Zootopia",NA
+564,"F",53,"dengue",2024-05-03,"Motunui",NA
+565,"F",2,"dengue with warning signs",2024-04-08,"Arendelle",NA
+566,"F",45,"dengue",2024-04-22,"San Fransokyo ",NA
+567,"M",45,"discarded",2024-06-20,"Motunui",NA
+568,"mujer",46,"dengue with warning signs",2024-02-12,"Zootopia",NA
+569,"male",42,"dengue",2024-06-09,"Agrabah",NA
+570,"female",26,"severe dengue",2024-02-20,"Zootopia","Hospital B"
+571,"F",58,"dengue",2024-06-06,"Atlantica",NA
+572,"male",78,"severe dengue",2024-02-27,"Radiator Springs",NA
+573,"M",20,"severe dengue",2024-01-22,"San Fransokyo ",NA
+574,"female",45,"severe dengue",2024-03-08,"Arendelle",NA
+575,"M",2,"severe dengue",2024-02-27,"Arendelle",NA
+576,"M",37,"severe dengue",2024-01-01,"Radiator Springs",NA
+577,"mujer",53,"dengue with warning signs",2024-01-21,"Atlantica",NA
+578,"male",13,"dengue with warning signs",2024-01-29,"San Fransokyo ",NA
+579,"mujer",36,"dengue with warning signs",2024-02-26,"Monstropolis",NA
+580,"male",77,"dengue",2024-05-25,"Atlantica",NA
+581,"male",53,"dengue",2024-01-01,"Zootopia",NA
+582,"F",43,"severe dengue",2024-03-16,"Atlantica","Hospital B"
+583,"mujer",13,"dengue",2024-05-12,"Agrabah",NA
+584,"F",5,"severe dengue",2024-02-19,"Arendelle",NA
+585,"female",83,"discarded",2024-03-02,"Arendelle",NA
+586,"female",64,"dengue",2024-02-04,"Agrabah",NA
+587,"mujer",12,"severe dengue",2024-01-08,"Radiator Springs",NA
+588,"F",65,"discarded",2024-01-07,"Atlantica",NA
+589,"female",83,"severe dengue",2024-03-31,"Monstropolis",NA
+590,"female",88,"severe dengue",2024-04-05,"Agrabah",NA
+591,"male",56,"discarded",2024-03-31,"Zootopia",NA
+592,"female",73,"discarded",2024-06-09,"Radiator Springs",NA
+593,"F",57,"discarded",2024-05-23,"Monstropolis",NA
+594,"male",88,"dengue",2024-06-26,"Zootopia",NA
+595,"female",89,"discarded",2024-02-21,"San Fransokyo ","Hospital B"
+596,"F",90,"severe dengue",2024-05-08,"Agrabah",NA
+597,"male",23,"dengue",2024-01-29,"Monstropolis",NA
+598,"F",89,"dengue",2024-01-04,"Motunui",NA
+599,"female",36,"discarded",2024-01-02,"Zootopia",NA
+600,"female",57,"discarded",2024-05-21,"Motunui",NA
+601,"F",2,"discarded",2024-02-06,"San Fransokyo ",NA
+602,"male",37,"dengue",2024-05-26,"Motunui","Hospital B"
+603,"mujer",44,"discarded",2024-05-07,"Radiator Springs",NA
+604,"male",31,"severe dengue",2024-06-12,"Radiator Springs","Hospital A"
+605,"mujer",48,"severe dengue",2024-05-19,"Zootopia",NA
+606,"M",3,"dengue",2024-04-03,"Motunui",NA
+607,"mujer",46,"discarded",2024-04-13,"Monstropolis",NA
+608,"M",70,"dengue with warning signs",2024-04-18,"Radiator Springs",NA
+609,"female",73,"dengue with warning signs",2024-01-10,"Arendelle","Hospital B"
+610,"mujer",66,"dengue with warning signs",2024-02-08,"Arendelle",NA
+611,"M",72,"dengue",2024-01-26,"San Fransokyo ","Hospital A"
+612,"male",79,"dengue",2024-04-22,"Radiator Springs",NA
+613,"mujer",14,"severe dengue",2024-04-09,"Atlantica",NA
+614,"mujer",27,"discarded",2024-04-28,"Monstropolis",NA
+615,"female",24,"severe dengue",2024-03-29,"Monstropolis",NA
+616,"male",40,"severe dengue",2024-06-22,"Arendelle","Hospital B"
+617,"F",61,"discarded",2024-01-27,"Atlantica",NA
+618,"M",38,"severe dengue",2024-01-02,"Zootopia",NA
+619,"F",75,"severe dengue",2024-06-27,"Radiator Springs",NA
+620,"M",50,"severe dengue",2024-04-03,"Agrabah",NA
+621,"mujer",17,"discarded",2024-02-16,"Arendelle",NA
+622,"M",59,"dengue with warning signs",2024-06-18,"Radiator Springs","Hospital A"
+623,"M",4,"severe dengue",2024-06-14,"Zootopia","Hospital B"
+624,"M",13,"severe dengue",2024-05-25,"Zootopia",NA
+625,"female",23,"severe dengue",2024-05-26,"Radiator Springs",NA
+626,"F",62,"severe dengue",2024-01-20,"Arendelle",NA
+627,"F",18,"dengue with warning signs",2024-02-28,"Zootopia",NA
+628,"female",10,"dengue with warning signs",2024-03-13,"Zootopia",NA
+629,"male",13,"dengue",2024-04-07,"Radiator Springs","Hospital B"
+630,"male",82,"discarded",2024-04-24,"Motunui",NA
+631,"female",79,"severe dengue",2024-03-08,"Radiator Springs",NA
+632,"mujer",53,"dengue",2024-04-14,"Monstropolis",NA
+633,"male",7,"dengue with warning signs",2024-05-11,"Radiator Springs",NA
+634,"male",54,"discarded",2024-06-03,"San Fransokyo ",NA
+635,"F",38,"dengue with warning signs",2024-05-01,"Motunui",NA
+636,"mujer",28,"discarded",2024-05-05,"Arendelle",NA
+637,"male",9,"severe dengue",2024-02-18,"Radiator Springs",NA
+638,"M",27,"dengue with warning signs",2024-04-13,"San Fransokyo ","Hospital B"
+639,"F",84,"severe dengue",2024-01-24,"Zootopia",NA
+640,"female",26,"severe dengue",2024-05-02,"Radiator Springs",NA
+641,"male",62,"dengue with warning signs",2024-06-07,"Radiator Springs",NA
+642,"M",79,"dengue with warning signs",2024-04-27,"San Fransokyo ",NA
+643,"M",20,"dengue",2024-06-11,"Monstropolis",NA
+644,"F",24,"dengue with warning signs",2024-03-23,"Monstropolis","Hospital A"
+645,"male",85,"discarded",2024-03-02,"Agrabah","Hospital A"
+646,"male",87,"discarded",2024-02-22,"San Fransokyo ",NA
+647,"M",49,"dengue",2024-01-06,"Arendelle",NA
+648,"female",20,"dengue with warning signs",2024-01-12,"Atlantica","Hospital A"
+649,"mujer",8,"discarded",2024-06-16,"Radiator Springs",NA
+650,"M",86,"severe dengue",2024-03-22,"Atlantica",NA
+651,"M",27,"severe dengue",2024-03-13,"Arendelle",NA
+652,"male",51,"severe dengue",2024-03-24,"Atlantica",NA
+653,"F",70,"dengue",2024-01-17,"Agrabah",NA
+654,"M",75,"dengue with warning signs",2024-05-20,"Agrabah",NA
+655,"male",44,"severe dengue",2024-01-05,"Agrabah",NA
+656,"M",43,"discarded",2024-04-28,"Motunui",NA
+657,"male",23,"dengue",2024-04-29,"Zootopia",NA
+658,"M",45,"severe dengue",2024-04-11,"Atlantica",NA
+659,"M",54,"severe dengue",2024-03-18,"San Fransokyo ","Hospital B"
+660,"M",72,"dengue",2024-03-29,"Atlantica",NA
+661,"female",31,"dengue",2024-01-16,"Motunui",NA
+662,"female",17,"severe dengue",2024-04-04,"Agrabah",NA
+663,"F",9,"severe dengue",2024-06-12,"Motunui",NA
+664,"female",54,"dengue",2024-04-01,"Agrabah",NA
+665,"female",13,"dengue with warning signs",2024-03-27,"Agrabah",NA
+666,"M",41,"dengue",2024-04-19,"Monstropolis","Hospital B"
+667,"female",80,"severe dengue",2024-02-08,"Agrabah",NA
+668,"female",69,"discarded",2024-03-14,"Zootopia",NA
+669,"male",69,"dengue with warning signs",2024-01-25,"Motunui",NA
+670,"male",52,"severe dengue",2024-04-09,"Atlantica",NA
+671,"F",80,"dengue",2024-05-04,"Atlantica",NA
+672,"M",7,"severe dengue",2024-06-12,"Arendelle",NA
+673,"F",14,"dengue with warning signs",2024-05-13,"Agrabah",NA
+674,"female",17,"discarded",2024-06-04,"Radiator Springs","Hospital B"
+675,"female",61,"dengue with warning signs",2024-03-05,"Monstropolis",NA
+676,"mujer",72,"dengue",2024-01-19,"Radiator Springs",NA
+677,"mujer",4,"dengue with warning signs",2024-01-23,"Arendelle",NA
+678,"male",56,"severe dengue",2024-02-13,"San Fransokyo ","Hospital B"
+679,"female",17,"dengue",2024-01-17,"Arendelle",NA
+680,"male",24,"dengue",2024-03-01,"Monstropolis",NA
+681,"M",15,"dengue",2024-06-04,"Arendelle",NA
+682,"mujer",3,"discarded",2024-01-02,"Monstropolis",NA
+683,"F",19,"dengue",2024-01-02,"Atlantica",NA
+684,"M",59,"dengue",2024-01-11,"Monstropolis",NA
+685,"F",16,"discarded",2024-04-18,"Agrabah",NA
+686,"mujer",8,"discarded",2024-02-21,"Motunui",NA
+687,"mujer",23,"discarded",2024-01-02,"Zootopia",NA
+688,"mujer",40,"dengue",2024-01-26,"Agrabah",NA
+689,"female",6,"dengue with warning signs",2024-05-04,"Monstropolis","Hospital B"
+690,"F",79,"dengue with warning signs",2024-02-15,"Monstropolis","Hospital B"
+691,"female",2,"dengue with warning signs",2024-06-04,"Atlantica",NA
+692,"male",77,"discarded",2024-04-12,"Radiator Springs",NA
+693,"mujer",74,"severe dengue",2024-05-20,"Motunui",NA
+694,"F",63,"severe dengue",2024-01-22,"Atlantica",NA
+695,"female",65,"dengue",2024-05-15,"Monstropolis",NA
+696,"male",50,"dengue with warning signs",2024-04-13,"Monstropolis",NA
+697,"female",52,"severe dengue",2024-06-06,"Monstropolis",NA
+698,"male",3,"severe dengue",2024-06-14,"Zootopia",NA
+699,"M",25,"severe dengue",2024-06-24,"Arendelle",NA
+700,"mujer",67,"discarded",2024-03-31,"Atlantica","Hospital A"
+701,"female",72,"dengue with warning signs",2024-01-21,"Atlantica",NA
+702,"female",84,"dengue",2024-05-04,"Monstropolis","Hospital A"
+703,"female",25,"severe dengue",2024-04-14,"Zootopia","Hospital B"
+704,"M",8,"discarded",2024-01-26,"Motunui",NA
+705,"F",6,"dengue with warning signs",2024-03-28,"Radiator Springs",NA
+706,"female",40,"dengue with warning signs",2024-01-10,"Motunui",NA
+707,"female",21,"dengue with warning signs",2024-01-19,"Radiator Springs",NA
+708,"F",6,"severe dengue",2024-06-10,"San Fransokyo ",NA
+709,"male",65,"dengue",2024-03-08,"Motunui",NA
+710,"mujer",20,"severe dengue",2024-05-11,"Monstropolis",NA
+711,"F",54,"dengue with warning signs",2024-04-08,"Agrabah","Hospital A"
+712,"mujer",83,"discarded",2024-03-21,"Zootopia",NA
+713,"mujer",76,"discarded",2024-04-24,"Agrabah",NA
+714,"F",89,"dengue with warning signs",2024-06-06,"Monstropolis",NA
+715,"male",33,"discarded",2024-02-23,"Zootopia",NA
+716,"male",89,"severe dengue",2024-01-03,"Agrabah",NA
+717,"male",45,"discarded",2024-05-28,"Monstropolis","Hospital A"
+718,"female",25,"dengue",2024-01-16,"Atlantica",NA
+719,"mujer",1,"dengue with warning signs",2024-03-03,"Atlantica",NA
+720,"female",67,"dengue",2024-04-13,"Agrabah",NA
+721,"mujer",46,"severe dengue",2024-04-24,"Monstropolis",NA
+722,"mujer",45,"discarded",2024-03-01,"Atlantica",NA
+723,"M",55,"dengue",2024-05-10,"Agrabah",NA
+724,"male",0,"dengue",2024-01-07,"Agrabah",NA
+725,"M",49,"dengue with warning signs",2024-04-01,"Monstropolis",NA
+726,"mujer",11,"dengue",2024-02-16,"Zootopia",NA
+727,"F",59,"dengue with warning signs",2024-01-04,"Radiator Springs","Hospital A"
+728,"mujer",68,"severe dengue",2024-03-16,"Radiator Springs",NA
+729,"male",64,"discarded",2024-03-13,"Radiator Springs",NA
+730,"male",17,"dengue",2024-01-14,"San Fransokyo ",NA
+731,"male",70,"dengue with warning signs",2024-06-17,"Monstropolis",NA
+732,"F",85,"discarded",2024-05-13,"Radiator Springs",NA
+733,"M",35,"dengue",2024-06-08,"Zootopia",NA
+734,"F",4,"dengue",2024-03-04,"San Fransokyo ",NA
+735,"M",10,"dengue with warning signs",2024-06-07,"Zootopia",NA
+736,"F",79,"dengue",2024-02-24,"Monstropolis",NA
+737,"mujer",34,"discarded",2024-04-09,"Atlantica",NA
+738,"F",25,"dengue with warning signs",2024-01-04,"Arendelle",NA
+739,"male",89,"severe dengue",2024-06-23,"Arendelle",NA
+740,"male",86,"severe dengue",2024-06-28,"Zootopia",NA
+741,"mujer",85,"dengue with warning signs",2024-06-03,"Arendelle",NA
+742,"male",19,"severe dengue",2024-02-12,"Arendelle",NA
+743,"mujer",77,"dengue with warning signs",2024-06-14,"San Fransokyo ",NA
+744,"female",17,"dengue with warning signs",2024-05-12,"Radiator Springs",NA
+745,"mujer",89,"dengue with warning signs",2024-06-27,"Motunui",NA
+746,"female",53,"dengue with warning signs",2024-03-08,"San Fransokyo ",NA
+747,"female",82,"dengue with warning signs",2024-02-07,"Radiator Springs",NA
+748,"F",33,"discarded",2024-02-28,"Atlantica",NA
+749,"M",26,"severe dengue",2024-06-29,"San Fransokyo ",NA
+750,"female",24,"dengue with warning signs",2024-06-24,"Radiator Springs",NA
+751,"M",47,"dengue",2024-03-03,"Agrabah",NA
+752,"male",26,"dengue",2024-06-15,"Arendelle","Hospital B"
+753,"mujer",49,"dengue with warning signs",2024-02-08,"Atlantica",NA
+754,"mujer",37,"discarded",2024-05-02,"Radiator Springs",NA
+755,"mujer",63,"dengue",2024-05-23,"San Fransokyo ",NA
+756,"male",41,"dengue with warning signs",2024-05-16,"Atlantica","Hospital A"
+757,"F",87,"dengue",2024-01-16,"Zootopia",NA
+758,"M",26,"severe dengue",2024-03-27,"Radiator Springs",NA
+759,"F",10,"discarded",2024-03-09,"Arendelle",NA
+760,"male",30,"discarded",2024-04-09,"Arendelle",NA
+761,"mujer",61,"severe dengue",2024-05-20,"Atlantica",NA
+762,"male",59,"discarded",2024-05-22,"San Fransokyo ",NA
+763,"mujer",66,"dengue with warning signs",2024-06-29,"Motunui",NA
+764,"M",76,"dengue with warning signs",2024-06-20,"Arendelle",NA
+765,"M",46,"severe dengue",2024-04-19,"San Fransokyo ",NA
+766,"female",22,"discarded",2024-04-24,"Radiator Springs","Hospital A"
+767,"female",43,"discarded",2024-05-01,"Atlantica",NA
+768,"F",71,"dengue",2024-02-17,"San Fransokyo ",NA
+769,"female",9,"severe dengue",2024-04-30,"Agrabah",NA
+770,"F",47,"dengue with warning signs",2024-05-04,"Radiator Springs",NA
+771,"female",35,"discarded",2024-06-04,"Agrabah","Hospital B"
+772,"male",57,"dengue with warning signs",2024-02-22,"Agrabah",NA
+773,"M",24,"dengue with warning signs",2024-01-02,"Atlantica",NA
+774,"mujer",14,"dengue with warning signs",2024-06-06,"Zootopia","Hospital B"
+775,"M",49,"dengue",2024-05-01,"Monstropolis",NA
+776,"M",87,"dengue",2024-02-05,"Atlantica",NA
+777,"male",51,"discarded",2024-05-10,"Arendelle",NA
+778,"M",26,"dengue with warning signs",2024-03-10,"Zootopia","Hospital A"
+779,"M",31,"discarded",2024-02-05,"Radiator Springs","Hospital A"
+780,"M",72,"dengue",2024-03-06,"Monstropolis","Hospital B"
+781,"female",64,"dengue with warning signs",2024-02-06,"Radiator Springs",NA
+782,"F",38,"severe dengue",2024-04-18,"Motunui","Hospital B"
+783,"M",40,"dengue with warning signs",2024-03-24,"San Fransokyo ",NA
+784,"F",5,"dengue with warning signs",2024-05-09,"San Fransokyo ","Hospital A"
+785,"F",52,"dengue",2024-06-25,"Arendelle",NA
+786,"female",84,"dengue",2024-05-22,"Monstropolis",NA
+787,"mujer",76,"dengue",2024-05-11,"Atlantica",NA
+788,"female",5,"severe dengue",2024-03-06,"Radiator Springs",NA
+789,"female",43,"dengue with warning signs",2024-03-02,"Atlantica",NA
+790,"mujer",60,"dengue",2024-05-12,"Zootopia",NA
+791,"F",87,"severe dengue",2024-03-24,"Atlantica",NA
+792,"female",15,"severe dengue",2024-05-17,"Atlantica",NA
+793,"female",41,"severe dengue",2024-06-19,"Atlantica",NA
+794,"M",84,"dengue with warning signs",2024-05-27,"Radiator Springs",NA
+795,"mujer",48,"dengue",2024-04-26,"Atlantica",NA
+796,"male",30,"dengue",2024-05-29,"Atlantica",NA
+797,"mujer",45,"severe dengue",2024-05-17,"Motunui",NA
+798,"mujer",7,"dengue with warning signs",2024-06-24,"Zootopia",NA
+799,"female",23,"discarded",2024-06-13,"Arendelle",NA
+800,"F",21,"discarded",2024-04-29,"Motunui",NA
+801,"M",33,"dengue",2024-03-23,"Monstropolis","Hospital B"
+802,"mujer",77,"discarded",2024-02-15,"Agrabah",NA
+803,"male",37,"severe dengue",2024-06-18,"Agrabah",NA
+804,"M",34,"dengue",2024-01-21,"San Fransokyo ",NA
+805,"mujer",22,"dengue with warning signs",2024-01-11,"San Fransokyo ",NA
+806,"F",75,"dengue with warning signs",2024-03-09,"San Fransokyo ",NA
+807,"male",53,"dengue with warning signs",2024-03-11,"Zootopia","Hospital B"
+808,"F",82,"dengue",2024-04-16,"San Fransokyo ",NA
+809,"male",28,"dengue with warning signs",2024-03-02,"Arendelle",NA
+810,"M",14,"dengue with warning signs",2024-06-16,"Motunui",NA
+811,"mujer",4,"discarded",2024-03-15,"Monstropolis",NA
+812,"mujer",79,"discarded",2024-04-18,"San Fransokyo ",NA
+813,"mujer",34,"discarded",2024-04-18,"Radiator Springs",NA
+814,"F",39,"discarded",2024-03-03,"San Fransokyo ","Hospital A"
+815,"M",0,"severe dengue",2024-01-10,"Monstropolis",NA
+816,"M",52,"dengue",2024-04-16,"Arendelle","Hospital A"
+817,"male",28,"dengue",2024-04-08,"Atlantica",NA
+818,"mujer",22,"severe dengue",2024-04-07,"Zootopia","Hospital A"
+819,"F",79,"severe dengue",2024-01-12,"Monstropolis",NA
+820,"female",42,"discarded",2024-02-02,"Arendelle","Hospital B"
+821,"female",48,"dengue",2024-04-10,"Motunui",NA
+822,"F",12,"dengue",2024-04-07,"Motunui",NA
+823,"M",5,"severe dengue",2024-05-02,"Agrabah","Hospital A"
+824,"F",64,"severe dengue",2024-04-29,"Monstropolis",NA
+825,"M",47,"dengue",2024-04-19,"Atlantica",NA
+826,"F",82,"discarded",2024-04-09,"San Fransokyo ",NA
+827,"F",71,"discarded",2024-03-03,"Motunui",NA
+828,"female",37,"severe dengue",2024-04-21,"San Fransokyo ","Hospital B"
+829,"F",9,"discarded",2024-02-23,"Agrabah",NA
+830,"F",32,"severe dengue",2024-04-28,"Zootopia",NA
+831,"F",63,"dengue with warning signs",2024-05-01,"Zootopia",NA
+832,"female",43,"dengue with warning signs",2024-03-27,"Zootopia",NA
+833,"male",33,"dengue with warning signs",2024-06-29,"Zootopia",NA
+834,"M",45,"dengue with warning signs",2024-03-30,"Agrabah",NA
+835,"male",90,"discarded",2024-05-12,"San Fransokyo ",NA
+836,"male",24,"dengue with warning signs",2024-01-27,"Radiator Springs","Hospital B"
+837,"male",23,"discarded",2024-02-16,"Arendelle",NA
+838,"female",60,"severe dengue",2024-02-01,"Zootopia","Hospital A"
+839,"male",31,"severe dengue",2024-04-03,"Zootopia",NA
+840,"M",53,"discarded",2024-02-04,"San Fransokyo ",NA
+841,"M",19,"discarded",2024-06-18,"Zootopia",NA
+842,"F",80,"dengue with warning signs",2024-06-18,"Zootopia",NA
+843,"female",45,"severe dengue",2024-03-14,"Monstropolis",NA
+844,"female",52,"discarded",2024-06-13,"Motunui",NA
+845,"male",31,"discarded",2024-01-07,"Motunui",NA
+846,"female",36,"severe dengue",2024-04-29,"Motunui",NA
+847,"male",68,"dengue with warning signs",2024-01-18,"Motunui",NA
+848,"male",55,"dengue",2024-01-29,"Agrabah","Hospital A"
+849,"male",59,"severe dengue",2024-04-25,"Monstropolis",NA
+850,"female",60,"dengue with warning signs",2024-03-08,"Zootopia",NA
+851,"male",38,"discarded",2024-02-04,"Motunui",NA
+852,"F",80,"discarded",2024-04-14,"Atlantica",NA
+853,"F",88,"dengue with warning signs",2024-02-17,"Monstropolis","Hospital B"
+854,"M",1,"discarded",2024-02-04,"San Fransokyo ","Hospital B"
+855,"F",46,"dengue",2024-04-21,"Radiator Springs",NA
+856,"F",89,"discarded",2024-06-21,"Motunui",NA
+857,"female",43,"severe dengue",2024-06-28,"Monstropolis",NA
+858,"female",27,"dengue with warning signs",2024-04-22,"Arendelle",NA
+859,"mujer",20,"severe dengue",2024-06-20,"Monstropolis",NA
+860,"mujer",39,"dengue with warning signs",2024-03-06,"Agrabah",NA
+861,"female",25,"severe dengue",2024-06-15,"Monstropolis","Hospital A"
+862,"male",89,"dengue",2024-02-14,"Agrabah",NA
+863,"F",48,"dengue with warning signs",2024-03-20,"Agrabah",NA
+864,"female",81,"severe dengue",2024-01-22,"Radiator Springs",NA
+865,"F",10,"dengue with warning signs",2024-03-30,"Arendelle",NA
+866,"F",4,"discarded",2024-04-16,"Motunui",NA
+867,"mujer",87,"dengue",2024-05-21,"Zootopia",NA
+868,"M",30,"discarded",2024-02-22,"Agrabah",NA
+869,"M",72,"dengue",2024-03-31,"Radiator Springs",NA
+870,"female",81,"severe dengue",2024-06-21,"Agrabah",NA
+871,"F",34,"discarded",2024-01-18,"Arendelle",NA
+872,"male",49,"severe dengue",2024-04-04,"Radiator Springs",NA
+873,"F",68,"dengue",2024-03-24,"Atlantica","Hospital A"
+874,"F",56,"severe dengue",2024-05-14,"Radiator Springs",NA
+875,"F",12,"dengue",2024-03-06,"Motunui",NA
+876,"F",56,"discarded",2024-04-30,"Atlantica",NA
+877,"M",7,"dengue",2024-03-06,"Atlantica",NA
+878,"female",4,"severe dengue",2024-04-25,"Zootopia",NA
+879,"F",47,"dengue",2024-03-13,"Atlantica",NA
+880,"M",20,"dengue",2024-02-13,"Atlantica",NA
+881,"female",88,"discarded",2024-06-05,"Atlantica",NA
+882,"mujer",51,"dengue",2024-02-20,"San Fransokyo ",NA
+883,"F",62,"severe dengue",2024-04-16,"Zootopia",NA
+884,"M",74,"dengue with warning signs",2024-05-28,"Atlantica",NA
+885,"F",2,"severe dengue",2024-05-25,"Agrabah",NA
+886,"mujer",10,"severe dengue",2024-01-15,"Agrabah",NA
+887,"mujer",64,"dengue with warning signs",2024-06-16,"Radiator Springs",NA
+888,"female",79,"dengue",2024-05-27,"Arendelle",NA
+889,"M",44,"discarded",2024-02-04,"San Fransokyo ",NA
+890,"F",42,"discarded",2024-05-30,"Atlantica",NA
+891,"male",41,"discarded",2024-06-21,"Zootopia",NA
+892,"male",40,"dengue",2024-06-17,"Zootopia",NA
+893,"M",20,"discarded",2024-01-04,"Motunui",NA
+894,"female",66,"discarded",2024-06-06,"Atlantica",NA
+895,"F",33,"dengue",2024-02-04,"Arendelle",NA
+896,"mujer",83,"dengue with warning signs",2024-05-18,"Atlantica",NA
+897,"female",56,"dengue with warning signs",2024-05-31,"Radiator Springs",NA
+898,"M",66,"dengue",2024-01-22,"Atlantica","Hospital B"
+899,"mujer",74,"severe dengue",2024-04-02,"Zootopia",NA
+900,"male",47,"discarded",2024-03-04,"Agrabah",NA
+901,"mujer",56,"discarded",2024-04-08,"Motunui",NA
+902,"female",32,"dengue with warning signs",2024-03-21,"Radiator Springs","Hospital A"
+903,"mujer",79,"discarded",2024-02-26,"Atlantica",NA
+904,"F",1,"discarded",2024-04-24,"Atlantica","Hospital B"
+905,"mujer",85,"dengue with warning signs",2024-06-01,"Monstropolis",NA
+906,"female",86,"dengue",2024-02-27,"Arendelle",NA
+907,"M",41,"severe dengue",2024-06-09,"Zootopia",NA
+908,"male",90,"severe dengue",2024-03-06,"Zootopia",NA
+909,"male",18,"severe dengue",2024-03-22,"Radiator Springs",NA
+910,"M",74,"dengue with warning signs",2024-01-11,"San Fransokyo ",NA
+911,"F",45,"discarded",2024-02-29,"Zootopia",NA
+912,"F",45,"dengue",2024-03-29,"Arendelle",NA
+913,"F",74,"discarded",2024-04-16,"Zootopia",NA
+914,"male",13,"dengue",2024-02-25,"Agrabah",NA
+915,"M",13,"discarded",2024-04-05,"San Fransokyo ",NA
+916,"F",86,"discarded",2024-06-25,"Zootopia","Hospital A"
+917,"M",64,"discarded",2024-02-02,"San Fransokyo ",NA
+918,"F",90,"severe dengue",2024-02-20,"Zootopia",NA
+919,"F",71,"dengue",2024-01-20,"Agrabah","Hospital B"
+920,"M",66,"discarded",2024-05-09,"San Fransokyo ",NA
+921,"male",77,"dengue",2024-01-19,"Arendelle","Hospital B"
+922,"F",72,"dengue",2024-06-23,"Motunui",NA
+923,"F",38,"dengue with warning signs",2024-05-26,"Zootopia",NA
+924,"M",80,"discarded",2024-02-24,"Zootopia",NA
+925,"mujer",30,"dengue with warning signs",2024-03-08,"San Fransokyo ",NA
+926,"mujer",74,"severe dengue",2024-06-06,"Agrabah",NA
+927,"female",84,"severe dengue",2024-01-19,"San Fransokyo ",NA
+928,"male",71,"discarded",2024-03-08,"Zootopia",NA
+929,"M",39,"discarded",2024-06-05,"Monstropolis",NA
+930,"male",27,"discarded",2024-03-01,"Zootopia",NA
+931,"mujer",62,"dengue",2024-01-27,"Agrabah","Hospital B"
+932,"M",40,"severe dengue",2024-06-23,"Agrabah",NA
+933,"M",69,"discarded",2024-03-29,"Radiator Springs",NA
+934,"F",11,"dengue with warning signs",2024-02-14,"Agrabah",NA
+935,"mujer",82,"discarded",2024-01-13,"Atlantica",NA
+936,"F",32,"discarded",2024-02-23,"Agrabah",NA
+937,"M",28,"severe dengue",2024-03-14,"San Fransokyo ",NA
+938,"female",2,"dengue with warning signs",2024-01-11,"Radiator Springs",NA
+939,"F",45,"discarded",2024-01-08,"San Fransokyo ","Hospital B"
+940,"mujer",14,"severe dengue",2024-04-11,"Arendelle",NA
+941,"female",46,"dengue with warning signs",2024-06-06,"Monstropolis",NA
+942,"female",30,"dengue with warning signs",2024-04-02,"Agrabah","Hospital A"
+943,"M",51,"dengue with warning signs",2024-04-04,"Agrabah",NA
+944,"F",86,"severe dengue",2024-06-27,"Arendelle",NA
+945,"M",85,"discarded",2024-01-03,"Motunui",NA
+946,"F",82,"severe dengue",2024-01-15,"Zootopia",NA
+947,"male",89,"dengue with warning signs",2024-06-29,"Atlantica",NA
+948,"F",41,"discarded",2024-06-16,"Atlantica",NA
+949,"male",87,"dengue with warning signs",2024-02-29,"Motunui",NA
+950,"M",32,"discarded",2024-01-13,"Agrabah",NA
+951,"F",18,"severe dengue",2024-03-19,"Motunui",NA
+952,"F",73,"severe dengue",2024-03-31,"Agrabah",NA
+953,"female",0,"severe dengue",2024-06-16,"Radiator Springs",NA
+954,"male",61,"severe dengue",2024-02-28,"Agrabah",NA
+955,"M",17,"dengue",2024-01-10,"Agrabah",NA
+956,"F",58,"dengue with warning signs",2024-03-29,"Motunui",NA
+957,"male",18,"discarded",2024-01-30,"San Fransokyo ",NA
+958,"female",8,"discarded",2024-02-20,"Zootopia",NA
+959,"F",54,"dengue with warning signs",2024-05-30,"Motunui",NA
+960,"M",14,"severe dengue",2024-05-03,"Radiator Springs",NA
+961,"M",89,"dengue with warning signs",2024-04-24,"Atlantica","Hospital A"
+962,"male",7,"discarded",2024-02-22,"San Fransokyo ",NA
+963,"male",28,"discarded",2024-04-16,"Motunui",NA
+964,"mujer",4,"severe dengue",2024-03-03,"Agrabah",NA
+965,"female",25,"dengue",2024-05-16,"Zootopia","Hospital A"
+966,"mujer",28,"severe dengue",2024-05-20,"Zootopia",NA
+967,"M",64,"dengue with warning signs",2024-02-25,"Zootopia",NA
+968,"male",73,"severe dengue",2024-05-13,"Arendelle","Hospital B"
+969,"F",20,"dengue",2024-03-08,"Motunui","Hospital B"
+970,"female",54,"dengue",2024-03-14,"Zootopia",NA
+971,"mujer",62,"dengue with warning signs",2024-05-24,"Monstropolis",NA
+972,"male",14,"discarded",2024-01-03,"Radiator Springs",NA
+973,"mujer",69,"dengue with warning signs",2024-01-03,"Atlantica",NA
+974,"male",20,"dengue with warning signs",2024-02-19,"Atlantica",NA
+975,"mujer",22,"severe dengue",2024-03-30,"Arendelle",NA
+976,"mujer",38,"dengue",2024-03-02,"San Fransokyo ",NA
+977,"female",61,"dengue",2024-01-26,"San Fransokyo ",NA
+978,"female",40,"dengue with warning signs",2024-01-26,"Atlantica",NA
+979,"M",79,"dengue with warning signs",2024-05-21,"Agrabah","Hospital B"
+980,"F",74,"dengue with warning signs",2024-04-12,"Radiator Springs",NA
+981,"F",14,"severe dengue",2024-04-26,"Atlantica","Hospital A"
+982,"male",80,"discarded",2024-04-17,"Atlantica",NA
+983,"female",33,"dengue with warning signs",2024-05-01,"Radiator Springs",NA
+984,"M",77,"dengue",2024-03-21,"Monstropolis",NA
+985,"M",21,"dengue with warning signs",2024-02-15,"Arendelle",NA
+986,"F",66,"dengue with warning signs",2024-05-29,"Arendelle",NA
+987,"male",50,"dengue with warning signs",2024-03-11,"Monstropolis",NA
+988,"M",37,"discarded",2024-04-09,"Agrabah",NA
+989,"male",10,"dengue with warning signs",2024-06-11,"Agrabah","Hospital B"
+990,"F",26,"severe dengue",2024-03-24,"Agrabah",NA
+991,"female",31,"discarded",2024-01-17,"San Fransokyo ","Hospital A"
+992,"M",77,"severe dengue",2024-02-24,"Zootopia",NA
+993,"female",5,"severe dengue",2024-03-16,"Motunui",NA
+994,"M",13,"dengue",2024-01-10,"San Fransokyo ",NA
+995,"mujer",89,"discarded",2024-01-26,"Radiator Springs",NA
+996,"female",76,"dengue with warning signs",2024-01-16,"Agrabah",NA
+997,"M",22,"dengue",2024-04-28,"Agrabah",NA
+998,"F",9,"dengue with warning signs",2024-01-22,"San Fransokyo ",NA
+999,"M",59,"dengue with warning signs",2024-05-16,"Arendelle",NA
+1000,"mujer",79,"discarded",2024-01-25,"Zootopia","Hospital A"

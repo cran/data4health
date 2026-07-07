@@ -1,0 +1,501 @@
+"NAME_GEO","CODE_GEO","LOCALCOD","DATE_BRTHD","DATE_INI","SEXO","DENGUE_TYPE","HOSPITALISED","RESULT_LABORATORY","NOTES","SEROTYPE"
+"Arendelle",100097,"LOC-12",1994-01-08,2024-05-06,"F","1","N","Negative",NA,"1"
+"Arendelle",100008,"LOC-15",1955-01-18,2023-07-05,"M","3","N","Positive","Contacto domiciliario",NA
+"Agrabah",100072,"LOC-16",2021-01-01,2023-06-05,"F","1","N","Positive","Imported case","1"
+"Agrabah",100003,"LOC-7",1975-01-13,2023-05-14,"F","1","S","Positive",NA,NA
+"Radiator Springs",100081,"LOC-13",1945-01-20,2024-06-05,"M","1","N","Negative",NA,NA
+"Arendelle",100010,"LOC-9",1970-01-14,2024-04-19,"F","1","N","Positive",NA,NA
+"Zootopia",100040,"LOC-3",1973-01-13,2024-10-18,"F","1","N","Positive","Imported case",NA
+"Zootopia",100017,"LOC-7",1956-01-18,2023-04-03,"F","1","N","Positive",NA,NA
+"Motunui",100027,"LOC-1",1958-01-17,2024-08-20,"F","1","S","Positive",NA,"3"
+NA,100081,"LOC-16",1997-01-07,2023-05-19,"M","1","S","Positive","Contacto domiciliario","1"
+"Monstropolis",100068,"LOC-13",2006-01-05,2023-07-11,"M","2","N","Positive",NA,NA
+"Motunui",100062,"LOC-6",1980-01-12,2024-01-27,"F","1","N","Negative",NA,"3"
+"Arendelle",100088,"LOC-20",1964-01-16,2024-08-22,"M","1","N","Negative",NA,NA
+"Motunui",100039,"LOC-13",1971-01-14,2024-04-03,"M","3","N","Positive","Imported case",NA
+"Atlantica",100085,"LOC-1",1962-01-16,2023-07-12,"M","2","N","Positive",NA,NA
+"Monstropolis",100019,"LOC-15",1982-01-11,2024-02-29,"M","1","N","Positive",NA,NA
+"Monstropolis",100084,"LOC-11",1985-01-10,2024-05-18,"M","2","N","Positive",NA,NA
+"Arendelle",100053,"LOC-1",2013-01-03,2024-09-19,"F","1","N","Positive",NA,NA
+"Arendelle",100037,"LOC-10",1955-01-18,2023-02-17,NA,"1","N","Positive","Imported case","3"
+"Motunui",100091,"LOC-19",2000-01-07,2024-09-15,"M","1","N","Negative",NA,NA
+"Atlantica",100097,"LOC-2",1967-01-15,2023-04-13,"F","1","N","Positive",NA,NA
+"Motunui",100005,"LOC-11",2001-01-06,2023-09-21,"M","3","N","Positive",NA,NA
+"Arendelle",100084,"LOC-9",1991-01-09,2024-08-16,"F","1","N","Positive",NA,NA
+"Zootopia",100051,"LOC-14",1975-01-13,2024-07-05,"M","1","N","Positive",NA,NA
+"Motunui",100098,"LOC-17",1974-01-13,2023-03-15,"F","1","N","Negative",NA,"3"
+"Arendelle",100054,"LOC-2",1995-01-08,2024-05-25,"F","1","N","Negative",NA,NA
+"Atlantica",100022,"LOC-4",1999-01-07,2023-03-12,"F","1","N","Negative",NA,NA
+"Motunui",100084,"LOC-8",1957-01-17,2023-01-22,"M","2","N","Negative",NA,NA
+"Atlantica",100026,"LOC-17",1994-01-08,2024-10-20,NA,"2","N","Positive","Contacto domiciliario",NA
+"Radiator Springs",100051,"LOC-1",1956-01-18,2024-03-06,"M","3","S","Positive",NA,NA
+"Monstropolis",100007,"LOC-4",1989-01-09,2024-07-31,"F","1","S",NA,NA,NA
+"Atlantica",100064,"LOC-1",1979-01-12,2023-08-10,NA,"2","N","Positive",NA,NA
+"Radiator Springs",100047,"LOC-9",1995-01-08,2024-01-30,"F","3","N","Positive","Contacto domiciliario","4"
+"Motunui",100005,"LOC-5",1969-01-14,2024-04-24,"M","1","S","Negative","Contacto domiciliario",NA
+"Radiator Springs",100052,"LOC-16",2001-01-06,2024-06-16,"F",NA,"S","Positive",NA,NA
+"Atlantica",100050,"LOC-15",2019-01-02,2024-07-11,"F","1","N","Positive","Imported case",NA
+"Radiator Springs",100088,"LOC-13",1993-01-08,2024-07-10,"M","1","N","Positive",NA,"4"
+"Arendelle",100061,"LOC-15",2000-01-07,2023-06-29,"M","1","N",NA,NA,NA
+"Agrabah",100082,"LOC-15",1982-01-11,2023-11-07,"F","1","N","Positive",NA,"3"
+"Atlantica",100095,"LOC-2",1944-01-21,2023-06-12,"F","1","N","Positive","Imported case","1"
+"Zootopia",100005,"LOC-2",1955-01-18,2023-01-08,"M","2","S","Positive",NA,NA
+"Arendelle",100032,"LOC-11",1957-01-17,2024-01-17,"F","2","S","Pending",NA,NA
+"Radiator Springs",100087,"LOC-8",1997-01-07,2023-03-04,"F","1","N","Negative",NA,"3"
+"Agrabah",100076,"LOC-19",1962-01-16,2023-03-18,"F","3","S","Negative",NA,"2"
+"Motunui",100042,"LOC-20",1972-01-14,2024-12-03,NA,"1","N",NA,NA,"2"
+"Zootopia",100078,"LOC-15",1972-01-14,2023-08-15,"M","1","N","Positive",NA,NA
+"Atlantica",100097,"LOC-4",2001-01-06,2024-03-16,"M","2","N","Negative",NA,NA
+"Atlantica",100047,"LOC-4",2018-01-02,2023-06-19,"F","1","N","Pending",NA,"1"
+"Zootopia",100083,"LOC-4",1991-01-09,2023-03-02,"M","2","N","Positive",NA,NA
+"Arendelle",100043,"LOC-18",1973-01-13,2023-04-26,"M","1","N","Negative","Imported case",NA
+"Motunui",100016,"LOC-11",1988-01-10,2023-09-01,"M","1","N","Negative",NA,NA
+"Arendelle",100056,"LOC-20",1969-01-14,2024-10-07,"M","1","N","Positive",NA,NA
+"Motunui",100060,"LOC-7",1969-01-14,2024-08-23,"M","1","N","Negative","Imported case",NA
+"Atlantica",100036,"LOC-19",1971-01-14,2023-06-19,"M","2","N","Pending",NA,"4"
+"Zootopia",100031,"LOC-17",2010-01-04,2023-09-25,"M","1","S","Positive",NA,NA
+"Motunui",100053,"LOC-19",1994-01-08,2023-09-14,"F","1","N","Pending",NA,NA
+"Agrabah",100010,"LOC-4",1974-01-13,2023-09-04,"M","3","N","Positive",NA,NA
+"Radiator Springs",100085,"LOC-2",2019-01-02,2023-11-05,"M","1","S","Negative","Imported case","3"
+"Arendelle",100061,"LOC-6",1968-01-15,2024-01-23,"F","1","N","Positive","Contacto domiciliario","1"
+"Monstropolis",100054,"LOC-11",2015-01-03,2024-04-04,"M","3","S","Negative",NA,NA
+"Motunui",100038,"LOC-3",1963-01-16,2023-09-27,"F","1","S","Positive",NA,NA
+"Arendelle",100088,"LOC-20",2010-01-04,2023-02-09,"M","2","S","Positive","Imported case",NA
+"Zootopia",100003,"LOC-19",1956-01-18,2024-04-06,"F","1","N","Negative",NA,NA
+"Atlantica",100066,"LOC-9",1984-01-11,2024-11-19,"F","1","N","Negative",NA,NA
+"Zootopia",100069,"LOC-15",1958-01-17,2023-11-02,"M","1",NA,"Positive",NA,NA
+NA,100070,"LOC-11",1962-01-16,2024-09-19,"M","1","S","Negative",NA,NA
+"Arendelle",100059,"LOC-8",1946-01-20,2023-11-28,"F","1","N","Positive",NA,NA
+"Radiator Springs",100003,"LOC-17",1970-01-14,2023-04-29,"F","1","N","Pending",NA,NA
+"Arendelle",100098,"LOC-5",2007-01-05,2023-05-24,"F","1","S","Positive",NA,NA
+"Monstropolis",100042,"LOC-12",1996-01-08,2023-04-29,"M",NA,"N","Positive",NA,NA
+"Arendelle",100082,"LOC-20",1991-01-09,2023-07-24,"F","1","S","Positive",NA,NA
+"Arendelle",100097,"LOC-3",1991-01-09,2023-09-15,"M","1","S","Positive","Imported case",NA
+"Atlantica",100090,"LOC-13",1981-01-11,2023-04-05,"F",NA,"N","Negative",NA,NA
+"Monstropolis",100023,"LOC-19",1974-01-13,2023-11-05,"F","1","N","Positive",NA,NA
+"Agrabah",100075,"LOC-15",2012-01-04,2023-09-28,"F","1","N","Negative",NA,NA
+"Arendelle",100049,"LOC-16",2010-01-04,2024-07-17,"M","1","N","Negative",NA,NA
+"Atlantica",100019,"LOC-17",1986-01-10,2024-05-14,"M","1","N","Positive",NA,NA
+"Motunui",100024,"LOC-14",1992-01-09,2024-07-29,"F","1","N","Negative",NA,NA
+"Atlantica",100027,"LOC-13",1950-01-19,2024-08-18,"M","1","N","Positive","Imported case",NA
+"Motunui",100001,"LOC-10",1967-01-15,2023-01-12,"F","1","N","Positive",NA,NA
+NA,100077,"LOC-20",2021-01-01,2024-10-19,"M","2","N","Negative","Contacto domiciliario","2"
+"Agrabah",100042,"LOC-8",1969-01-14,2024-04-27,"F","2","N","Negative","Contacto domiciliario",NA
+"Motunui",100081,"LOC-17",1946-01-20,2023-07-28,"M","3","N","Positive","Imported case","1"
+"Motunui",100041,"LOC-13",1953-01-18,2024-05-27,NA,"2","N","Positive",NA,NA
+"Atlantica",100054,"LOC-1",1971-01-14,2023-05-23,"M","2","S","Negative",NA,NA
+"Motunui",100060,"LOC-2",1954-01-18,2023-11-21,"F","2","N","Positive",NA,NA
+"Motunui",100041,"LOC-14",2018-01-02,2024-11-15,"F","2","N","Pending","Imported case","2"
+"Arendelle",100057,"LOC-11",2019-01-02,2024-04-04,"F","3","N","Negative",NA,NA
+"Arendelle",100001,"LOC-19",1981-01-11,2024-01-05,"F","1","S","Pending",NA,"2"
+"Atlantica",100029,"LOC-5",1951-01-19,2024-05-07,"M","1","N","Negative",NA,NA
+"Radiator Springs",100034,"LOC-16",1947-01-20,2023-07-23,"M","3","N",NA,NA,"1"
+"Zootopia",100091,"LOC-5",1957-01-17,2024-11-05,"M","2","N","Positive",NA,"3"
+"Motunui",100049,"LOC-20",2000-01-07,2023-05-13,"F","3","N","Positive",NA,"3"
+"Arendelle",100032,"LOC-11",1987-01-10,2023-12-12,"F","1","N","Positive",NA,"4"
+"Radiator Springs",100048,"LOC-4",2016-01-03,2024-02-13,"F","2","N","Positive","Imported case",NA
+"Atlantica",100083,"LOC-10",2022-01-01,2024-05-26,"M","2","N","Negative",NA,NA
+"Motunui",100081,"LOC-7",1978-01-12,2023-08-06,"F","2","S",NA,NA,"2"
+"Agrabah",100082,"LOC-6",1989-01-09,2024-01-15,"M","1","N","Positive",NA,NA
+"Atlantica",100098,"LOC-17",1953-01-18,2024-04-25,"M","1","S","Positive",NA,NA
+"Motunui",100047,"LOC-19",1961-01-16,2023-06-05,"F","1","S","Positive",NA,NA
+"Arendelle",100028,"LOC-18",1954-01-18,2024-12-29,NA,"2","N","Positive",NA,"1"
+"Arendelle",100092,"LOC-3",1963-01-16,2024-08-07,"M","1","S","Negative",NA,NA
+"Motunui",100032,"LOC-11",1984-01-11,2024-08-09,"F","1","S","Negative",NA,"1"
+"Radiator Springs",100070,"LOC-4",1946-01-20,2024-09-24,"M","1","N","Negative",NA,NA
+"Zootopia",100074,"LOC-3",1943-01-21,2023-10-28,"M","1","N","Negative","Imported case",NA
+"Radiator Springs",100068,"LOC-18",1992-01-09,2024-02-12,"M",NA,"N","Negative",NA,NA
+"Arendelle",100010,"LOC-16",1997-01-07,2024-11-24,"M","1","N","Pending",NA,"3"
+"Arendelle",100096,"LOC-12",1952-01-19,2024-08-05,"F","3","S","Positive",NA,"4"
+"Arendelle",100079,"LOC-4",1953-01-18,2023-07-24,"M","1","N","Positive",NA,NA
+"Agrabah",100055,"LOC-2",1995-01-08,2023-08-19,"F","1","N","Negative",NA,"3"
+"Zootopia",100053,"LOC-8",1978-01-12,2023-05-22,"F","1","N","Positive",NA,NA
+"Atlantica",100021,"LOC-17",1995-01-08,2023-08-03,"M","2","N","Pending",NA,NA
+"Arendelle",100076,"LOC-12",1954-01-18,2024-10-18,"F","1","N","Negative",NA,NA
+"Agrabah",100027,"LOC-9",1965-01-15,2024-11-19,"M","1","N","Positive",NA,NA
+"Monstropolis",100040,"LOC-12",2001-01-06,2024-09-16,NA,"1",NA,"Negative",NA,NA
+"Arendelle",100085,"LOC-17",1972-01-14,2023-10-31,"M","2","N","Negative",NA,NA
+"Arendelle",100011,"LOC-8",1952-01-19,2023-08-20,"M","1","N","Positive",NA,NA
+"Atlantica",100010,"LOC-2",1990-01-09,2023-05-26,NA,"1","N","Negative",NA,NA
+"Arendelle",100071,"LOC-11",1999-01-07,2023-04-27,"F","1","S","Negative",NA,"1"
+"Motunui",100078,"LOC-2",1991-01-09,2024-12-28,"F","1","N","Pending",NA,NA
+"Motunui",100097,"LOC-12",1949-01-19,2023-03-03,"M","1","N","Pending",NA,NA
+NA,100022,"LOC-4",1957-01-17,2024-01-28,"F","1","N","Pending",NA,NA
+"Motunui",100077,"LOC-20",2020-01-02,2024-08-03,"M","1","N","Negative","Imported case","1"
+"Arendelle",100096,"LOC-4",1978-01-12,2023-05-29,"M","2","N","Positive",NA,NA
+"Motunui",100095,"LOC-2",1962-01-16,2023-11-19,"M","1",NA,"Positive","Contacto domiciliario",NA
+"Radiator Springs",100068,"LOC-19",2005-01-05,2023-01-22,"F","1","N",NA,NA,"3"
+"Zootopia",100060,"LOC-2",1944-01-21,2023-04-25,"F","1","N","Positive",NA,NA
+"Arendelle",100032,"LOC-4",2012-01-04,2023-05-03,"F","2","N","Negative","Imported case","1"
+"Radiator Springs",100099,"LOC-20",1986-01-10,2024-02-27,"F","1","S","Positive","Imported case",NA
+"Zootopia",100045,"LOC-8",1989-01-09,2023-01-13,"F","3","N","Positive","Imported case",NA
+"Arendelle",100099,"LOC-13",1966-01-15,2024-03-16,NA,"1","N","Negative","Imported case",NA
+"Monstropolis",100033,"LOC-3",1993-01-08,2023-10-01,"F","2","S","Positive",NA,NA
+"Monstropolis",100091,"LOC-2",1989-01-09,2024-02-27,"M","1","N","Negative",NA,NA
+NA,100017,"LOC-15",1959-01-17,2024-10-03,"F","3","N","Negative","Imported case",NA
+"Agrabah",100021,"LOC-12",1966-01-15,2023-04-22,"M","1","N","Positive",NA,NA
+"Arendelle",100084,"LOC-7",1951-01-19,2023-10-10,"F","1",NA,NA,NA,NA
+"Arendelle",100032,"LOC-18",1960-01-17,2024-08-25,"M","1","N","Positive",NA,NA
+"Motunui",100024,"LOC-8",1996-01-08,2024-10-27,"M",NA,"S","Negative",NA,NA
+"Arendelle",100049,"LOC-17",1950-01-19,2023-01-11,"F","2","N","Positive","Contacto domiciliario",NA
+"Radiator Springs",100082,"LOC-15",2007-01-05,2024-11-20,"F","2","S","Positive",NA,NA
+"Arendelle",100031,"LOC-2",2019-01-02,2023-09-27,"F","2","N","Positive","Imported case",NA
+"Arendelle",100022,"LOC-17",1948-01-20,2023-01-02,"M","1","N","Negative","Contacto domiciliario","3"
+"Arendelle",100054,"LOC-1",1982-01-11,2024-01-29,"F","1","N","Positive","Imported case",NA
+"Arendelle",100031,"LOC-12",2002-01-06,2023-02-18,"M","1","N","Positive",NA,NA
+"Zootopia",100002,"LOC-10",1966-01-15,2023-09-29,"F","1","N","Positive",NA,NA
+"Atlantica",100024,"LOC-8",1992-01-09,2023-10-13,"F","1","S","Positive",NA,"1"
+"Radiator Springs",100098,"LOC-8",1948-01-20,2024-08-12,"M","2","S","Pending",NA,NA
+"Motunui",100050,"LOC-7",1967-01-15,2024-09-11,"M","3","N","Positive","Imported case",NA
+"Agrabah",100019,"LOC-20",1998-01-07,2023-10-12,"M",NA,"N","Negative",NA,NA
+"Radiator Springs",100092,"LOC-15",2021-01-01,2024-12-27,"F","2","N","Pending","Imported case",NA
+"Zootopia",100046,"LOC-12",2010-01-04,2023-03-25,NA,"1","N","Positive",NA,NA
+"Radiator Springs",100051,"LOC-4",1972-01-14,2023-12-06,"F","1","N","Positive",NA,NA
+"Monstropolis",100030,"LOC-18",1955-01-18,2023-05-26,"F","2","N","Negative","Imported case","4"
+NA,100069,"LOC-14",1998-01-07,2024-09-25,"M","1",NA,"Positive",NA,NA
+"Motunui",100078,"LOC-8",1963-01-16,2024-04-14,"M","2","S","Pending",NA,NA
+"Arendelle",100011,"LOC-15",1965-01-15,2023-12-27,"M","2","N",NA,NA,NA
+"Arendelle",100057,"LOC-13",2009-01-04,2024-06-30,"F","2","S","Positive","Contacto domiciliario","1"
+"Arendelle",100054,"LOC-18",2002-01-06,2024-10-15,"M","1","N","Negative",NA,NA
+"Zootopia",100086,"LOC-17",2020-01-02,2023-01-14,"F","3","N","Negative","Contacto domiciliario","4"
+"Motunui",100094,"LOC-17",1983-01-11,2024-10-26,"F","3","S","Negative",NA,NA
+"Zootopia",100009,"LOC-8",1988-01-10,2023-08-12,"M","1","N","Negative",NA,NA
+"Motunui",100036,"LOC-11",1973-01-13,2023-05-28,"M","1","N","Positive",NA,NA
+"Arendelle",100078,"LOC-7",1950-01-19,2023-09-09,"F","1","N","Negative",NA,NA
+"Monstropolis",100075,"LOC-6",1982-01-11,2024-09-10,"F","1","S","Positive",NA,NA
+"Monstropolis",100078,"LOC-3",1996-01-08,2023-05-13,"M","1","N","Pending",NA,NA
+"Arendelle",100020,"LOC-1",1986-01-10,2024-06-12,"M","1","S","Positive",NA,NA
+"Motunui",100064,"LOC-6",2006-01-05,2023-06-11,"F","1","N","Negative","Contacto domiciliario",NA
+"Motunui",100085,"LOC-19",1972-01-14,2024-03-20,"F","3",NA,"Negative",NA,"3"
+"Atlantica",100084,"LOC-19",1947-01-20,2024-05-01,"F","1",NA,"Positive","Imported case",NA
+"Zootopia",100092,"LOC-14",2002-01-06,2024-10-22,"F","1","S","Pending","Imported case",NA
+"Arendelle",100056,"LOC-2",1959-01-17,2023-04-06,"M","2","N","Positive",NA,NA
+"Monstropolis",100045,"LOC-12",2007-01-05,2024-06-23,"M","2","N","Negative",NA,NA
+"Radiator Springs",100066,"LOC-9",1992-01-09,2024-07-28,"M","1","N","Positive","Imported case","3"
+"Motunui",100067,"LOC-14",1955-01-18,2024-04-17,"F","1","N","Pending",NA,NA
+"Motunui",100017,"LOC-14",2013-01-03,2024-01-30,"F","1","N","Negative",NA,NA
+"Motunui",100040,"LOC-7",2008-01-05,2023-12-03,"F","2","N","Negative",NA,NA
+"Arendelle",100009,"LOC-4",1955-01-18,2023-07-12,"F","2",NA,"Positive",NA,"2"
+"Monstropolis",100094,"LOC-5",2016-01-03,2023-07-18,"F","2","N","Positive",NA,NA
+"Zootopia",100082,"LOC-17",2019-01-02,2023-04-20,"M","2","N","Negative","Imported case",NA
+"Arendelle",100029,"LOC-19",1961-01-16,2024-05-31,"F","1","N","Positive",NA,NA
+"Arendelle",100003,"LOC-13",1972-01-14,2023-09-21,NA,"3","S","Positive","Imported case",NA
+"Arendelle",100037,"LOC-18",1992-01-09,2023-12-11,"M","1","N","Pending",NA,"4"
+"Atlantica",100051,"LOC-10",1972-01-14,2023-08-23,"F","1","N","Positive","Contacto domiciliario",NA
+"Zootopia",100093,"LOC-7",1995-01-08,2023-10-26,"M","1","N","Positive",NA,NA
+"Atlantica",100011,"LOC-2",1968-01-15,2023-10-07,"F","2","N","Pending",NA,NA
+"Arendelle",100054,"LOC-10",1988-01-10,2023-09-23,"M","1","N","Negative",NA,"1"
+NA,100090,"LOC-14",1982-01-11,2023-11-27,"F","3","N","Positive",NA,NA
+"Motunui",100009,"LOC-8",2022-01-01,2024-06-07,"M","2","N","Positive","Imported case",NA
+"Zootopia",100039,"LOC-4",2016-01-03,2023-06-05,"M","2","S","Positive",NA,NA
+"Arendelle",100035,"LOC-4",1999-01-07,2023-08-10,"F","1","N","Positive",NA,"1"
+"Arendelle",100056,"LOC-4",1964-01-16,2023-11-16,"M","1",NA,"Positive",NA,NA
+"Motunui",100039,"LOC-17",2012-01-04,2023-10-20,NA,"1","N","Positive",NA,NA
+"Zootopia",100067,"LOC-3",2006-01-05,2023-10-25,"F","1","N","Positive",NA,NA
+"Arendelle",100002,"LOC-1",2022-01-01,2023-07-08,"F","1","N","Positive",NA,NA
+"Atlantica",100028,"LOC-17",1976-01-13,2024-10-24,"F","1","N","Positive",NA,"1"
+"Monstropolis",100083,"LOC-19",2002-01-06,2024-11-17,"F","1","S","Positive",NA,NA
+"Atlantica",100019,"LOC-12",2002-01-06,2024-09-06,"M","1","N","Negative",NA,"2"
+"Motunui",100056,"LOC-5",1956-01-18,2024-06-16,"F","2","N","Positive",NA,NA
+"Arendelle",100068,"LOC-12",1951-01-19,2024-02-22,"M","1","N","Positive","Imported case",NA
+NA,100091,"LOC-15",2013-01-03,2024-10-15,"F","1","S","Negative",NA,NA
+"Agrabah",100044,"LOC-3",2019-01-02,2023-05-16,"M","2","N","Positive","Imported case",NA
+"Agrabah",100029,"LOC-4",1952-01-19,2024-07-26,"F","3","N","Negative","Imported case",NA
+"Radiator Springs",100005,"LOC-16",1971-01-14,2024-09-09,"F","1",NA,"Negative","Imported case","4"
+"Arendelle",100049,"LOC-4",1996-01-08,2024-04-28,"M","1","S","Positive",NA,"3"
+"Motunui",100042,"LOC-6",2014-01-03,2024-02-03,"F","1","N","Positive","Imported case","3"
+"Arendelle",100082,"LOC-4",1949-01-19,2024-08-05,"F","1","N",NA,"Imported case",NA
+"Arendelle",100037,"LOC-18",1979-01-12,2024-06-19,"F","1","N",NA,NA,NA
+"Arendelle",100057,"LOC-11",1970-01-14,2024-12-01,"M","1","N","Positive","Contacto domiciliario",NA
+"Zootopia",100024,"LOC-14",1979-01-12,2023-01-24,"M","1","N","Positive",NA,NA
+"Atlantica",100019,"LOC-5",1998-01-07,2023-08-15,"M","1","N","Positive",NA,NA
+"Arendelle",100010,"LOC-7",1955-01-18,2023-11-10,"M","1","N","Pending",NA,NA
+"Zootopia",100006,"LOC-1",2006-01-05,2023-11-26,"M","2","N","Negative","Imported case",NA
+"Arendelle",100090,"LOC-17",2007-01-05,2023-11-09,"M","1","N","Positive","Imported case","3"
+"Monstropolis",100099,"LOC-2",1972-01-14,2023-05-21,"M","2","N","Negative","Contacto domiciliario",NA
+"Radiator Springs",100006,"LOC-13",1946-01-20,2023-11-22,"M","2","N","Positive","Imported case",NA
+"Motunui",100043,"LOC-15",1965-01-15,2024-08-19,"F","1","N","Positive","Imported case",NA
+"Radiator Springs",100062,"LOC-2",1991-01-09,2024-05-17,"F","1","N","Pending",NA,NA
+"Monstropolis",100096,"LOC-16",1961-01-16,2023-04-21,"M","2","N","Negative","Imported case","3"
+"Motunui",100008,"LOC-11",1948-01-20,2024-01-22,"F","1","N","Positive",NA,NA
+"Motunui",100092,"LOC-19",2007-01-05,2024-05-17,"F","2","N","Negative",NA,NA
+"Arendelle",100020,"LOC-20",1985-01-10,2023-11-26,"M","2","N","Pending","Imported case","2"
+"Zootopia",100009,"LOC-11",2007-01-05,2024-04-09,"F","2","N","Positive",NA,"4"
+"Arendelle",100085,"LOC-20",1973-01-13,2024-10-04,"F","1","S","Positive","Contacto domiciliario","1"
+"Atlantica",100083,"LOC-20",1993-01-08,2023-02-07,"F","2","N","Negative",NA,NA
+"Arendelle",100076,"LOC-17",1965-01-15,2023-02-01,"M","2","N","Pending","Imported case",NA
+"Monstropolis",100054,"LOC-17",1983-01-11,2023-10-23,"F","2","N","Positive",NA,NA
+"Motunui",100027,"LOC-8",1993-01-08,2024-07-16,"F","1","N","Positive","Imported case","4"
+"Atlantica",100071,"LOC-17",1959-01-17,2024-11-13,"F","1","N","Positive",NA,NA
+"Arendelle",100091,"LOC-7",1986-01-10,2024-08-21,"M","1","S","Positive",NA,"2"
+"Arendelle",100025,"LOC-20",1980-01-12,2023-07-10,"F",NA,"N","Negative",NA,NA
+"Zootopia",100006,"LOC-10",1987-01-10,2023-09-18,"F","1",NA,"Positive",NA,NA
+NA,100054,"LOC-18",1979-01-12,2024-04-14,"M","2","N",NA,NA,NA
+"Arendelle",100044,"LOC-3",1993-01-08,2023-06-24,"M","2","N","Positive",NA,NA
+"Arendelle",100094,"LOC-20",1945-01-20,2024-02-29,"F","2","N","Positive","Contacto domiciliario",NA
+"Zootopia",100055,"LOC-10",1999-01-07,2023-08-22,"M","2","N","Positive",NA,NA
+"Atlantica",100029,"LOC-16",1966-01-15,2024-11-28,"M","1","N","Positive","Contacto domiciliario",NA
+"Monstropolis",100076,"LOC-18",2012-01-04,2023-10-29,"M","1","N","Positive",NA,"1"
+"Arendelle",100054,"LOC-15",1985-01-10,2023-06-23,"F","1","N","Positive",NA,NA
+"Motunui",100038,"LOC-7",2007-01-05,2024-06-06,"F","1","N","Positive",NA,NA
+"Zootopia",100037,"LOC-9",1998-01-07,2024-05-14,"M","1","N","Positive",NA,"4"
+"Arendelle",100055,"LOC-11",1969-01-14,2024-05-29,"M","1","S","Negative",NA,NA
+"Radiator Springs",100072,"LOC-17",1959-01-17,2023-03-16,"M","1","N","Positive","Imported case",NA
+"Arendelle",100024,"LOC-16",2001-01-06,2023-07-06,"F","3","N","Positive",NA,NA
+"Monstropolis",100058,"LOC-13",1993-01-08,2024-12-13,"F","1","N","Positive",NA,NA
+"Radiator Springs",100025,"LOC-6",1979-01-12,2023-07-24,"M","1","N","Positive",NA,NA
+"Arendelle",100059,"LOC-11",1950-01-19,2023-11-30,"F","2","N","Positive","Imported case",NA
+"Arendelle",100035,"LOC-3",2022-01-01,2023-07-15,"M","1","N",NA,NA,"1"
+"Monstropolis",100044,"LOC-16",1970-01-14,2023-09-14,"F","1","N","Pending","Contacto domiciliario","1"
+"Agrabah",100098,"LOC-11",1943-01-21,2024-06-17,NA,"1","N","Negative",NA,NA
+NA,100076,"LOC-17",1972-01-14,2024-06-27,"M","3","N","Positive",NA,NA
+"Zootopia",100053,"LOC-2",1972-01-14,2024-09-16,"F","3","N","Negative","Imported case","3"
+"Motunui",100013,"LOC-16",1947-01-20,2023-05-13,"F","1","N","Negative","Imported case",NA
+"Monstropolis",100060,"LOC-7",2004-01-06,2024-01-26,"M",NA,"N","Negative",NA,NA
+"Arendelle",100089,"LOC-10",1950-01-19,2024-04-23,"F","3","N","Negative",NA,"4"
+"Arendelle",100004,"LOC-2",1952-01-19,2023-05-18,"M","1","N","Positive",NA,NA
+"Arendelle",100040,"LOC-19",1970-01-14,2024-03-31,NA,"1",NA,"Positive",NA,NA
+"Motunui",100097,"LOC-6",1985-01-10,2023-09-30,NA,"2","N","Positive",NA,"4"
+"Arendelle",100094,"LOC-13",1968-01-15,2023-11-05,"F","1","N","Positive",NA,NA
+"Zootopia",100036,"LOC-8",1946-01-20,2024-02-26,"M","1","N","Positive","Imported case",NA
+"Radiator Springs",100023,"LOC-16",2018-01-02,2024-08-10,"F","1","N","Negative",NA,NA
+"Atlantica",100033,"LOC-3",1970-01-14,2023-03-28,"F","1","N","Positive",NA,NA
+"Zootopia",100009,"LOC-4",1997-01-07,2024-03-04,"M","3","N","Positive","Contacto domiciliario",NA
+"Radiator Springs",100094,"LOC-2",1978-01-12,2023-05-09,"M","3","N","Positive","Imported case","1"
+"Arendelle",100073,"LOC-13",1954-01-18,2024-11-25,"M","1","N","Negative","Imported case","1"
+"Atlantica",100069,"LOC-2",1969-01-14,2023-10-24,"F","3","S","Positive",NA,NA
+"Agrabah",100038,"LOC-2",2021-01-01,2024-10-13,"F",NA,"N","Negative",NA,NA
+"Atlantica",100057,"LOC-17",1969-01-14,2024-12-13,"M","3",NA,"Positive",NA,NA
+"Radiator Springs",100007,"LOC-13",1984-01-11,2023-02-25,"M","2","N","Positive",NA,"3"
+NA,100046,"LOC-13",1977-01-12,2024-07-07,"F","1","N","Positive",NA,NA
+"Arendelle",100032,"LOC-9",1949-01-19,2024-11-16,"M","2","S","Positive",NA,NA
+"Zootopia",100002,"LOC-15",1973-01-13,2024-09-06,"F","2","N","Positive",NA,NA
+"Agrabah",100059,"LOC-5",1966-01-15,2024-06-29,"M","1","S","Pending",NA,NA
+"Arendelle",100044,"LOC-19",1971-01-14,2023-04-17,"M","3","N","Positive",NA,"3"
+"Zootopia",100029,"LOC-8",1986-01-10,2024-10-13,"F","1","N","Positive","Imported case",NA
+"Radiator Springs",100086,"LOC-15",1973-01-13,2023-04-05,"F","2","N","Positive",NA,"2"
+"Arendelle",100084,"LOC-12",1973-01-13,2024-06-09,"M","1","N","Negative",NA,NA
+"Motunui",100055,"LOC-17",2011-01-04,2023-05-27,"M","1","N","Positive","Contacto domiciliario",NA
+"Motunui",100027,"LOC-7",1996-01-08,2023-09-23,"M","1","N","Positive",NA,NA
+"Atlantica",100030,"LOC-12",1963-01-16,2024-05-04,"F","1","N","Negative",NA,NA
+"Atlantica",100021,"LOC-15",1967-01-15,2023-08-15,"F","1","N","Negative","Imported case",NA
+"Agrabah",100051,"LOC-2",2013-01-03,2023-06-02,"M","3","N","Negative",NA,NA
+"Arendelle",100019,"LOC-16",1989-01-09,2023-11-13,"M","2","N","Positive","Imported case",NA
+"Agrabah",100010,"LOC-5",1975-01-13,2023-06-23,"F","3","S","Positive",NA,"3"
+"Arendelle",100005,"LOC-19",1946-01-20,2024-06-17,"F","1","N","Positive",NA,"1"
+"Arendelle",100042,"LOC-6",1950-01-19,2024-02-15,"M","2","N",NA,NA,NA
+"Arendelle",100049,"LOC-12",1972-01-14,2023-06-18,NA,"1","N","Pending","Imported case",NA
+"Arendelle",100049,"LOC-11",2001-01-06,2023-04-21,"M","1","N","Positive","Imported case","3"
+"Arendelle",100049,"LOC-4",1999-01-07,2024-02-27,"F","1","N","Negative","Contacto domiciliario",NA
+"Zootopia",100042,"LOC-8",1966-01-15,2024-10-17,"F","2","N","Positive","Imported case",NA
+"Atlantica",100049,"LOC-16",2008-01-05,2024-06-21,"M","2",NA,"Positive",NA,NA
+"Motunui",100018,"LOC-3",1949-01-19,2023-07-08,"M","1","S","Negative","Imported case","2"
+"Atlantica",100091,"LOC-6",2011-01-04,2024-11-02,"M","2","N","Positive",NA,"1"
+"Motunui",100001,"LOC-10",2009-01-04,2023-07-30,"F","1","N","Negative","Imported case",NA
+"Motunui",100003,"LOC-10",1997-01-07,2024-10-16,"M","2","N","Positive",NA,"1"
+"Monstropolis",100041,"LOC-19",2003-01-06,2023-10-15,"F","2","S","Positive",NA,NA
+"Monstropolis",100020,"LOC-18",1984-01-11,2024-03-24,"M","3","N","Positive","Imported case",NA
+"Motunui",100038,"LOC-6",1989-01-09,2023-04-16,"M","3","N","Negative",NA,NA
+"Motunui",100037,"LOC-14",2016-01-03,2023-11-14,"F","2","N","Positive","Contacto domiciliario",NA
+"Arendelle",100019,"LOC-19",1971-01-14,2024-07-15,"M","1","N","Positive",NA,NA
+"Radiator Springs",100093,"LOC-10",1945-01-20,2023-01-17,"M","1","N","Pending",NA,NA
+"Motunui",100085,"LOC-8",1952-01-19,2023-06-17,"F","1","N","Positive",NA,NA
+"Zootopia",100078,"LOC-8",1997-01-07,2024-09-18,"F","3","S","Positive",NA,NA
+"Radiator Springs",100095,"LOC-10",2018-01-02,2024-05-10,"F","1","N",NA,NA,NA
+"Radiator Springs",100009,"LOC-12",1989-01-09,2024-01-30,NA,"2","N","Positive",NA,NA
+"Zootopia",100037,"LOC-1",1973-01-13,2024-04-24,"F","1","N","Positive",NA,NA
+"Radiator Springs",100054,"LOC-15",2019-01-02,2024-04-05,"M","1","N","Negative",NA,NA
+"Radiator Springs",100056,"LOC-20",1983-01-11,2023-12-26,"F","1","S","Negative","Imported case","4"
+"Atlantica",100042,"LOC-15",1964-01-16,2023-01-06,"F","3","N","Positive",NA,"3"
+"Arendelle",100005,"LOC-6",1945-01-20,2023-05-03,NA,"1","N","Positive",NA,NA
+"Arendelle",100069,"LOC-1",1981-01-11,2023-09-06,"M","1","N","Positive","Imported case","1"
+"Atlantica",100072,"LOC-5",2016-01-03,2024-08-21,"M","1","N","Positive",NA,NA
+"Atlantica",100084,"LOC-12",1978-01-12,2024-06-22,NA,"1","S","Negative",NA,NA
+"Radiator Springs",100022,"LOC-5",1985-01-10,2024-02-11,"M","1",NA,"Positive",NA,NA
+"Arendelle",100032,"LOC-4",1980-01-12,2023-04-27,"F",NA,"N","Positive","Imported case",NA
+"Agrabah",100017,"LOC-5",1948-01-20,2024-03-19,"M","1","N","Negative","Contacto domiciliario",NA
+"Monstropolis",100043,"LOC-10",1952-01-19,2023-04-10,"F","2",NA,"Positive",NA,NA
+"Arendelle",100058,"LOC-13",1981-01-11,2024-06-30,"M","2","N","Negative",NA,NA
+"Zootopia",100049,"LOC-15",2021-01-01,2024-08-09,"M","2","N","Positive",NA,NA
+"Arendelle",100018,"LOC-8",2020-01-02,2023-10-07,"M","2","N","Positive",NA,"1"
+NA,100093,"LOC-5",1972-01-14,2023-05-04,"M","1","S","Positive","Imported case","3"
+"Radiator Springs",100052,"LOC-15",1966-01-15,2023-07-20,"M","1","N","Positive",NA,NA
+"Atlantica",100057,"LOC-16",2011-01-04,2023-09-16,"M","1","S","Negative",NA,NA
+"Zootopia",100011,"LOC-5",1992-01-09,2024-09-13,"F","2","S","Positive",NA,"2"
+"Motunui",100024,"LOC-18",1956-01-18,2023-01-26,"F","1","N","Negative",NA,"1"
+"Zootopia",100082,"LOC-16",1999-01-07,2024-12-12,"M","1","N","Positive","Imported case","3"
+"Atlantica",100049,"LOC-13",1993-01-08,2023-12-29,"F","1","N","Negative","Contacto domiciliario","1"
+"Arendelle",100093,"LOC-14",2009-01-04,2024-03-16,"M","1","N","Positive","Imported case",NA
+"Motunui",100039,"LOC-19",1953-01-18,2023-12-25,"F",NA,"N","Negative",NA,"3"
+"Motunui",100091,"LOC-3",2016-01-03,2023-07-07,"F",NA,"N","Negative",NA,NA
+"Arendelle",100071,"LOC-15",1999-01-07,2023-06-13,"F","1","S","Positive",NA,"1"
+"Arendelle",100057,"LOC-11",1967-01-15,2023-06-30,"F","3","N","Negative",NA,"2"
+"Arendelle",100078,"LOC-13",1987-01-10,2024-04-23,"F","1",NA,"Positive",NA,"3"
+"Atlantica",100079,"LOC-5",1961-01-16,2023-09-13,"F","2","N","Positive",NA,NA
+"Arendelle",100023,"LOC-13",2018-01-02,2023-05-16,"M","1","N","Negative",NA,NA
+"Arendelle",100067,"LOC-16",1968-01-15,2024-02-26,"M","3","N","Negative",NA,NA
+"Arendelle",100003,"LOC-7",1992-01-09,2024-01-06,"M","3",NA,"Negative",NA,NA
+"Arendelle",100052,"LOC-8",2000-01-07,2024-09-21,"F","1","S","Positive","Imported case",NA
+"Zootopia",100010,"LOC-3",2009-01-04,2024-08-30,"F","2","N","Positive","Imported case","1"
+"Atlantica",100018,"LOC-6",2022-01-01,2023-01-25,"M","1","N","Positive",NA,NA
+"Atlantica",100090,"LOC-16",1963-01-16,2023-05-15,NA,"1","N","Negative",NA,NA
+NA,100020,"LOC-2",1962-01-16,2024-05-01,"F","1","N","Negative","Imported case",NA
+"Motunui",100051,"LOC-7",1968-01-15,2024-03-14,"M","1","N","Positive",NA,"1"
+"Arendelle",100013,"LOC-9",1979-01-12,2023-01-27,"M","1","N",NA,NA,NA
+"Atlantica",100028,"LOC-10",1985-01-10,2023-10-08,"F","2","N","Negative","Contacto domiciliario",NA
+"Arendelle",100075,"LOC-6",1957-01-17,2023-08-14,NA,"1","N","Positive","Contacto domiciliario",NA
+"Zootopia",100049,"LOC-8",1949-01-19,2023-03-10,"M","1","N","Negative",NA,"1"
+"Atlantica",100015,"LOC-13",1963-01-16,2023-07-24,"F","2","S","Positive",NA,"1"
+"Arendelle",100020,"LOC-20",2004-01-06,2023-04-19,"F","1","S","Pending",NA,NA
+"Motunui",100051,"LOC-5",1943-01-21,2023-09-05,"M","1","N","Positive",NA,NA
+"Monstropolis",100083,"LOC-12",2019-01-02,2024-04-12,"M","1","N",NA,NA,NA
+"Arendelle",100061,"LOC-7",2016-01-03,2023-08-04,"M","1","N","Negative",NA,NA
+"Atlantica",100088,"LOC-20",1996-01-08,2023-10-31,NA,"1","N","Pending","Contacto domiciliario",NA
+"Radiator Springs",100056,"LOC-20",1945-01-20,2023-06-25,"F","1","N","Positive","Contacto domiciliario",NA
+"Radiator Springs",100058,"LOC-8",1967-01-15,2023-05-23,"M","2","N","Positive",NA,"2"
+"Arendelle",100001,"LOC-15",2003-01-06,2023-12-01,"M","3","N","Positive",NA,NA
+"Monstropolis",100038,"LOC-12",1988-01-10,2024-05-29,"F","1","N","Negative",NA,NA
+"Atlantica",100020,"LOC-8",1970-01-14,2024-12-05,"M","2","N","Positive",NA,NA
+"Atlantica",100077,"LOC-10",1943-01-21,2023-09-30,"F","1","N",NA,NA,NA
+"Monstropolis",100058,"LOC-16",1957-01-17,2023-10-13,"F","1","N","Negative",NA,NA
+"Atlantica",100091,"LOC-8",1952-01-19,2023-06-02,"M",NA,"N","Positive",NA,"3"
+"Zootopia",100010,"LOC-7",2012-01-04,2023-01-09,"M","1","N","Pending","Imported case",NA
+"Atlantica",100015,"LOC-19",1992-01-09,2024-10-18,"F","1","N","Positive",NA,NA
+"Arendelle",100087,"LOC-5",1965-01-15,2024-08-17,"M",NA,"N","Positive",NA,"2"
+"Atlantica",100060,"LOC-8",1991-01-09,2023-09-08,"M","2","N","Positive",NA,NA
+"Agrabah",100001,"LOC-13",2000-01-07,2023-03-05,"F","1",NA,"Negative","Imported case",NA
+"Agrabah",100004,"LOC-15",1989-01-09,2023-10-05,"M","2","N","Positive",NA,NA
+"Zootopia",100069,"LOC-6",1978-01-12,2023-07-01,"F","2","N","Positive",NA,NA
+"Arendelle",100003,"LOC-17",1956-01-18,2024-04-15,"M","1","N","Positive",NA,NA
+"Atlantica",100028,"LOC-2",1964-01-16,2023-09-27,"F","2","N","Negative",NA,NA
+"Agrabah",100004,"LOC-1",2004-01-06,2023-03-18,"M","1",NA,"Positive",NA,NA
+"Atlantica",100048,"LOC-17",1974-01-13,2024-05-29,"M","1","S","Pending","Contacto domiciliario",NA
+"Arendelle",100054,"LOC-6",1985-01-10,2023-01-09,"F","2","N","Negative",NA,NA
+"Arendelle",100019,"LOC-2",1958-01-17,2024-08-27,"F","1",NA,"Positive","Imported case",NA
+"Motunui",100053,"LOC-5",1998-01-07,2023-08-16,NA,"2","N","Pending",NA,"1"
+"Arendelle",100041,"LOC-14",1983-01-11,2023-02-19,"M","3","N","Positive","Contacto domiciliario",NA
+"Arendelle",100093,"LOC-17",1979-01-12,2024-01-07,"M","2","N","Positive",NA,NA
+"Arendelle",100044,"LOC-10",2016-01-03,2024-06-21,"M","2","N","Negative",NA,NA
+"Monstropolis",100049,"LOC-2",1975-01-13,2024-09-11,"M","1","N","Positive",NA,"3"
+"Arendelle",100051,"LOC-8",1950-01-19,2023-02-04,"M",NA,"N","Positive","Imported case","1"
+"Radiator Springs",100026,"LOC-10",2013-01-03,2024-01-27,"M","2","N","Negative","Contacto domiciliario",NA
+"Zootopia",100061,"LOC-3",1945-01-20,2023-04-18,"F","1","N","Positive",NA,NA
+"Atlantica",100025,"LOC-19",1949-01-19,2023-02-28,"F","1","N","Positive","Imported case",NA
+"Arendelle",100061,"LOC-7",1989-01-09,2023-12-03,"M","1","S","Positive",NA,NA
+"Arendelle",100011,"LOC-10",1965-01-15,2023-08-09,"F","1","N","Positive","Contacto domiciliario",NA
+"Zootopia",100041,"LOC-15",1969-01-14,2023-12-15,"F","1","N","Positive",NA,NA
+"Radiator Springs",100058,"LOC-9",2013-01-03,2024-01-05,"F","2","N","Positive","Contacto domiciliario","1"
+"Arendelle",100072,"LOC-19",1959-01-17,2024-08-15,"F","1","N","Positive",NA,NA
+"Atlantica",100067,"LOC-16",1978-01-12,2024-07-04,"M","2","N","Negative",NA,"3"
+"Radiator Springs",100016,"LOC-9",1979-01-12,2023-04-29,"F","1","S","Positive",NA,NA
+"Atlantica",100072,"LOC-6",1959-01-17,2023-06-12,"F",NA,"N","Positive",NA,"1"
+"Monstropolis",100037,"LOC-3",1968-01-15,2024-06-09,"F","1","S","Positive",NA,NA
+"Arendelle",100061,"LOC-16",2014-01-03,2024-10-06,"F","1","N","Positive",NA,NA
+"Atlantica",100005,"LOC-10",1990-01-09,2023-04-09,"M","1","S","Negative","Imported case",NA
+"Motunui",100033,"LOC-12",1954-01-18,2023-02-25,"M","1","N","Negative",NA,NA
+"Zootopia",100092,"LOC-3",1969-01-14,2023-06-25,"M","1",NA,"Negative","Imported case",NA
+"Atlantica",100048,"LOC-1",1982-01-11,2024-11-14,"F","1",NA,"Negative","Imported case","2"
+"Zootopia",100050,"LOC-4",1974-01-13,2023-01-29,"F","2","S","Negative","Imported case",NA
+"Arendelle",100094,"LOC-4",1943-01-21,2023-09-18,"F","2","N","Positive",NA,NA
+"Arendelle",100037,"LOC-5",1950-01-19,2023-06-10,"F","1","N","Negative",NA,NA
+"Atlantica",100059,"LOC-9",1991-01-09,2024-03-17,"M","2","N","Positive","Contacto domiciliario",NA
+"Radiator Springs",100066,"LOC-10",2011-01-04,2023-09-29,"M","1","N","Negative",NA,NA
+"Atlantica",100046,"LOC-11",1968-01-15,2023-11-17,"M","1","N","Negative",NA,NA
+"Radiator Springs",100077,"LOC-9",1984-01-11,2024-08-10,"F",NA,"N","Positive",NA,"3"
+"Arendelle",100007,"LOC-11",1974-01-13,2024-07-15,"M","2","N","Negative",NA,"2"
+"Arendelle",100097,"LOC-12",2010-01-04,2024-12-27,"F","3","N","Negative","Contacto domiciliario",NA
+"Radiator Springs",100006,"LOC-7",1981-01-11,2024-06-14,"F","2","N","Positive","Imported case",NA
+"Arendelle",100095,"LOC-12",1950-01-19,2024-11-18,"F","3","N","Negative",NA,NA
+"Zootopia",100032,"LOC-19",2005-01-05,2024-05-21,"M","2","N","Positive",NA,NA
+"Zootopia",100010,"LOC-1",1964-01-16,2024-08-30,"F","2","N","Negative","Imported case",NA
+"Motunui",100035,"LOC-2",2014-01-03,2023-03-28,"M",NA,"N","Positive",NA,NA
+"Arendelle",100073,"LOC-2",2006-01-05,2023-12-10,"M","2","N","Positive",NA,NA
+"Zootopia",100063,"LOC-10",2015-01-03,2023-12-06,"M","3","N","Positive","Imported case",NA
+"Atlantica",100052,"LOC-10",1980-01-12,2023-12-30,"M","2","N","Positive",NA,NA
+"Arendelle",100087,"LOC-5",1999-01-07,2024-01-20,"M","2",NA,NA,NA,"3"
+"Radiator Springs",100049,"LOC-4",2015-01-03,2024-10-31,"F","1","N","Positive","Imported case",NA
+"Zootopia",100083,"LOC-6",2007-01-05,2024-04-01,"F","2","N",NA,NA,NA
+"Motunui",100089,"LOC-11",1969-01-14,2023-01-13,"M",NA,"N","Positive",NA,"2"
+"Monstropolis",100068,"LOC-19",2017-01-02,2023-05-17,"F","1","N","Positive",NA,"4"
+"Atlantica",100093,"LOC-19",1978-01-12,2024-10-04,"F","1","S","Positive",NA,NA
+"Arendelle",100075,"LOC-7",1953-01-18,2024-12-23,"M","2","N","Positive",NA,NA
+"Motunui",100062,"LOC-2",2015-01-03,2024-06-06,"M","1","N","Positive",NA,"3"
+"Arendelle",100084,"LOC-10",1961-01-16,2023-09-25,"F","1","N","Negative",NA,NA
+"Motunui",100056,"LOC-19",1980-01-12,2023-09-23,"F","1","S","Positive",NA,NA
+"Radiator Springs",100077,"LOC-1",1986-01-10,2024-01-02,"F","1","S","Positive",NA,NA
+"Motunui",100049,"LOC-4",1957-01-17,2023-12-13,"M","1","S","Positive",NA,NA
+"Motunui",100043,"LOC-16",2009-01-04,2023-03-30,"M",NA,"N","Positive","Imported case","3"
+NA,100097,"LOC-18",1977-01-12,2023-11-26,"F","1","N","Negative",NA,"3"
+"Motunui",100089,"LOC-6",2017-01-02,2024-03-06,"M","1",NA,"Positive",NA,NA
+"Radiator Springs",100028,"LOC-13",2015-01-03,2023-05-30,NA,"2",NA,"Negative","Imported case",NA
+"Zootopia",100075,"LOC-20",2005-01-05,2024-07-29,"F","2","N","Negative",NA,NA
+"Monstropolis",100038,"LOC-18",1996-01-08,2023-09-01,"F","2","N","Pending",NA,NA
+"Zootopia",100030,"LOC-17",1962-01-16,2024-11-30,"F","2","N","Positive","Imported case",NA
+"Motunui",100024,"LOC-3",1979-01-12,2024-12-12,"M","3","N","Positive",NA,NA
+"Arendelle",100037,"LOC-7",1996-01-08,2024-06-14,"F","1","N","Positive","Imported case",NA
+"Atlantica",100028,"LOC-18",2020-01-02,2023-05-27,"F","1","N","Negative",NA,"1"
+"Arendelle",100067,"LOC-12",1973-01-13,2024-10-22,"M","1",NA,"Positive",NA,"1"
+NA,100021,"LOC-19",1945-01-20,2023-05-17,"M","1","S","Negative",NA,NA
+"Zootopia",100079,"LOC-2",2002-01-06,2024-07-07,"M","2","N","Positive",NA,NA
+"Arendelle",100006,"LOC-8",1977-01-12,2024-04-05,"M","1","N","Pending","Imported case","1"
+"Radiator Springs",100034,"LOC-20",1974-01-13,2023-06-12,"F",NA,"N","Negative","Contacto domiciliario",NA
+"Motunui",100093,"LOC-4",1983-01-11,2024-10-27,"M","1","N","Pending",NA,NA
+"Zootopia",100004,"LOC-12",2002-01-06,2023-12-26,"M","1","N","Pending","Contacto domiciliario",NA
+"Atlantica",100083,"LOC-2",1957-01-17,2023-02-21,"F","1","N","Positive",NA,"4"
+"Arendelle",100005,"LOC-11",1998-01-07,2024-07-18,"F","1","N","Negative",NA,"1"
+"Monstropolis",100093,"LOC-4",1974-01-13,2024-04-13,"M","3","N","Negative","Contacto domiciliario",NA
+"Zootopia",100028,"LOC-8",1984-01-11,2024-09-08,"F","1","N","Positive","Imported case","2"
+"Arendelle",100013,"LOC-6",1960-01-17,2024-04-30,"M","1","N","Negative",NA,NA
+"Zootopia",100074,"LOC-16",2019-01-02,2023-04-26,"M","1","N","Negative","Imported case",NA
+NA,100079,"LOC-10",2005-01-05,2024-09-24,"F","2","N",NA,NA,NA
+"Atlantica",100032,"LOC-9",1978-01-12,2023-11-14,"M","1","N","Pending","Contacto domiciliario",NA
+"Arendelle",100087,"LOC-15",1988-01-10,2023-12-07,"F","1","N","Negative","Imported case",NA
+"Radiator Springs",100039,"LOC-16",2018-01-02,2024-08-13,"F","3","N","Positive","Contacto domiciliario",NA
+"Arendelle",100085,"LOC-16",1950-01-19,2023-05-16,"F",NA,"N","Positive",NA,NA
+"Radiator Springs",100038,"LOC-12",1996-01-08,2024-03-26,"M","1","S","Positive",NA,NA
+"Motunui",100096,"LOC-7",1987-01-10,2024-04-18,"M","2","S","Negative","Imported case",NA
+"Arendelle",100074,"LOC-17",1950-01-19,2023-05-25,"F","1","N","Positive",NA,NA
+"Radiator Springs",100036,"LOC-3",2008-01-05,2024-10-18,"F","1","N","Positive","Contacto domiciliario",NA
+"Arendelle",100035,"LOC-18",1985-01-10,2024-03-23,"F",NA,NA,"Pending","Contacto domiciliario","2"
+"Arendelle",100006,"LOC-14",1997-01-07,2023-02-23,"F","1","N","Negative","Imported case",NA
+"Arendelle",100075,"LOC-10",1972-01-14,2024-08-08,NA,"1","N","Negative",NA,NA
+"Arendelle",100081,"LOC-10",1983-01-11,2023-06-10,"F","1","N","Negative",NA,"1"
+"Motunui",100019,"LOC-3",2015-01-03,2023-07-26,"F","1","S","Negative",NA,NA
+"Motunui",100043,"LOC-18",1988-01-10,2024-03-23,"F","2","N","Positive",NA,NA
+NA,100023,"LOC-10",1987-01-10,2023-08-15,"F","1",NA,"Positive","Imported case","2"
+"Zootopia",100053,"LOC-4",2006-01-05,2024-03-16,"F","2","S","Positive","Contacto domiciliario",NA
+"Motunui",100004,"LOC-6",1946-01-20,2024-11-15,"M","3","N","Pending",NA,NA
+"Radiator Springs",100061,"LOC-8",1943-01-21,2023-01-26,"F","1","N","Negative",NA,NA
+"Arendelle",100028,"LOC-20",2018-01-02,2024-01-14,"M","1","N","Positive","Imported case",NA
+"Monstropolis",100057,"LOC-7",1972-01-14,2024-05-26,"M","2","S","Negative",NA,NA
+"Radiator Springs",100051,"LOC-17",1992-01-09,2024-04-01,"M","1","N","Positive",NA,"3"
+"Motunui",100076,"LOC-5",1964-01-16,2023-08-26,"F","2","S","Positive","Contacto domiciliario","3"
+"Radiator Springs",100038,"LOC-12",2003-01-06,2024-01-08,"M","1","N","Positive","Imported case",NA
+"Agrabah",100064,"LOC-12",1991-01-09,2023-12-20,"F",NA,"S","Positive","Imported case",NA
+"Radiator Springs",100053,"LOC-16",2021-01-01,2024-10-29,"F","1","N","Positive","Contacto domiciliario",NA
+"Monstropolis",100002,"LOC-17",1955-01-18,2023-02-17,"M","1","N","Negative","Imported case",NA
+"Arendelle",100011,"LOC-15",2007-01-05,2023-12-15,"F","2","N","Positive",NA,NA
+"Motunui",100053,"LOC-2",2003-01-06,2023-10-26,"M","1","N","Negative","Imported case",NA
+"Arendelle",100037,"LOC-3",1979-01-12,2023-09-28,"M","1","N","Negative",NA,NA
+"Monstropolis",100046,"LOC-9",1998-01-07,2023-10-10,"F","2","N","Positive",NA,NA
+"Zootopia",100060,"LOC-17",1975-01-13,2024-01-17,"F","1","N","Positive",NA,"3"
+"Monstropolis",100099,"LOC-2",2019-01-02,2024-01-04,"M","1","N",NA,NA,"3"
+"Arendelle",100089,"LOC-20",2007-01-05,2023-02-27,"M","1","S","Positive",NA,NA
+"Arendelle",100013,"LOC-3",1971-01-14,2024-10-25,"M","1","N",NA,NA,NA
+"Atlantica",100029,"LOC-6",2005-01-05,2024-12-23,"F",NA,"N",NA,NA,NA
+"Agrabah",100088,"LOC-10",1998-01-07,2023-01-30,"F","1","N",NA,NA,NA
+"Arendelle",100070,"LOC-9",1943-01-21,2023-06-04,"F","1","N","Negative",NA,NA
+"Atlantica",100012,"LOC-13",1970-01-14,2023-12-16,"F","2","S","Positive",NA,NA
+"Monstropolis",100021,"LOC-6",1989-01-09,2024-05-24,"M","1","N","Negative",NA,NA
+"Zootopia",100029,"LOC-3",1995-01-08,2023-04-22,"M","1","N","Negative",NA,"1"
+"Motunui",100022,"LOC-17",1951-01-19,2023-04-10,"F","1","S","Positive",NA,NA
+"Atlantica",100033,"LOC-17",1951-01-19,2024-07-05,"F","1","S","Positive",NA,NA
+"Arendelle",100054,"LOC-15",1947-01-20,2024-10-29,"M","1","N","Negative",NA,"3"
+"Motunui",100036,"LOC-13",1979-01-12,2024-09-04,"F","1",NA,"Positive",NA,NA
+"Arendelle",100004,"LOC-19",1958-01-17,2024-09-07,"M","3","N","Negative",NA,NA
+"Agrabah",100005,"LOC-3",1995-01-08,2024-12-14,"F","1","N","Positive","Imported case",NA
+"Motunui",100099,"LOC-7",1998-01-07,2024-04-25,"F","1","N","Positive",NA,NA
+"Agrabah",100022,"LOC-2",2010-01-04,2024-02-11,"M","1","S","Negative",NA,"1"
+"Zootopia",100037,"LOC-4",1947-01-20,2024-05-22,"M","1",NA,"Positive",NA,NA
+"Arendelle",100082,"LOC-17",1950-01-19,2023-03-11,"F","1","N","Negative","Imported case",NA
+"Agrabah",100091,"LOC-15",1952-01-19,2023-10-03,"M","2","N","Pending",NA,NA
