@@ -307,25 +307,26 @@ test_that("d4h_clean() creates _month, _year, _week columns", {
 })
 
 test_that("week_to_date handles week_start correctly", {
-  df <- data.frame(epiweek = c("2025-52", "2025-53", "2025-53", "2025-53",
-                               "2025-53", "2025-53", "2025-53", "2025-53",
-                               "2026-01", "2026-01", "2026-01", "2026-01",
-                               "2026-01"))
+  df <- data.frame(epiweek = c("2025-52", "2026-01", "2026-02"))
 
   result <- d4h_clean(df, week_to_date = "epiweek", week_start = "Sunday")
   expect_identical(result$epiweek_weekdate,
-                   as.Date(c("2025-12-21", "2025-12-28", "2025-12-28",
-                             "2025-12-28", "2025-12-28", "2025-12-28",
-                             "2025-12-28", "2025-12-28", "2026-01-04",
-                             "2026-01-04", "2026-01-04", "2026-01-04",
-                             "2026-01-04")))
+                   as.Date(c("2025-12-21", "2026-01-04", "2026-01-11")))
   result2 <- d4h_clean(df, week_to_date = "epiweek", week_start = "Monday")
   expect_identical(result2$epiweek_weekdate,
-                   as.Date(c("2025-12-22", "2025-12-29", "2025-12-29",
-                             "2025-12-29", "2025-12-29", "2025-12-29",
-                             "2025-12-29", "2025-12-29", "2025-12-29",
-                             "2025-12-29", "2025-12-29", "2025-12-29",
-                             "2025-12-29")))
+                   as.Date(c("2025-12-22", "2025-12-29", "2026-01-05")))
+})
+
+test_that("week_to_date handles inexistent weeks correctly", {
+  df <- data.frame(epiweek = c("2025-52", "2025-53", "2026-01", "2026-02"))
+
+  result <- d4h_clean(df, week_to_date = "epiweek", week_start = "Sunday")
+  expect_identical(result$epiweek_weekdate,
+                   as.Date(c("2025-12-21", "2025-12-28", "2026-01-04",
+                             "2026-01-11")))
+  result2 <- d4h_clean(df, week_to_date = "epiweek", week_start = "Monday")
+  expect_message(d4h_clean(df, week_to_date = "epiweek", week_start = "Monday"),
+                "Transforming from epiweek to date has failed: 'epiyw' contains epiweek 53 for an epiyear that only has 52 epiweeks.")
 })
 
 test_that("date_to_weekdate handles week_start correctly", {

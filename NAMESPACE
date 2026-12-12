@@ -7,23 +7,33 @@ export(d4h_filter)
 export(d4h_load)
 export(d4h_save)
 export(d4h_ui)
-importFrom(GHRexplore,date_to_epiyw)
-importFrom(GHRexplore,epiyw_to_date)
-importFrom(foreign,read.dbf)
-importFrom(foreign,write.dbf)
-importFrom(jsonlite,fromJSON)
-importFrom(jsonlite,write_json)
+importFrom(GHRexplore,
+  date_to_epiyw,
+  epiyw_to_date
+)
+importFrom(foreign,
+  read.dbf,
+  write.dbf
+)
+importFrom(jsonlite,
+  fromJSON,
+  write_json
+)
 importFrom(lubridate,floor_date)
 importFrom(plotly,plotlyOutput)
-importFrom(readxl,excel_sheets)
-importFrom(readxl,read_excel)
+importFrom(readxl,
+  excel_sheets,
+  read_excel
+)
 importFrom(shiny,runApp)
 importFrom(shinyAce,aceEditor)
 importFrom(stats,setNames)
-importFrom(utils,head)
-importFrom(utils,read.csv)
-importFrom(utils,read.csv2)
-importFrom(utils,write.csv)
-importFrom(utils,write.csv2)
+importFrom(utils,
+  head,
+  read.csv,
+  read.csv2,
+  write.csv,
+  write.csv2
+)
 importFrom(writexl,write_xlsx)
 useDynLib(data4health, .registration = TRUE)

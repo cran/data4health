@@ -41,7 +41,7 @@ If you would like another country to be included, please let us know by opening 
 <br>
 
 <details open>
-<summary style="font-size: 1.4rem; font-weight: 400;"> &#x1F1E7;&#x1F1F7; Brasil</summary>
+<summary style="font-size: 1.4rem; font-weight: 400;"> &#x1F1E7;&#x1F1F7; Brazil</summary>
 
 Brazil's health surveillance data is managed by the [Department of Informatics of the Unified Health System](https://datasus.saude.gov.br/) (DATASUS). Four methods are available for accessing anonymised, individual-level records. If you only need summary statistics rather than raw data, the [DataSUS tabnet](https://datasus.saude.gov.br/informacoes-de-saude-tabnet/) web interface lets you build and export custom tables without any programming.
 

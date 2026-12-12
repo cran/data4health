@@ -14,6 +14,35 @@
 
 <title>How to access Health Data</title>
 
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
 
 <style type="text/css">
   code{white-space: pre-wrap;}
@@ -35,26 +64,27 @@
   }
 </style>
 <style type="text/css" data-origin="pandoc">
-a.sourceLine { display: inline-block; line-height: 1.25; }
-a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
-a.sourceLine:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
 div.sourceCode { margin: 1em 0; }
 pre.sourceCode { margin: 0; }
 @media screen {
 div.sourceCode { overflow: auto; }
 }
 @media print {
-code.sourceCode { white-space: pre-wrap; }
-a.sourceLine { text-indent: -1em; padding-left: 1em; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
-pre.numberSource a.sourceLine
-  { position: relative; left: -4em; }
-pre.numberSource a.sourceLine::before
-  { content: attr(title);
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
     position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; pointer-events: all; display: inline-block;
+    border: none; display: inline-block;
     -webkit-touch-callout: none; -webkit-user-select: none;
     -khtml-user-select: none; -moz-user-select: none;
     -ms-user-select: none; user-select: none;
@@ -63,9 +93,9 @@ pre.numberSource a.sourceLine::before
   }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
 div.sourceCode
-  {  }
+  {   }
 @media screen {
-a.sourceLine::before { text-decoration: underline; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
@@ -348,7 +378,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <p>If you would like another country to be included, please let us know by opening an issue in our GitHub repository.</p>
 <p><br></p>
 <details open>
-<p><summary style="font-size: 1.4rem; font-weight: 400;"> 🇧🇷 Brasil</summary></p>
+<p><summary style="font-size: 1.4rem; font-weight: 400;"> 🇧🇷 Brazil</summary></p>
 <p>Brazil’s health surveillance data is managed by the <a href="https://datasus.saude.gov.br/">Department of Informatics of the Unified Health System</a> (DATASUS). Four methods are available for accessing anonymised, individual-level records. If you only need summary statistics rather than raw data, the <a href="https://datasus.saude.gov.br/informacoes-de-saude-tabnet/">DataSUS tabnet</a> web interface lets you build and export custom tables without any programming.</p>
 <p>The earliest year available depends on when a disease was introduced and when notification became mandatory. Disease could be available from 2000 onwards</p>
 <p>If you need data from earlier years, nominal data, or data from SIVEP, you must request it from the Ministry of Health through the e-SIC portal. Nominal data require ethical committee approval in most cases.</p>
@@ -356,15 +386,15 @@ document.addEventListener("DOMContentLoaded", function() {
 <p><summary> Method 1: R package microdatasus </summary></p>
 <p>Microdatasus is an <a href="https://github.com/rfsaldanha/microdatasus">R package</a> package is the most convenient way to download and preprocess DATASUS data directly in R.</p>
 <p><strong>Installing the package</strong></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb1-1" title="1"><span class="cf">if</span> (<span class="op">!</span><span class="kw">requireNamespace</span>(<span class="st">&quot;devtools&quot;</span>, <span class="dt">quietly =</span> <span class="ot">TRUE</span>)) {</a>
-<a class="sourceLine" id="cb1-2" title="2">  <span class="kw">install.packages</span>(<span class="st">&quot;devtools&quot;</span>)</a>
-<a class="sourceLine" id="cb1-3" title="3">}</a>
-<a class="sourceLine" id="cb1-4" title="4"><span class="kw">library</span>(devtools)</a>
-<a class="sourceLine" id="cb1-5" title="5"></a>
-<a class="sourceLine" id="cb1-6" title="6"><span class="cf">if</span> (<span class="op">!</span><span class="kw">requireNamespace</span>(<span class="st">&quot;microdatasus&quot;</span>, <span class="dt">quietly =</span> <span class="ot">TRUE</span>)) {</a>
-<a class="sourceLine" id="cb1-7" title="7">  devtools<span class="op">::</span><span class="kw">install_github</span>(<span class="st">&quot;rfsaldanha/microdatasus&quot;</span>)</a>
-<a class="sourceLine" id="cb1-8" title="8">}</a>
-<a class="sourceLine" id="cb1-9" title="9"><span class="kw">library</span>(microdatasus)</a></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="cf">if</span> (<span class="op">!</span><span class="kw">requireNamespace</span>(<span class="st">&quot;devtools&quot;</span>, <span class="dt">quietly =</span> <span class="ot">TRUE</span>)) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a>  <span class="kw">install.packages</span>(<span class="st">&quot;devtools&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a>}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a><span class="kw">library</span>(devtools)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true"></a><span class="cf">if</span> (<span class="op">!</span><span class="kw">requireNamespace</span>(<span class="st">&quot;microdatasus&quot;</span>, <span class="dt">quietly =</span> <span class="ot">TRUE</span>)) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true"></a>  devtools<span class="op">::</span><span class="kw">install_github</span>(<span class="st">&quot;rfsaldanha/microdatasus&quot;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true"></a><span class="kw">library</span>(microdatasus)</span></code></pre></div>
 <p><strong>Downloading data</strong></p>
 <p>Use <code>fetch_datasus()</code> to download data. You must specify:</p>
 <ul>
@@ -373,14 +403,14 @@ document.addEventListener("DOMContentLoaded", function() {
 <li>The disease (health information system)</li>
 <li>The variables (default downloads all)</li>
 </ul>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb2-1" title="1">chik &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2017</span>, <span class="dt">year_end =</span> <span class="dv">2019</span>,</a>
-<a class="sourceLine" id="cb2-2" title="2">                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-CHIKUNGUNYA&quot;</span>)</a>
-<a class="sourceLine" id="cb2-3" title="3">mal  &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2004</span>, <span class="dt">year_end =</span> <span class="dv">2006</span>,</a>
-<a class="sourceLine" id="cb2-4" title="4">                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-MALARIA&quot;</span>)</a>
-<a class="sourceLine" id="cb2-5" title="5">den  &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2011</span>, <span class="dt">year_end =</span> <span class="dv">2013</span>,</a>
-<a class="sourceLine" id="cb2-6" title="6">                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-DENGUE&quot;</span>)</a>
-<a class="sourceLine" id="cb2-7" title="7">zika &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2016</span>, <span class="dt">year_end =</span> <span class="dv">2021</span>,</a>
-<a class="sourceLine" id="cb2-8" title="8">                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-ZIKA&quot;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a>chik &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2017</span>, <span class="dt">year_end =</span> <span class="dv">2019</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-CHIKUNGUNYA&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a>mal  &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2004</span>, <span class="dt">year_end =</span> <span class="dv">2006</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a>                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-MALARIA&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>den  &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2011</span>, <span class="dt">year_end =</span> <span class="dv">2013</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a>                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-DENGUE&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>zika &lt;-<span class="st"> </span><span class="kw">fetch_datasus</span>(<span class="dt">year_start =</span> <span class="dv">2016</span>, <span class="dt">year_end =</span> <span class="dv">2021</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>                      <span class="dt">information_system =</span> <span class="st">&quot;SINAN-ZIKA&quot;</span>)</span></code></pre></div>
 <p><strong>Preprocessing data</strong></p>
 <p>Each disease has a dedicated preprocessing function that tidies the raw data for analysis. These functions:</p>
 <ul>
@@ -388,10 +418,10 @@ document.addEventListener("DOMContentLoaded", function() {
 <li>Converts variables to the correct formats</li>
 <li>convert the age variable NU_IDADE_N into separate, easy-to-use columns: IDADEminutos, IDADEhoras, IDADEdias, IDADEmeses, and IDADEanos.</li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb3-1" title="1">chik2 &lt;-<span class="st"> </span><span class="kw">process_sinan_chikungunya</span>(chik)</a>
-<a class="sourceLine" id="cb3-2" title="2">mal2  &lt;-<span class="st"> </span><span class="kw">process_sinan_malaria</span>(mal)</a>
-<a class="sourceLine" id="cb3-3" title="3">den2  &lt;-<span class="st"> </span><span class="kw">process_sinan_dengue</span>(den)</a>
-<a class="sourceLine" id="cb3-4" title="4">zika2 &lt;-<span class="st"> </span><span class="kw">process_sinan_zika</span>(zika)</a></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a>chik2 &lt;-<span class="st"> </span><span class="kw">process_sinan_chikungunya</span>(chik)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true"></a>mal2  &lt;-<span class="st"> </span><span class="kw">process_sinan_malaria</span>(mal)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true"></a>den2  &lt;-<span class="st"> </span><span class="kw">process_sinan_dengue</span>(den)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true"></a>zika2 &lt;-<span class="st"> </span><span class="kw">process_sinan_zika</span>(zika)</span></code></pre></div>
 <p>Your data is now ready for analysis.</p>
 </details>
 <details>
@@ -420,25 +450,25 @@ document.addEventListener("DOMContentLoaded", function() {
 <li><strong>UF:</strong> BR</li>
 </ul>
 <p>Click Enviar to generate the file list. To download a file, right-click it, copy the link address, and run the following in your terminal (substituting the correct URL and destination path):</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><a class="sourceLine" id="cb4-1" title="1"><span class="fu">wget</span> ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR21.dbc -P /path/to/save/</a></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a><span class="fu">wget</span> ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR21.dbc -P /path/to/save/</span></code></pre></div>
 </details>
 <details>
 <p><summary> Method 4: Python package PySUS</summary></p>
 <p>If you prefer Python, <a href="https://pysus.readthedocs.io/en/latest/">PySUS</a> provides equivalent functionality for downloading DATASUS data.</p>
 <p><strong>Installing PySUS</strong></p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><a class="sourceLine" id="cb5-1" title="1"><span class="fu">sudo</span> apt install libffi-dev</a>
-<a class="sourceLine" id="cb5-2" title="2"><span class="fu">sudo</span> pip install PySUS</a>
-<a class="sourceLine" id="cb5-3" title="3"><span class="ex">pip</span> install geocoder</a></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="fu">sudo</span> apt install libffi-dev</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a><span class="fu">sudo</span> pip install PySUS</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a><span class="ex">pip</span> install geocoder</span></code></pre></div>
 <p><strong>Downloading data</strong></p>
 <p>Optionally, set a persistent cache directory so downloaded files are saved to a location of your choice:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><a class="sourceLine" id="cb6-1" title="1"><span class="bu">export</span> <span class="va">PYSUS_CACHEPATH=</span><span class="st">&#39;/home/me/desired/path/.pysus&#39;</span></a></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="bu">export</span> <span class="va">PYSUS_CACHEPATH=</span><span class="st">&#39;/home/me/desired/path/.pysus&#39;</span></span></code></pre></div>
 <p>Then, in Python:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><a class="sourceLine" id="cb7-1" title="1"><span class="im">from</span> pysus.preprocessing.sinan <span class="im">import</span> SINAN</a>
-<a class="sourceLine" id="cb7-2" title="2"></a>
-<a class="sourceLine" id="cb7-3" title="3">SINAN.list_diseases()</a>
-<a class="sourceLine" id="cb7-4" title="4">SINAN.get_available_years(<span class="st">&#39;zika&#39;</span>)</a>
-<a class="sourceLine" id="cb7-5" title="5"></a>
-<a class="sourceLine" id="cb7-6" title="6">df <span class="op">=</span> SINAN.download(<span class="dv">2019</span>, <span class="st">&#39;Zika&#39;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="im">from</span> pysus.preprocessing.sinan <span class="im">import</span> SINAN</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true"></a>SINAN.list_diseases()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true"></a>SINAN.get_available_years(<span class="st">&#39;zika&#39;</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true"></a>df <span class="op">=</span> SINAN.download(<span class="dv">2019</span>, <span class="st">&#39;Zika&#39;</span>)</span></code></pre></div>
 <p>Downloaded files are saved as parquet files in the specified folder.</p>
 </details>
 </details>
@@ -464,19 +494,19 @@ document.addEventListener("DOMContentLoaded", function() {
 <p><summary> Method 2: R package sivirep </summary></p>
 <p>The <a href="https://epiverse-trace.github.io/sivirep/">sivirep</a> package makes it easy to download SIVIGILA surveillance data directly in R.</p>
 <p><strong>Installing sivirep</strong></p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb8-1" title="1"><span class="kw">install.packages</span>(</a>
-<a class="sourceLine" id="cb8-2" title="2">  <span class="st">&quot;sivirep&quot;</span>,</a>
-<a class="sourceLine" id="cb8-3" title="3">  <span class="dt">repos =</span> <span class="kw">c</span>(<span class="st">&quot;https://epiverse-trace.r-universe.dev&quot;</span>, <span class="st">&quot;https://cloud.r-project.org&quot;</span>)</a>
-<a class="sourceLine" id="cb8-4" title="4">)</a>
-<a class="sourceLine" id="cb8-5" title="5"><span class="kw">library</span>(sivirep)</a></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">install.packages</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a>  <span class="st">&quot;sivirep&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true"></a>  <span class="dt">repos =</span> <span class="kw">c</span>(<span class="st">&quot;https://epiverse-trace.r-universe.dev&quot;</span>, <span class="st">&quot;https://cloud.r-project.org&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true"></a><span class="kw">library</span>(sivirep)</span></code></pre></div>
 <p><strong>Downloading data</strong></p>
 <p>List all available diseases and health events:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb9-1" title="1">events &lt;-<span class="st"> </span><span class="kw">list_events</span>()</a>
-<a class="sourceLine" id="cb9-2" title="2">knitr<span class="op">::</span><span class="kw">kable</span>(events)</a></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a>events &lt;-<span class="st"> </span><span class="kw">list_events</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a>knitr<span class="op">::</span><span class="kw">kable</span>(events)</span></code></pre></div>
 <p>Download data for a specific event using <code>import_data_event()</code>. For example, to download Zika data for 2023:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb10-1" title="1">data &lt;-<span class="st"> </span><span class="kw">import_data_event</span>(<span class="dt">nombre_event =</span> <span class="st">&quot;Zika&quot;</span>,</a>
-<a class="sourceLine" id="cb10-2" title="2">                          <span class="dt">years =</span> <span class="dv">2023</span>,</a>
-<a class="sourceLine" id="cb10-3" title="3">                          <span class="dt">ruta_dir =</span> <span class="st">&quot;.&quot;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a>data &lt;-<span class="st"> </span><span class="kw">import_data_event</span>(<span class="dt">nombre_event =</span> <span class="st">&quot;Zika&quot;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a>                          <span class="dt">years =</span> <span class="dv">2023</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a>                          <span class="dt">ruta_dir =</span> <span class="st">&quot;.&quot;</span>)</span></code></pre></div>
 </details>
 </details>
 <p><br></p>

@@ -1,11 +1,11 @@
 Package: data4health
 Title: A Practical Workflow for Health Data Wrangling
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: 
     c(person(given = "Daniela", family = "Lührsen", email = "daniela.luhrsen@bsc.es",
-             role = c("aut", "cre"), comment = c(ORCID = "0009-0002-6340-5964")),
+             role = c("aut"), comment = c(ORCID = "0009-0002-6340-5964")),
         person(given = "Carles", family = "Milà", email = "carles.milagarcia@bsc.es",
-               role = c("aut"), comment = c(ORCID = "0000-0003-0470-0760")),
+               role = c("aut", "cre"), comment = c(ORCID = "0000-0003-0470-0760")),
         person(given = "Raquel", family = "Lana", email = "raquel.lana@bsc.es",
                role = c("aut"), comment = c(ORCID = "0000-0002-7573-1364")),
         person(given = "Rachel", family = "Lowe", email = "rachel.lowe@bsc.es",
@@ -27,17 +27,16 @@ VignetteBuilder: knitr
 Depends: R (>= 4.2.0)
 LazyData: true
 Config/Needs/website: rmarkdown
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: yes
-Packaged: 2026-07-01 07:03:03 UTC; dluhrsen
-Author: Daniela Lührsen [aut, cre] (ORCID:
-    <https://orcid.org/0009-0002-6340-5964>),
-  Carles Milà [aut] (ORCID: <https://orcid.org/0000-0003-0470-0760>),
+Packaged: 2026-12-11 13:10:26 UTC; cmilagar
+Author: Daniela Lührsen [aut] (ORCID: <https://orcid.org/0009-0002-6340-5964>),
+  Carles Milà [aut, cre] (ORCID: <https://orcid.org/0000-0003-0470-0760>),
   Raquel Lana [aut] (ORCID: <https://orcid.org/0000-0002-7573-1364>),
   Rachel Lowe [aut] (ORCID: <https://orcid.org/0000-0003-3939-7343>),
   Mark Adler [cph] (Author of src/blast.c),
   Daniela Petruzalek [cph] (Author of src/dbc2dbf.c, see
     github.com/danicat/read.dbc)
-Maintainer: Daniela Lührsen <daniela.luhrsen@bsc.es>
+Maintainer: Carles Milà <carles.milagarcia@bsc.es>
 Repository: CRAN
-Date/Publication: 2026-07-07 09:40:08 UTC
+Date/Publication: 2026-12-12 15:20:09 UTC

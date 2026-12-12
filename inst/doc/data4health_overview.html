@@ -14,6 +14,35 @@
 
 <title>Getting Started with data4health: A Practical Workflow for Health Data Wrangling</title>
 
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
 
 <style type="text/css">
   code{white-space: pre-wrap;}
@@ -35,26 +64,27 @@
   }
 </style>
 <style type="text/css" data-origin="pandoc">
-a.sourceLine { display: inline-block; line-height: 1.25; }
-a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
-a.sourceLine:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
 div.sourceCode { margin: 1em 0; }
 pre.sourceCode { margin: 0; }
 @media screen {
 div.sourceCode { overflow: auto; }
 }
 @media print {
-code.sourceCode { white-space: pre-wrap; }
-a.sourceLine { text-indent: -1em; padding-left: 1em; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
-pre.numberSource a.sourceLine
-  { position: relative; left: -4em; }
-pre.numberSource a.sourceLine::before
-  { content: attr(title);
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
     position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; pointer-events: all; display: inline-block;
+    border: none; display: inline-block;
     -webkit-touch-callout: none; -webkit-user-select: none;
     -khtml-user-select: none; -moz-user-select: none;
     -ms-user-select: none; user-select: none;
@@ -63,9 +93,9 @@ pre.numberSource a.sourceLine::before
   }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
 div.sourceCode
-  {  }
+  {   }
 @media screen {
-a.sourceLine::before { text-decoration: underline; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
@@ -327,11 +357,13 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <div id="TOC">
 <ul>
-<li><a href="#overview">Overview</a><ul>
+<li><a href="#overview">Overview</a>
+<ul>
 <li><a href="#who-is-this-vignette-for">Who is this vignette for?</a></li>
 <li><a href="#data-requirements">Data requirements</a></li>
 </ul></li>
-<li><a href="#the-data4health-workflow">The data4health workflow</a><ul>
+<li><a href="#the-data4health-workflow">The data4health workflow</a>
+<ul>
 <li><a href="#loading-data-with-d4h_load">1. Loading data with <code>d4h_load()</code></a></li>
 <li><a href="#cleaning-data-with-d4h_clean">2. Cleaning data with <code>d4h_clean()</code></a></li>
 <li><a href="#filtering-data-with-d4h_filter">3. Filtering data with <code>d4h_filter()</code></a></li>
@@ -360,7 +392,7 @@ h1.title {
 </ul>
 <p>Together, these packages support the integration of environmental, social, and health data into a unified analytical workflow. More information about the toolkit can be found at the <a href="https://harmonize-tools.github.io/">HARMONIZE website</a>.</p>
 <p>This vignette walks you through a complete worked example using synthetic dengue surveillance data to provide an overview of the <strong>data4health</strong> package workflow and its core functions.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb1-1" title="1"><span class="kw">library</span>(data4health)</a></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">library</span>(data4health)</span></code></pre></div>
 <div id="who-is-this-vignette-for" class="section level2">
 <h2>Who is this vignette for?</h2>
 <p>This vignette is written for:</p>
@@ -376,21 +408,21 @@ h1.title {
 <h2>Data requirements</h2>
 <p>For the workflows shown in this package, the input data must be organized as a line list dataset. A “line list” is a standard format in public health surveillance. It is simply a spreadsheet where each row represents one individual case (for example, one patient with dengue), and each column contains information about that individual (such as age, sex, location, and date of symptom onset).</p>
 <p>In this vignette we work with a synthetic dataset that was simulated to mirror health data that public health authorities collect when monitoring infectious diseases:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb2-1" title="1"><span class="kw">head</span>(example_dataset)</a>
-<a class="sourceLine" id="cb2-2" title="2"><span class="co">#&gt;       NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></a>
-<a class="sourceLine" id="cb2-3" title="3"><span class="co">#&gt; 1      Agrabah   100089    LOC-3 1959-01-17 2024-07-14    F           1</span></a>
-<a class="sourceLine" id="cb2-4" title="4"><span class="co">#&gt; 2      Agrabah   100002    LOC-5 2022-01-01 2023-01-24    F           1</span></a>
-<a class="sourceLine" id="cb2-5" title="5"><span class="co">#&gt; 3      Motunui   100038    LOC-7 1974-01-13 2023-12-20    F           1</span></a>
-<a class="sourceLine" id="cb2-6" title="6"><span class="co">#&gt; 4 Monstropolis   100009    LOC-6 1956-01-18 2024-09-02    M           1</span></a>
-<a class="sourceLine" id="cb2-7" title="7"><span class="co">#&gt; 5     Zootopia   100056   LOC-16 1962-01-16 2023-08-01    M           1</span></a>
-<a class="sourceLine" id="cb2-8" title="8"><span class="co">#&gt; 6    Atlantica   100075   LOC-13 2022-01-01 2024-10-28    M           1</span></a>
-<a class="sourceLine" id="cb2-9" title="9"><span class="co">#&gt;   HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></a>
-<a class="sourceLine" id="cb2-10" title="10"><span class="co">#&gt; 1            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb2-11" title="11"><span class="co">#&gt; 2            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb2-12" title="12"><span class="co">#&gt; 3            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb2-13" title="13"><span class="co">#&gt; 4            N          Negative                  &lt;NA&gt;        3</span></a>
-<a class="sourceLine" id="cb2-14" title="14"><span class="co">#&gt; 5            N          Positive Contacto domiciliario        3</span></a>
-<a class="sourceLine" id="cb2-15" title="15"><span class="co">#&gt; 6            S           Pending                  &lt;NA&gt;     &lt;NA&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a><span class="kw">head</span>(example_dataset)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a><span class="co">#&gt;       NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a><span class="co">#&gt; 1      Agrabah   100089    LOC-3 1959-01-17 2024-07-14    F           1</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a><span class="co">#&gt; 2      Agrabah   100002    LOC-5 2022-01-01 2023-01-24    F           1</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a><span class="co">#&gt; 3      Motunui   100038    LOC-7 1974-01-13 2023-12-20    F           1</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a><span class="co">#&gt; 4 Monstropolis   100009    LOC-6 1956-01-18 2024-09-02    M           1</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a><span class="co">#&gt; 5     Zootopia   100056   LOC-16 1962-01-16 2023-08-01    M           1</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a><span class="co">#&gt; 6    Atlantica   100075   LOC-13 2022-01-01 2024-10-28    M           1</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a><span class="co">#&gt;   HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a><span class="co">#&gt; 1            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a><span class="co">#&gt; 2            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a><span class="co">#&gt; 3            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true"></a><span class="co">#&gt; 4            N          Negative                  &lt;NA&gt;        3</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true"></a><span class="co">#&gt; 5            N          Positive Contacto domiciliario        3</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true"></a><span class="co">#&gt; 6            S           Pending                  &lt;NA&gt;     &lt;NA&gt;</span></span></code></pre></div>
 <p>The dataset includes the following variables:</p>
 <ul>
 <li><p>NAME_GEO: Name of the geographic area (e.g., city or district) where the case was reported</p></li>
@@ -417,143 +449,143 @@ h1.title {
 <h2>1. Loading data with <code>d4h_load()</code></h2>
 <p><code>d4h_load()</code> accepts a path to either a single file or a character vector of paths and binds the results into one dataframe.</p>
 <p>Supported formats include <code>.csv</code>, <code>.rds</code>, Excel (both <code>.xls</code> / <code>.xlsx</code>), <code>.json</code>, <code>.dbf</code> and <code>.dbc</code>. This package contains a few example datasets in different formats for you to load and test the function with. You can see all examples by passing the <code>d4h_example</code> function with no arguments:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb4-1" title="1"><span class="kw">d4h_example</span>()</a>
-<a class="sourceLine" id="cb4-2" title="2"><span class="co">#&gt; [1] &quot;example_dataset.csv&quot;      &quot;example_dataset.dbc&quot;     </span></a>
-<a class="sourceLine" id="cb4-3" title="3"><span class="co">#&gt; [3] &quot;example_dataset.json&quot;     &quot;example_dataset.xlsx&quot;    </span></a>
-<a class="sourceLine" id="cb4-4" title="4"><span class="co">#&gt; [5] &quot;example_dataset_2023.rds&quot; &quot;example_dataset_2024.rds&quot;</span></a></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a><span class="kw">d4h_example</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;example_dataset.csv&quot;      &quot;example_dataset.dbc&quot;     </span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a><span class="co">#&gt; [3] &quot;example_dataset.json&quot;     &quot;example_dataset.xlsx&quot;    </span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a><span class="co">#&gt; [5] &quot;example_dataset_2023.rds&quot; &quot;example_dataset_2024.rds&quot;</span></span></code></pre></div>
 <p>The example below shows how to <strong>load any file</strong> with <code>d4h_load()</code>. The function will automatically detect the file format and load it accordingly.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb5-1" title="1">csv_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset.csv&quot;</span>)</a>
-<a class="sourceLine" id="cb5-2" title="2"><span class="kw">head</span>(<span class="kw">d4h_load</span>(csv_path))</a>
-<a class="sourceLine" id="cb5-3" title="3"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb5-4" title="4"><span class="co">#&gt;           NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></a>
-<a class="sourceLine" id="cb5-5" title="5"><span class="co">#&gt; 1        Arendelle   100097   LOC-12 1994-01-08 2024-05-06    F           1</span></a>
-<a class="sourceLine" id="cb5-6" title="6"><span class="co">#&gt; 2        Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></a>
-<a class="sourceLine" id="cb5-7" title="7"><span class="co">#&gt; 3          Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></a>
-<a class="sourceLine" id="cb5-8" title="8"><span class="co">#&gt; 4          Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></a>
-<a class="sourceLine" id="cb5-9" title="9"><span class="co">#&gt; 5 Radiator Springs   100081   LOC-13 1945-01-20 2024-06-05    M           1</span></a>
-<a class="sourceLine" id="cb5-10" title="10"><span class="co">#&gt; 6        Arendelle   100010    LOC-9 1970-01-14 2024-04-19    F           1</span></a>
-<a class="sourceLine" id="cb5-11" title="11"><span class="co">#&gt;   HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></a>
-<a class="sourceLine" id="cb5-12" title="12"><span class="co">#&gt; 1            N          Negative                  &lt;NA&gt;        1</span></a>
-<a class="sourceLine" id="cb5-13" title="13"><span class="co">#&gt; 2            N          Positive Contacto domiciliario       NA</span></a>
-<a class="sourceLine" id="cb5-14" title="14"><span class="co">#&gt; 3            N          Positive         Imported case        1</span></a>
-<a class="sourceLine" id="cb5-15" title="15"><span class="co">#&gt; 4            S          Positive                  &lt;NA&gt;       NA</span></a>
-<a class="sourceLine" id="cb5-16" title="16"><span class="co">#&gt; 5            N          Negative                  &lt;NA&gt;       NA</span></a>
-<a class="sourceLine" id="cb5-17" title="17"><span class="co">#&gt; 6            N          Positive                  &lt;NA&gt;       NA</span></a></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a>csv_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset.csv&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a><span class="kw">head</span>(<span class="kw">d4h_load</span>(csv_path))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a><span class="co">#&gt;           NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a><span class="co">#&gt; 1        Arendelle   100097   LOC-12 1994-01-08 2024-05-06    F           1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a><span class="co">#&gt; 2        Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a><span class="co">#&gt; 3          Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a><span class="co">#&gt; 4          Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a><span class="co">#&gt; 5 Radiator Springs   100081   LOC-13 1945-01-20 2024-06-05    M           1</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a><span class="co">#&gt; 6        Arendelle   100010    LOC-9 1970-01-14 2024-04-19    F           1</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true"></a><span class="co">#&gt;   HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true"></a><span class="co">#&gt; 1            N          Negative                  &lt;NA&gt;        1</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true"></a><span class="co">#&gt; 2            N          Positive Contacto domiciliario       NA</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true"></a><span class="co">#&gt; 3            N          Positive         Imported case        1</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true"></a><span class="co">#&gt; 4            S          Positive                  &lt;NA&gt;       NA</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true"></a><span class="co">#&gt; 5            N          Negative                  &lt;NA&gt;       NA</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true"></a><span class="co">#&gt; 6            N          Positive                  &lt;NA&gt;       NA</span></span></code></pre></div>
 <p>It is also possible to <strong>load multiple files</strong> at once, as long as the column names are consistent across files. The function will automatically bind the rows together into one data frame.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb6-1" title="1">rds2023_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset_2023.rds&quot;</span>)</a>
-<a class="sourceLine" id="cb6-2" title="2">rds2024_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset_2024.rds&quot;</span>)</a>
-<a class="sourceLine" id="cb6-3" title="3"></a>
-<a class="sourceLine" id="cb6-4" title="4"><span class="co"># to check that both files were loaded correctly,</span></a>
-<a class="sourceLine" id="cb6-5" title="5"><span class="co"># we will check the number of rows of each file</span></a>
-<a class="sourceLine" id="cb6-6" title="6"><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(rds2023_path))</a>
-<a class="sourceLine" id="cb6-7" title="7"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb6-8" title="8"><span class="co">#&gt; [1] 259</span></a>
-<a class="sourceLine" id="cb6-9" title="9"><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(rds2024_path))</a>
-<a class="sourceLine" id="cb6-10" title="10"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb6-11" title="11"><span class="co">#&gt; [1] 241</span></a>
-<a class="sourceLine" id="cb6-12" title="12"></a>
-<a class="sourceLine" id="cb6-13" title="13"><span class="co"># the number of rows corresponds to the sum of the rows in both files:</span></a>
-<a class="sourceLine" id="cb6-14" title="14"><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(<span class="kw">c</span>(rds2023_path, rds2024_path)))</a>
-<a class="sourceLine" id="cb6-15" title="15"><span class="co">#&gt; ✅ Successfully loaded 2 file(s).</span></a>
-<a class="sourceLine" id="cb6-16" title="16"><span class="co">#&gt; [1] 500</span></a></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a>rds2023_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset_2023.rds&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a>rds2024_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset_2024.rds&quot;</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a><span class="co"># to check that both files were loaded correctly,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true"></a><span class="co"># we will check the number of rows of each file</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true"></a><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(rds2023_path))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true"></a><span class="co">#&gt; [1] 259</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true"></a><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(rds2024_path))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true"></a><span class="co">#&gt; [1] 241</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true"></a><span class="co"># the number of rows corresponds to the sum of the rows in both files:</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true"></a><span class="kw">nrow</span>(<span class="kw">d4h_load</span>(<span class="kw">c</span>(rds2023_path, rds2024_path)))</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 2 file(s).</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true"></a><span class="co">#&gt; [1] 500</span></span></code></pre></div>
 <p>In the case of <strong>loading Excel files with multiple sheets</strong>, you can specify the sheet name to load. If not specified, the function will load the first sheet by default.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb7-1" title="1">xlsx_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset.xlsx&quot;</span>)</a>
-<a class="sourceLine" id="cb7-2" title="2"><span class="kw">d4h_load</span>(xlsx_path)</a>
-<a class="sourceLine" id="cb7-3" title="3"><span class="co">#&gt; ⚠ The Excel file contains the following sheets: year2023, year2024. Since no sheet was specified, the first one was loaded.</span></a>
-<a class="sourceLine" id="cb7-4" title="4"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb7-5" title="5"><span class="co">#&gt; # A tibble: 259 × 11</span></a>
-<a class="sourceLine" id="cb7-6" title="6"><span class="co">#&gt;    NAME_GEO     CODE_GEO LOCALCOD DATE_BRTHD          DATE_INI            SEXO </span></a>
-<a class="sourceLine" id="cb7-7" title="7"><span class="co">#&gt;    &lt;chr&gt;           &lt;dbl&gt; &lt;chr&gt;    &lt;dttm&gt;              &lt;dttm&gt;              &lt;chr&gt;</span></a>
-<a class="sourceLine" id="cb7-8" title="8"><span class="co">#&gt;  1 Arendelle      100008 LOC-15   1955-01-18 00:00:00 2023-07-05 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb7-9" title="9"><span class="co">#&gt;  2 Agrabah        100072 LOC-16   2021-01-01 00:00:00 2023-06-05 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb7-10" title="10"><span class="co">#&gt;  3 Agrabah        100003 LOC-7    1975-01-13 00:00:00 2023-05-14 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb7-11" title="11"><span class="co">#&gt;  4 Zootopia       100017 LOC-7    1956-01-18 00:00:00 2023-04-03 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb7-12" title="12"><span class="co">#&gt;  5 &lt;NA&gt;           100081 LOC-16   1997-01-07 00:00:00 2023-05-19 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb7-13" title="13"><span class="co">#&gt;  6 Monstropolis   100068 LOC-13   2006-01-05 00:00:00 2023-07-11 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb7-14" title="14"><span class="co">#&gt;  7 Atlantica      100085 LOC-1    1962-01-16 00:00:00 2023-07-12 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb7-15" title="15"><span class="co">#&gt;  8 Arendelle      100037 LOC-10   1955-01-18 00:00:00 2023-02-17 00:00:00 &lt;NA&gt; </span></a>
-<a class="sourceLine" id="cb7-16" title="16"><span class="co">#&gt;  9 Atlantica      100097 LOC-2    1967-01-15 00:00:00 2023-04-13 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb7-17" title="17"><span class="co">#&gt; 10 Motunui        100005 LOC-11   2001-01-06 00:00:00 2023-09-21 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb7-18" title="18"><span class="co">#&gt; # ℹ 249 more rows</span></a>
-<a class="sourceLine" id="cb7-19" title="19"><span class="co">#&gt; # ℹ 5 more variables: DENGUE_TYPE &lt;chr&gt;, HOSPITALISED &lt;chr&gt;,</span></a>
-<a class="sourceLine" id="cb7-20" title="20"><span class="co">#&gt; #   RESULT_LABORATORY &lt;chr&gt;, NOTES &lt;chr&gt;, SEROTYPE &lt;chr&gt;</span></a>
-<a class="sourceLine" id="cb7-21" title="21"></a>
-<a class="sourceLine" id="cb7-22" title="22"><span class="co"># as you can see all dates in DATE_INI, are from 2023</span></a></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a>xlsx_path &lt;-<span class="st"> </span><span class="kw">d4h_example</span>(<span class="st">&quot;example_dataset.xlsx&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a><span class="kw">d4h_load</span>(xlsx_path)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true"></a><span class="co">#&gt; ⚠ The Excel file contains the following sheets: year2023, year2024. Since no sheet was specified, the first one was loaded.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true"></a><span class="co">#&gt; # A tibble: 259 × 11</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true"></a><span class="co">#&gt;    NAME_GEO     CODE_GEO LOCALCOD DATE_BRTHD          DATE_INI            SEXO </span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true"></a><span class="co">#&gt;    &lt;chr&gt;           &lt;dbl&gt; &lt;chr&gt;    &lt;dttm&gt;              &lt;dttm&gt;              &lt;chr&gt;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true"></a><span class="co">#&gt;  1 Arendelle      100008 LOC-15   1955-01-18 00:00:00 2023-07-05 00:00:00 M    </span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true"></a><span class="co">#&gt;  2 Agrabah        100072 LOC-16   2021-01-01 00:00:00 2023-06-05 00:00:00 F    </span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true"></a><span class="co">#&gt;  3 Agrabah        100003 LOC-7    1975-01-13 00:00:00 2023-05-14 00:00:00 F    </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true"></a><span class="co">#&gt;  4 Zootopia       100017 LOC-7    1956-01-18 00:00:00 2023-04-03 00:00:00 F    </span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true"></a><span class="co">#&gt;  5 &lt;NA&gt;           100081 LOC-16   1997-01-07 00:00:00 2023-05-19 00:00:00 M    </span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true"></a><span class="co">#&gt;  6 Monstropolis   100068 LOC-13   2006-01-05 00:00:00 2023-07-11 00:00:00 M    </span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true"></a><span class="co">#&gt;  7 Atlantica      100085 LOC-1    1962-01-16 00:00:00 2023-07-12 00:00:00 M    </span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true"></a><span class="co">#&gt;  8 Arendelle      100037 LOC-10   1955-01-18 00:00:00 2023-02-17 00:00:00 &lt;NA&gt; </span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true"></a><span class="co">#&gt;  9 Atlantica      100097 LOC-2    1967-01-15 00:00:00 2023-04-13 00:00:00 F    </span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true"></a><span class="co">#&gt; 10 Motunui        100005 LOC-11   2001-01-06 00:00:00 2023-09-21 00:00:00 M    </span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true"></a><span class="co">#&gt; # ℹ 249 more rows</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true"></a><span class="co">#&gt; # ℹ 5 more variables: DENGUE_TYPE &lt;chr&gt;, HOSPITALISED &lt;chr&gt;,</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true"></a><span class="co">#&gt; #   RESULT_LABORATORY &lt;chr&gt;, NOTES &lt;chr&gt;, SEROTYPE &lt;chr&gt;</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true"></a><span class="co"># as you can see all dates in DATE_INI, are from 2023</span></span></code></pre></div>
 <p>You will see that the function automatically alerts you that there are multiple sheets in the Excel file and that it is loading the first sheet by default. If you want to load a specific sheet, you can specify the sheet name as follows:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb8-1" title="1"><span class="kw">d4h_load</span>(xlsx_path, <span class="dt">sheet =</span> <span class="st">&quot;year2024&quot;</span>)</a>
-<a class="sourceLine" id="cb8-2" title="2"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb8-3" title="3"><span class="co">#&gt; # A tibble: 241 × 11</span></a>
-<a class="sourceLine" id="cb8-4" title="4"><span class="co">#&gt;    NAME_GEO      CODE_GEO LOCALCOD DATE_BRTHD          DATE_INI            SEXO </span></a>
-<a class="sourceLine" id="cb8-5" title="5"><span class="co">#&gt;    &lt;chr&gt;            &lt;dbl&gt; &lt;chr&gt;    &lt;dttm&gt;              &lt;dttm&gt;              &lt;chr&gt;</span></a>
-<a class="sourceLine" id="cb8-6" title="6"><span class="co">#&gt;  1 Arendelle       100097 LOC-12   1994-01-08 00:00:00 2024-05-06 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb8-7" title="7"><span class="co">#&gt;  2 Radiator Spr…   100081 LOC-13   1945-01-20 00:00:00 2024-06-05 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb8-8" title="8"><span class="co">#&gt;  3 Arendelle       100010 LOC-9    1970-01-14 00:00:00 2024-04-19 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb8-9" title="9"><span class="co">#&gt;  4 Zootopia        100040 LOC-3    1973-01-13 00:00:00 2024-10-18 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb8-10" title="10"><span class="co">#&gt;  5 Motunui         100027 LOC-1    1958-01-17 00:00:00 2024-08-20 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb8-11" title="11"><span class="co">#&gt;  6 Motunui         100062 LOC-6    1980-01-12 00:00:00 2024-01-27 00:00:00 F    </span></a>
-<a class="sourceLine" id="cb8-12" title="12"><span class="co">#&gt;  7 Arendelle       100088 LOC-20   1964-01-16 00:00:00 2024-08-22 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb8-13" title="13"><span class="co">#&gt;  8 Motunui         100039 LOC-13   1971-01-14 00:00:00 2024-04-03 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb8-14" title="14"><span class="co">#&gt;  9 Monstropolis    100019 LOC-15   1982-01-11 00:00:00 2024-02-29 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb8-15" title="15"><span class="co">#&gt; 10 Monstropolis    100084 LOC-11   1985-01-10 00:00:00 2024-05-18 00:00:00 M    </span></a>
-<a class="sourceLine" id="cb8-16" title="16"><span class="co">#&gt; # ℹ 231 more rows</span></a>
-<a class="sourceLine" id="cb8-17" title="17"><span class="co">#&gt; # ℹ 5 more variables: DENGUE_TYPE &lt;chr&gt;, HOSPITALISED &lt;chr&gt;,</span></a>
-<a class="sourceLine" id="cb8-18" title="18"><span class="co">#&gt; #   RESULT_LABORATORY &lt;chr&gt;, NOTES &lt;chr&gt;, SEROTYPE &lt;chr&gt;</span></a>
-<a class="sourceLine" id="cb8-19" title="19"></a>
-<a class="sourceLine" id="cb8-20" title="20"><span class="co"># now, all dates in DATE_INI are from 2024</span></a></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">d4h_load</span>(xlsx_path, <span class="dt">sheet =</span> <span class="st">&quot;year2024&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true"></a><span class="co">#&gt; # A tibble: 241 × 11</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true"></a><span class="co">#&gt;    NAME_GEO      CODE_GEO LOCALCOD DATE_BRTHD          DATE_INI            SEXO </span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true"></a><span class="co">#&gt;    &lt;chr&gt;            &lt;dbl&gt; &lt;chr&gt;    &lt;dttm&gt;              &lt;dttm&gt;              &lt;chr&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true"></a><span class="co">#&gt;  1 Arendelle       100097 LOC-12   1994-01-08 00:00:00 2024-05-06 00:00:00 F    </span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true"></a><span class="co">#&gt;  2 Radiator Spr…   100081 LOC-13   1945-01-20 00:00:00 2024-06-05 00:00:00 M    </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true"></a><span class="co">#&gt;  3 Arendelle       100010 LOC-9    1970-01-14 00:00:00 2024-04-19 00:00:00 F    </span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true"></a><span class="co">#&gt;  4 Zootopia        100040 LOC-3    1973-01-13 00:00:00 2024-10-18 00:00:00 F    </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true"></a><span class="co">#&gt;  5 Motunui         100027 LOC-1    1958-01-17 00:00:00 2024-08-20 00:00:00 F    </span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true"></a><span class="co">#&gt;  6 Motunui         100062 LOC-6    1980-01-12 00:00:00 2024-01-27 00:00:00 F    </span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true"></a><span class="co">#&gt;  7 Arendelle       100088 LOC-20   1964-01-16 00:00:00 2024-08-22 00:00:00 M    </span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true"></a><span class="co">#&gt;  8 Motunui         100039 LOC-13   1971-01-14 00:00:00 2024-04-03 00:00:00 M    </span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true"></a><span class="co">#&gt;  9 Monstropolis    100019 LOC-15   1982-01-11 00:00:00 2024-02-29 00:00:00 M    </span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true"></a><span class="co">#&gt; 10 Monstropolis    100084 LOC-11   1985-01-10 00:00:00 2024-05-18 00:00:00 M    </span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true"></a><span class="co">#&gt; # ℹ 231 more rows</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true"></a><span class="co">#&gt; # ℹ 5 more variables: DENGUE_TYPE &lt;chr&gt;, HOSPITALISED &lt;chr&gt;,</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true"></a><span class="co">#&gt; #   RESULT_LABORATORY &lt;chr&gt;, NOTES &lt;chr&gt;, SEROTYPE &lt;chr&gt;</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true"></a><span class="co"># now, all dates in DATE_INI are from 2024</span></span></code></pre></div>
 <p><code>d4h_load()</code> checks whether the file contains a header or not. However you can force the function to treat the first row as a header or as data by using the <code>header</code> parameter.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb9-1" title="1"><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path)) <span class="co"># the function automatically detects the header</span></a>
-<a class="sourceLine" id="cb9-2" title="2"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb9-3" title="3"><span class="co">#&gt;        NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></a>
-<a class="sourceLine" id="cb9-4" title="4"><span class="co">#&gt; 2     Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></a>
-<a class="sourceLine" id="cb9-5" title="5"><span class="co">#&gt; 3       Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></a>
-<a class="sourceLine" id="cb9-6" title="6"><span class="co">#&gt; 4       Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></a>
-<a class="sourceLine" id="cb9-7" title="7"><span class="co">#&gt; 8      Zootopia   100017    LOC-7 1956-01-18 2023-04-03    F           1</span></a>
-<a class="sourceLine" id="cb9-8" title="8"><span class="co">#&gt; 10         &lt;NA&gt;   100081   LOC-16 1997-01-07 2023-05-19    M           1</span></a>
-<a class="sourceLine" id="cb9-9" title="9"><span class="co">#&gt; 11 Monstropolis   100068   LOC-13 2006-01-05 2023-07-11    M           2</span></a>
-<a class="sourceLine" id="cb9-10" title="10"><span class="co">#&gt;    HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></a>
-<a class="sourceLine" id="cb9-11" title="11"><span class="co">#&gt; 2             N          Positive Contacto domiciliario     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-12" title="12"><span class="co">#&gt; 3             N          Positive         Imported case        1</span></a>
-<a class="sourceLine" id="cb9-13" title="13"><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-14" title="14"><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-15" title="15"><span class="co">#&gt; 10            S          Positive Contacto domiciliario        1</span></a>
-<a class="sourceLine" id="cb9-16" title="16"><span class="co">#&gt; 11            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-17" title="17"></a>
-<a class="sourceLine" id="cb9-18" title="18"><span class="co"># forcing the first row as header</span></a>
-<a class="sourceLine" id="cb9-19" title="19"><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path, <span class="dt">header =</span> <span class="ot">TRUE</span>)) </a>
-<a class="sourceLine" id="cb9-20" title="20"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb9-21" title="21"><span class="co">#&gt;        NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></a>
-<a class="sourceLine" id="cb9-22" title="22"><span class="co">#&gt; 2     Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></a>
-<a class="sourceLine" id="cb9-23" title="23"><span class="co">#&gt; 3       Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></a>
-<a class="sourceLine" id="cb9-24" title="24"><span class="co">#&gt; 4       Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></a>
-<a class="sourceLine" id="cb9-25" title="25"><span class="co">#&gt; 8      Zootopia   100017    LOC-7 1956-01-18 2023-04-03    F           1</span></a>
-<a class="sourceLine" id="cb9-26" title="26"><span class="co">#&gt; 10         &lt;NA&gt;   100081   LOC-16 1997-01-07 2023-05-19    M           1</span></a>
-<a class="sourceLine" id="cb9-27" title="27"><span class="co">#&gt; 11 Monstropolis   100068   LOC-13 2006-01-05 2023-07-11    M           2</span></a>
-<a class="sourceLine" id="cb9-28" title="28"><span class="co">#&gt;    HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></a>
-<a class="sourceLine" id="cb9-29" title="29"><span class="co">#&gt; 2             N          Positive Contacto domiciliario     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-30" title="30"><span class="co">#&gt; 3             N          Positive         Imported case        1</span></a>
-<a class="sourceLine" id="cb9-31" title="31"><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-32" title="32"><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-33" title="33"><span class="co">#&gt; 10            S          Positive Contacto domiciliario        1</span></a>
-<a class="sourceLine" id="cb9-34" title="34"><span class="co">#&gt; 11            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-35" title="35"></a>
-<a class="sourceLine" id="cb9-36" title="36"><span class="co"># forcing the first row to be included in the data</span></a>
-<a class="sourceLine" id="cb9-37" title="37"><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path, <span class="dt">header =</span> <span class="ot">FALSE</span>))</a>
-<a class="sourceLine" id="cb9-38" title="38"><span class="co">#&gt; ⚠ A header will be  introduced. Make sure to give it meaningful columnnames using the rename_columns parameters of d4h_clean().</span></a>
-<a class="sourceLine" id="cb9-39" title="39"><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></a>
-<a class="sourceLine" id="cb9-40" title="40"><span class="co">#&gt;     Column_1 Column_2 Column_3   Column_4 Column_5 Column_6    Column_7</span></a>
-<a class="sourceLine" id="cb9-41" title="41"><span class="co">#&gt; 1       &lt;NA&gt; CODE_GEO LOCALCOD DATE_BRTHD DATE_INI     SEXO DENGUE_TYPE</span></a>
-<a class="sourceLine" id="cb9-42" title="42"><span class="co">#&gt; 2  Arendelle   100008   LOC-15      -5462    19543        M           3</span></a>
-<a class="sourceLine" id="cb9-43" title="43"><span class="co">#&gt; 3    Agrabah   100072   LOC-16      18628    19513        F           1</span></a>
-<a class="sourceLine" id="cb9-44" title="44"><span class="co">#&gt; 4    Agrabah   100003    LOC-7       1838    19491        F           1</span></a>
-<a class="sourceLine" id="cb9-45" title="45"><span class="co">#&gt; 8   Zootopia   100017    LOC-7      -5097    19450        F           1</span></a>
-<a class="sourceLine" id="cb9-46" title="46"><span class="co">#&gt; 10      &lt;NA&gt;   100081   LOC-16       9868    19496        M           1</span></a>
-<a class="sourceLine" id="cb9-47" title="47"><span class="co">#&gt;        Column_8          Column_9             Column_10 Column_11</span></a>
-<a class="sourceLine" id="cb9-48" title="48"><span class="co">#&gt; 1  HOSPITALISED RESULT_LABORATORY                 NOTES  SEROTYPE</span></a>
-<a class="sourceLine" id="cb9-49" title="49"><span class="co">#&gt; 2             N          Positive Contacto domiciliario      &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-50" title="50"><span class="co">#&gt; 3             N          Positive         Imported case         1</span></a>
-<a class="sourceLine" id="cb9-51" title="51"><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;      &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-52" title="52"><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;      &lt;NA&gt;</span></a>
-<a class="sourceLine" id="cb9-53" title="53"><span class="co">#&gt; 10            S          Positive Contacto domiciliario         1</span></a></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path)) <span class="co"># the function automatically detects the header</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true"></a><span class="co">#&gt;        NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true"></a><span class="co">#&gt; 2     Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true"></a><span class="co">#&gt; 3       Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true"></a><span class="co">#&gt; 4       Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true"></a><span class="co">#&gt; 8      Zootopia   100017    LOC-7 1956-01-18 2023-04-03    F           1</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true"></a><span class="co">#&gt; 10         &lt;NA&gt;   100081   LOC-16 1997-01-07 2023-05-19    M           1</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true"></a><span class="co">#&gt; 11 Monstropolis   100068   LOC-13 2006-01-05 2023-07-11    M           2</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true"></a><span class="co">#&gt;    HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true"></a><span class="co">#&gt; 2             N          Positive Contacto domiciliario     &lt;NA&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true"></a><span class="co">#&gt; 3             N          Positive         Imported case        1</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true"></a><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true"></a><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true"></a><span class="co">#&gt; 10            S          Positive Contacto domiciliario        1</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true"></a><span class="co">#&gt; 11            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true"></a><span class="co"># forcing the first row as header</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true"></a><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path, <span class="dt">header =</span> <span class="ot">TRUE</span>)) </span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true"></a><span class="co">#&gt;        NAME_GEO CODE_GEO LOCALCOD DATE_BRTHD   DATE_INI SEXO DENGUE_TYPE</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true"></a><span class="co">#&gt; 2     Arendelle   100008   LOC-15 1955-01-18 2023-07-05    M           3</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true"></a><span class="co">#&gt; 3       Agrabah   100072   LOC-16 2021-01-01 2023-06-05    F           1</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true"></a><span class="co">#&gt; 4       Agrabah   100003    LOC-7 1975-01-13 2023-05-14    F           1</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true"></a><span class="co">#&gt; 8      Zootopia   100017    LOC-7 1956-01-18 2023-04-03    F           1</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true"></a><span class="co">#&gt; 10         &lt;NA&gt;   100081   LOC-16 1997-01-07 2023-05-19    M           1</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true"></a><span class="co">#&gt; 11 Monstropolis   100068   LOC-13 2006-01-05 2023-07-11    M           2</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true"></a><span class="co">#&gt;    HOSPITALISED RESULT_LABORATORY                 NOTES SEROTYPE</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true"></a><span class="co">#&gt; 2             N          Positive Contacto domiciliario     &lt;NA&gt;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true"></a><span class="co">#&gt; 3             N          Positive         Imported case        1</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true"></a><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true"></a><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true"></a><span class="co">#&gt; 10            S          Positive Contacto domiciliario        1</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true"></a><span class="co">#&gt; 11            N          Positive                  &lt;NA&gt;     &lt;NA&gt;</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true"></a></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true"></a><span class="co"># forcing the first row to be included in the data</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true"></a><span class="kw">head</span>(<span class="kw">d4h_load</span>(rds2023_path, <span class="dt">header =</span> <span class="ot">FALSE</span>))</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true"></a><span class="co">#&gt; ⚠ A header will be  introduced. Make sure to give it meaningful columnnames using the rename_columns parameters of d4h_clean().</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully loaded 1 file(s).</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true"></a><span class="co">#&gt;     Column_1 Column_2 Column_3   Column_4 Column_5 Column_6    Column_7</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true"></a><span class="co">#&gt; 1       &lt;NA&gt; CODE_GEO LOCALCOD DATE_BRTHD DATE_INI     SEXO DENGUE_TYPE</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true"></a><span class="co">#&gt; 2  Arendelle   100008   LOC-15      -5462    19543        M           3</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true"></a><span class="co">#&gt; 3    Agrabah   100072   LOC-16      18628    19513        F           1</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true"></a><span class="co">#&gt; 4    Agrabah   100003    LOC-7       1838    19491        F           1</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true"></a><span class="co">#&gt; 8   Zootopia   100017    LOC-7      -5097    19450        F           1</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true"></a><span class="co">#&gt; 10      &lt;NA&gt;   100081   LOC-16       9868    19496        M           1</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true"></a><span class="co">#&gt;        Column_8          Column_9             Column_10 Column_11</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true"></a><span class="co">#&gt; 1  HOSPITALISED RESULT_LABORATORY                 NOTES  SEROTYPE</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true"></a><span class="co">#&gt; 2             N          Positive Contacto domiciliario      &lt;NA&gt;</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true"></a><span class="co">#&gt; 3             N          Positive         Imported case         1</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true"></a><span class="co">#&gt; 4             S          Positive                  &lt;NA&gt;      &lt;NA&gt;</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true"></a><span class="co">#&gt; 8             N          Positive                  &lt;NA&gt;      &lt;NA&gt;</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true"></a><span class="co">#&gt; 10            S          Positive Contacto domiciliario         1</span></span></code></pre></div>
 <p>For more information about <code>d4h_load()</code> and its parameters, see <code>?d4h_load</code>.</p>
 <hr />
 </div>
@@ -567,20 +599,20 @@ h1.title {
 <li><code>cols_to_include</code>: only specifying columns which you want to keep in your data. This is useful when you have many columns and you only want to keep a few of them.</li>
 </ul>
 <p>Currently, the dataset contains the following columns:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb10-1" title="1"><span class="kw">colnames</span>(example_dataset)</a>
-<a class="sourceLine" id="cb10-2" title="2"><span class="co">#&gt;  [1] &quot;NAME_GEO&quot;          &quot;CODE_GEO&quot;          &quot;LOCALCOD&quot;         </span></a>
-<a class="sourceLine" id="cb10-3" title="3"><span class="co">#&gt;  [4] &quot;DATE_BRTHD&quot;        &quot;DATE_INI&quot;          &quot;SEXO&quot;             </span></a>
-<a class="sourceLine" id="cb10-4" title="4"><span class="co">#&gt;  [7] &quot;DENGUE_TYPE&quot;       &quot;HOSPITALISED&quot;      &quot;RESULT_LABORATORY&quot;</span></a>
-<a class="sourceLine" id="cb10-5" title="5"><span class="co">#&gt; [10] &quot;NOTES&quot;             &quot;SEROTYPE&quot;</span></a></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="kw">colnames</span>(example_dataset)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a><span class="co">#&gt;  [1] &quot;NAME_GEO&quot;          &quot;CODE_GEO&quot;          &quot;LOCALCOD&quot;         </span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a><span class="co">#&gt;  [4] &quot;DATE_BRTHD&quot;        &quot;DATE_INI&quot;          &quot;SEXO&quot;             </span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true"></a><span class="co">#&gt;  [7] &quot;DENGUE_TYPE&quot;       &quot;HOSPITALISED&quot;      &quot;RESULT_LABORATORY&quot;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true"></a><span class="co">#&gt; [10] &quot;NOTES&quot;             &quot;SEROTYPE&quot;</span></span></code></pre></div>
 <p>In our example, we want to remove the <code>CODE_GEO</code>, <code>LOCALCOD</code>, and <code>NOTES</code> columns, which are not relevant for our analysis.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb11-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> example_dataset,</a>
-<a class="sourceLine" id="cb11-2" title="2">                          <span class="dt">cols_to_remove =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>))</a>
-<a class="sourceLine" id="cb11-3" title="3"><span class="co">#&gt; ✅ Removing columns completed successfully: The following columns were removed from your dataset: CODE_GEO, LOCALCOD, NOTES.</span></a></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> example_dataset,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true"></a>                          <span class="dt">cols_to_remove =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true"></a><span class="co">#&gt; ✅ Removing columns completed successfully: The following columns were removed from your dataset: CODE_GEO, LOCALCOD, NOTES.</span></span></code></pre></div>
 <p>If you check the column names of dengue_clean, you will see that the columns have been removed:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb12-1" title="1"><span class="kw">colnames</span>(dengue_clean)</a>
-<a class="sourceLine" id="cb12-2" title="2"><span class="co">#&gt; [1] &quot;NAME_GEO&quot;          &quot;DATE_BRTHD&quot;        &quot;DATE_INI&quot;         </span></a>
-<a class="sourceLine" id="cb12-3" title="3"><span class="co">#&gt; [4] &quot;SEXO&quot;              &quot;DENGUE_TYPE&quot;       &quot;HOSPITALISED&quot;     </span></a>
-<a class="sourceLine" id="cb12-4" title="4"><span class="co">#&gt; [7] &quot;RESULT_LABORATORY&quot; &quot;SEROTYPE&quot;</span></a></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="kw">colnames</span>(dengue_clean)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;NAME_GEO&quot;          &quot;DATE_BRTHD&quot;        &quot;DATE_INI&quot;         </span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a><span class="co">#&gt; [4] &quot;SEXO&quot;              &quot;DENGUE_TYPE&quot;       &quot;HOSPITALISED&quot;     </span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a><span class="co">#&gt; [7] &quot;RESULT_LABORATORY&quot; &quot;SEROTYPE&quot;</span></span></code></pre></div>
 <p><strong>Column renaming</strong></p>
 <p>You can either <strong>apply a rule to all column names</strong>, the options are:</p>
 <ul>
@@ -589,65 +621,65 @@ h1.title {
 <li>no_spaces: replace all spaces by underscores</li>
 </ul>
 <p>If you want to change all column names to lowercase, you can use the following code:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb13-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb13-2" title="2">                          <span class="dt">rename_columns =</span> <span class="st">&quot;lower&quot;</span>)</a>
-<a class="sourceLine" id="cb13-3" title="3"><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></a></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true"></a>                          <span class="dt">rename_columns =</span> <span class="st">&quot;lower&quot;</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></span></code></pre></div>
 <p>Now, the column names of dengue_clean are:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb14-1" title="1"><span class="kw">colnames</span>(dengue_clean)</a>
-<a class="sourceLine" id="cb14-2" title="2"><span class="co">#&gt; [1] &quot;name_geo&quot;          &quot;date_brthd&quot;        &quot;date_ini&quot;         </span></a>
-<a class="sourceLine" id="cb14-3" title="3"><span class="co">#&gt; [4] &quot;sexo&quot;              &quot;dengue_type&quot;       &quot;hospitalised&quot;     </span></a>
-<a class="sourceLine" id="cb14-4" title="4"><span class="co">#&gt; [7] &quot;result_laboratory&quot; &quot;serotype&quot;</span></a></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="kw">colnames</span>(dengue_clean)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;name_geo&quot;          &quot;date_brthd&quot;        &quot;date_ini&quot;         </span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a><span class="co">#&gt; [4] &quot;sexo&quot;              &quot;dengue_type&quot;       &quot;hospitalised&quot;     </span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a><span class="co">#&gt; [7] &quot;result_laboratory&quot; &quot;serotype&quot;</span></span></code></pre></div>
 <p>If you want to <strong>rename column names to new names</strong>, you can use the following code:</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb15-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb15-2" title="2">                          <span class="dt">rename_columns =</span> <span class="kw">c</span>(<span class="dt">name_geo   =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb15-3" title="3">                                            <span class="dt">date_brthd =</span> <span class="st">&quot;birthday_date&quot;</span>,</a>
-<a class="sourceLine" id="cb15-4" title="4">                                            <span class="dt">date_ini =</span> <span class="st">&quot;onset_date&quot;</span>))</a>
-<a class="sourceLine" id="cb15-5" title="5"><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></a></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true"></a>                          <span class="dt">rename_columns =</span> <span class="kw">c</span>(<span class="dt">name_geo   =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true"></a>                                            <span class="dt">date_brthd =</span> <span class="st">&quot;birthday_date&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true"></a>                                            <span class="dt">date_ini =</span> <span class="st">&quot;onset_date&quot;</span>))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true"></a><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></span></code></pre></div>
 <p>Now the column names are:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb16-1" title="1"><span class="kw">colnames</span>(dengue_clean)</a>
-<a class="sourceLine" id="cb16-2" title="2"><span class="co">#&gt; [1] &quot;region&quot;            &quot;birthday_date&quot;     &quot;onset_date&quot;       </span></a>
-<a class="sourceLine" id="cb16-3" title="3"><span class="co">#&gt; [4] &quot;sexo&quot;              &quot;dengue_type&quot;       &quot;hospitalised&quot;     </span></a>
-<a class="sourceLine" id="cb16-4" title="4"><span class="co">#&gt; [7] &quot;result_laboratory&quot; &quot;serotype&quot;</span></a></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true"></a><span class="kw">colnames</span>(dengue_clean)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;region&quot;            &quot;birthday_date&quot;     &quot;onset_date&quot;       </span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true"></a><span class="co">#&gt; [4] &quot;sexo&quot;              &quot;dengue_type&quot;       &quot;hospitalised&quot;     </span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true"></a><span class="co">#&gt; [7] &quot;result_laboratory&quot; &quot;serotype&quot;</span></span></code></pre></div>
 <p><strong>Missing value filtering</strong></p>
 <p>Now we have to start to think about what variables are essential for our analysis. For example, if we want to do a time series analysis of dengue cases by region, we need to have a known onset date and a known region for each case.</p>
 <p>You can check for missing values in each column using:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb17-1" title="1"><span class="kw">colSums</span>(<span class="kw">is.na</span>(dengue_clean))</a>
-<a class="sourceLine" id="cb17-2" title="2"><span class="co">#&gt;            region     birthday_date        onset_date              sexo </span></a>
-<a class="sourceLine" id="cb17-3" title="3"><span class="co">#&gt;                20                 0                 0                26 </span></a>
-<a class="sourceLine" id="cb17-4" title="4"><span class="co">#&gt;       dengue_type      hospitalised result_laboratory          serotype </span></a>
-<a class="sourceLine" id="cb17-5" title="5"><span class="co">#&gt;                22                26                31               376</span></a></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true"></a><span class="kw">colSums</span>(<span class="kw">is.na</span>(dengue_clean))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true"></a><span class="co">#&gt;            region     birthday_date        onset_date              sexo </span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true"></a><span class="co">#&gt;                20                 0                 0                26 </span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true"></a><span class="co">#&gt;       dengue_type      hospitalised result_laboratory          serotype </span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true"></a><span class="co">#&gt;                22                26                31               376</span></span></code></pre></div>
 <p>As you can see <em>onset_date</em> is complete but <code>region</code> has 20 missing values. If we want to drop these rows with missing values in these key variables, we can use the <code>remove_rows_missing</code> parameter in <code>d4h_clean()</code>. The following will drop any row that has a missing value in either <code>onset_date</code> or <code>region</code>.</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb18-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb18-2" title="2">                          <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>))</a>
-<a class="sourceLine" id="cb18-3" title="3"><span class="co">#&gt; ✅ Removing rows with missing values completed successfully.</span></a>
-<a class="sourceLine" id="cb18-4" title="4"><span class="co">#&gt;    Removed 20 rows due to missing entries.</span></a></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true"></a>                          <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true"></a><span class="co">#&gt; ✅ Removing rows with missing values completed successfully.</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true"></a><span class="co">#&gt;    Removed 20 rows due to missing entries.</span></span></code></pre></div>
 <p>The function always gives an indication of how many rows were removed. We can double-check this by running:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb19-1" title="1"><span class="kw">nrow</span>(dengue_clean)</a>
-<a class="sourceLine" id="cb19-2" title="2"><span class="co">#&gt; [1] 480</span></a></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true"></a><span class="kw">nrow</span>(dengue_clean)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true"></a><span class="co">#&gt; [1] 480</span></span></code></pre></div>
 <p><strong>Sparse-column removal</strong></p>
 <p>Some columns may have a high proportion of missing values, which may reduce their usefulness for analysis. You can find the percentage of missing values with the following code:</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb20-1" title="1"><span class="kw">colMeans</span>(<span class="kw">is.na</span>(dengue_clean)) <span class="op">*</span><span class="st"> </span><span class="dv">100</span></a>
-<a class="sourceLine" id="cb20-2" title="2"><span class="co">#&gt;            region     birthday_date        onset_date              sexo </span></a>
-<a class="sourceLine" id="cb20-3" title="3"><span class="co">#&gt;          0.000000          0.000000          0.000000          5.208333 </span></a>
-<a class="sourceLine" id="cb20-4" title="4"><span class="co">#&gt;       dengue_type      hospitalised result_laboratory          serotype </span></a>
-<a class="sourceLine" id="cb20-5" title="5"><span class="co">#&gt;          4.166667          5.208333          5.833333         74.375000</span></a></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a><span class="kw">colMeans</span>(<span class="kw">is.na</span>(dengue_clean)) <span class="op">*</span><span class="st"> </span><span class="dv">100</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a><span class="co">#&gt;            region     birthday_date        onset_date              sexo </span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true"></a><span class="co">#&gt;          0.000000          0.000000          0.000000          5.208333 </span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true"></a><span class="co">#&gt;       dengue_type      hospitalised result_laboratory          serotype </span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true"></a><span class="co">#&gt;          4.166667          5.208333          5.833333         74.375000</span></span></code></pre></div>
 <p>In our example, the <code>serotype</code> column has 74.375% missing values.</p>
 <p>You can choose to drop any column that has more than a certain percentage of missing values using the <code>threshold_remove</code> parameter. For example, the following will drop any column that has more than 50% missing values.</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb21-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean, <span class="dt">threshold_remove =</span> <span class="dv">50</span>)</a>
-<a class="sourceLine" id="cb21-2" title="2"><span class="co">#&gt; ✅ The following columns were removed from your dataset  because they contain more missing data than the  established threshold of 50 : serotype</span></a></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean, <span class="dt">threshold_remove =</span> <span class="dv">50</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true"></a><span class="co">#&gt; ✅ The following columns were removed from your dataset  because they contain more missing data than the  established threshold of 50 : serotype</span></span></code></pre></div>
 <p>As usual, the message printed in the console directly lets you know which columns were removed.</p>
 <p><strong>Category-recoding</strong></p>
 <p>Sometimes categorical variables are coded using abbreviations or numeric codes that are not human-readable (for example, ‘M’ instead of ‘Male’). You can use the <code>rename_categories</code> parameter to recode these values to more meaningful labels.</p>
 <p>For example, the following will recode the <code>sex</code> variable from “M” and “F” to “Male” and “Female”, the <code>dengue_type</code> variable from “1”, “2”, “3” to “Dengue without warning signs”, “Dengue with warning signs”, and “Severe dengue”, and the <code>hospitalised</code> variable from “S” and “N” to “Yes” and “No”.</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb22-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb22-2" title="2">                          <span class="dt">rename_categories =</span> <span class="kw">list</span>(</a>
-<a class="sourceLine" id="cb22-3" title="3">                            <span class="dt">sexo           =</span> <span class="kw">c</span>(<span class="st">&quot;M&quot;</span> =<span class="st"> &quot;Male&quot;</span>,   <span class="st">&quot;F&quot;</span> =<span class="st"> &quot;Female&quot;</span>),</a>
-<a class="sourceLine" id="cb22-4" title="4">                            <span class="dt">dengue_type   =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb22-5" title="5">                                              <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb22-6" title="6">                                              <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</a>
-<a class="sourceLine" id="cb22-7" title="7">                            <span class="dt">hospitalised  =</span> <span class="kw">c</span>(<span class="st">&quot;S&quot;</span> =<span class="st"> &quot;Yes&quot;</span>,    <span class="st">&quot;N&quot;</span> =<span class="st"> &quot;No&quot;</span>)</a>
-<a class="sourceLine" id="cb22-8" title="8">                          ))</a>
-<a class="sourceLine" id="cb22-9" title="9"><span class="co">#&gt; ✅ Renaming categories completed successfully.</span></a></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true"></a>                          <span class="dt">rename_categories =</span> <span class="kw">list</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true"></a>                            <span class="dt">sexo           =</span> <span class="kw">c</span>(<span class="st">&quot;M&quot;</span> =<span class="st"> &quot;Male&quot;</span>,   <span class="st">&quot;F&quot;</span> =<span class="st"> &quot;Female&quot;</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true"></a>                            <span class="dt">dengue_type   =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true"></a>                                              <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true"></a>                                              <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true"></a>                            <span class="dt">hospitalised  =</span> <span class="kw">c</span>(<span class="st">&quot;S&quot;</span> =<span class="st"> &quot;Yes&quot;</span>,    <span class="st">&quot;N&quot;</span> =<span class="st"> &quot;No&quot;</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true"></a>                          ))</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true"></a><span class="co">#&gt; ✅ Renaming categories completed successfully.</span></span></code></pre></div>
 <p><strong>Date/time derivation</strong></p>
 <p>In epidemiology, time aggregation is essential because disease trends are typically analysed by epidemiological week, month, or year rather than by individual dates. In this package, we currently consider three timescales (epiweek, month, year) and two formats to represent time: date format (e.g., <code>2023-01-01</code>) and number format (e.g., <code>2023-01</code>).</p>
 <p>The same date can be represented in different formats. In the table below you can see the different representations of the same date (<code>2026-02-19</code>) in different formats and timescales:</p>
@@ -687,90 +719,90 @@ h1.title {
 <li><code>date_to_monthnumber</code>: converts a date column to the month number (e.g., 2 for February)</li>
 <li><code>date_to_yearnumber</code>: converts a date column to the year number (e.g., 2026)</li>
 </ul>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb23-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb23-2" title="2">    <span class="dt">date_to_weekdate =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb23-3" title="3">    <span class="dt">date_to_weeknumber =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb23-4" title="4">    <span class="dt">date_to_monthdate =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb23-5" title="5">    <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb23-6" title="6">    <span class="dt">date_to_yearnumber =</span> <span class="st">&quot;onset_date&quot;</span></a>
-<a class="sourceLine" id="cb23-7" title="7">)</a>
-<a class="sourceLine" id="cb23-8" title="8"><span class="co">#&gt; ✅ Transforming date to weekdate completed successfully: New column &#39;onset_date_weekdate&#39; was created.</span></a>
-<a class="sourceLine" id="cb23-9" title="9"><span class="co">#&gt; ✅ Transforming date to weeknumber completed successfully: New column &#39;onset_date_epiyw&#39; was created.</span></a>
-<a class="sourceLine" id="cb23-10" title="10"><span class="co">#&gt; ✅ Transforming date to monthdate completed successfully: New column &#39;onset_date_monthdate&#39; was created.</span></a>
-<a class="sourceLine" id="cb23-11" title="11"><span class="co">#&gt; ✅ Transforming date to monthnumber completed successfully: New column &#39;onset_date_monthnumber&#39; was created.</span></a>
-<a class="sourceLine" id="cb23-12" title="12"><span class="co">#&gt; ✅ Transforming date to yearnumber completed successfully: New column &#39;onset_date_year&#39; was created.</span></a></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(<span class="dt">data =</span> dengue_clean,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true"></a>    <span class="dt">date_to_weekdate =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true"></a>    <span class="dt">date_to_weeknumber =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true"></a>    <span class="dt">date_to_monthdate =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true"></a>    <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true"></a>    <span class="dt">date_to_yearnumber =</span> <span class="st">&quot;onset_date&quot;</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true"></a>)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to weekdate completed successfully: New column &#39;onset_date_weekdate&#39; was created.</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to weeknumber completed successfully: New column &#39;onset_date_epiyw&#39; was created.</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to monthdate completed successfully: New column &#39;onset_date_monthdate&#39; was created.</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to monthnumber completed successfully: New column &#39;onset_date_monthnumber&#39; was created.</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to yearnumber completed successfully: New column &#39;onset_date_year&#39; was created.</span></span></code></pre></div>
 <p>You can see the results for one case here:</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb24-1" title="1">dengue_clean[<span class="dv">1</span>, ]</a>
-<a class="sourceLine" id="cb24-2" title="2"><span class="co">#&gt;    region birthday_date onset_date   sexo                  dengue_type</span></a>
-<a class="sourceLine" id="cb24-3" title="3"><span class="co">#&gt; 1 Agrabah    1959-01-17 2024-07-14 Female Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb24-4" title="4"><span class="co">#&gt;   hospitalised result_laboratory onset_date_weekdate onset_date_epiyw</span></a>
-<a class="sourceLine" id="cb24-5" title="5"><span class="co">#&gt; 1           No          Positive          2024-07-14          2024-29</span></a>
-<a class="sourceLine" id="cb24-6" title="6"><span class="co">#&gt;   onset_date_monthdate onset_date_monthnumber onset_date_year</span></a>
-<a class="sourceLine" id="cb24-7" title="7"><span class="co">#&gt; 1           2024-07-01                      7            2024</span></a></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true"></a>dengue_clean[<span class="dv">1</span>, ]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true"></a><span class="co">#&gt;    region birthday_date onset_date   sexo                  dengue_type</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true"></a><span class="co">#&gt; 1 Agrabah    1959-01-17 2024-07-14 Female Dengue without warning signs</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true"></a><span class="co">#&gt;   hospitalised result_laboratory onset_date_weekdate onset_date_epiyw</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true"></a><span class="co">#&gt; 1           No          Positive          2024-07-14          2024-29</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true"></a><span class="co">#&gt;   onset_date_monthdate onset_date_monthnumber onset_date_year</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true"></a><span class="co">#&gt; 1           2024-07-01                      7            2024</span></span></code></pre></div>
 <p><strong>Clean in one step</strong></p>
 <p>It is also possible to execute <code>d4h_clean()</code> only once with all the parameters at once, as in the example below:</p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb25-1" title="1">dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(</a>
-<a class="sourceLine" id="cb25-2" title="2">  <span class="dt">data =</span> example_dataset,</a>
-<a class="sourceLine" id="cb25-3" title="3">  <span class="dt">cols_to_remove     =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>),</a>
-<a class="sourceLine" id="cb25-4" title="4">  <span class="dt">rename_columns =</span> <span class="kw">c</span>(</a>
-<a class="sourceLine" id="cb25-5" title="5">    <span class="dt">DATE_BRTHD         =</span> <span class="st">&quot;birthdate&quot;</span>,</a>
-<a class="sourceLine" id="cb25-6" title="6">    <span class="dt">DATE_INI         =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb25-7" title="7">    <span class="dt">NAME_GEO            =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb25-8" title="8">    <span class="dt">SEXO              =</span> <span class="st">&quot;sex&quot;</span>,</a>
-<a class="sourceLine" id="cb25-9" title="9">    <span class="dt">DENGUE_TYPE       =</span> <span class="st">&quot;dengue_type&quot;</span>,</a>
-<a class="sourceLine" id="cb25-10" title="10">    <span class="dt">HOSPITALISED     =</span> <span class="st">&quot;hospitalised&quot;</span>,</a>
-<a class="sourceLine" id="cb25-11" title="11">    <span class="dt">RESULT_LABORATORY     =</span> <span class="st">&quot;lab_result&quot;</span>,</a>
-<a class="sourceLine" id="cb25-12" title="12">    <span class="dt">SEROTYPE      =</span> <span class="st">&quot;serotype&quot;</span></a>
-<a class="sourceLine" id="cb25-13" title="13">  ),</a>
-<a class="sourceLine" id="cb25-14" title="14">  <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>),</a>
-<a class="sourceLine" id="cb25-15" title="15">  <span class="dt">threshold_remove    =</span> <span class="dv">50</span>,</a>
-<a class="sourceLine" id="cb25-16" title="16">  <span class="dt">rename_categories   =</span> <span class="kw">list</span>(</a>
-<a class="sourceLine" id="cb25-17" title="17">    <span class="dt">sex               =</span> <span class="kw">c</span>(<span class="dt">M =</span> <span class="st">&quot;Male&quot;</span>,   <span class="dt">F =</span> <span class="st">&quot;Female&quot;</span>),</a>
-<a class="sourceLine" id="cb25-18" title="18">    <span class="dt">dengue_type       =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb25-19" title="19">                          <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb25-20" title="20">                          <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</a>
-<a class="sourceLine" id="cb25-21" title="21">    <span class="dt">hospitalised      =</span> <span class="kw">c</span>(<span class="dt">S =</span> <span class="st">&quot;Yes&quot;</span>,    <span class="dt">N =</span> <span class="st">&quot;No&quot;</span>)),</a>
-<a class="sourceLine" id="cb25-22" title="22">  <span class="dt">date_to_weekdate    =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb25-23" title="23">  <span class="dt">date_to_weeknumber  =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb25-24" title="24">  <span class="dt">date_to_monthdate   =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb25-25" title="25">  <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb25-26" title="26">  <span class="dt">date_to_yearnumber  =</span> <span class="st">&quot;onset_date&quot;</span></a>
-<a class="sourceLine" id="cb25-27" title="27">)</a>
-<a class="sourceLine" id="cb25-28" title="28"><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></a>
-<a class="sourceLine" id="cb25-29" title="29"><span class="co">#&gt; ✅ Removing columns completed successfully: The following columns were removed from your dataset: CODE_GEO, LOCALCOD, NOTES.</span></a>
-<a class="sourceLine" id="cb25-30" title="30"><span class="co">#&gt; ✅ Removing rows with missing values completed successfully.</span></a>
-<a class="sourceLine" id="cb25-31" title="31"><span class="co">#&gt;    Removed 20 rows due to missing entries.</span></a>
-<a class="sourceLine" id="cb25-32" title="32"><span class="co">#&gt; ✅ Renaming categories completed successfully.</span></a>
-<a class="sourceLine" id="cb25-33" title="33"><span class="co">#&gt; ✅ Transforming date to weekdate completed successfully: New column &#39;onset_date_weekdate&#39; was created.</span></a>
-<a class="sourceLine" id="cb25-34" title="34"><span class="co">#&gt; ✅ Transforming date to weeknumber completed successfully: New column &#39;onset_date_epiyw&#39; was created.</span></a>
-<a class="sourceLine" id="cb25-35" title="35"><span class="co">#&gt; ✅ Transforming date to monthdate completed successfully: New column &#39;onset_date_monthdate&#39; was created.</span></a>
-<a class="sourceLine" id="cb25-36" title="36"><span class="co">#&gt; ✅ Transforming date to monthnumber completed successfully: New column &#39;onset_date_monthnumber&#39; was created.</span></a>
-<a class="sourceLine" id="cb25-37" title="37"><span class="co">#&gt; ✅ Transforming date to yearnumber completed successfully: New column &#39;onset_date_year&#39; was created.</span></a>
-<a class="sourceLine" id="cb25-38" title="38"><span class="co">#&gt; ✅ The following columns were removed from your dataset  because they contain more missing data than the  established threshold of 50 : serotype</span></a>
-<a class="sourceLine" id="cb25-39" title="39"></a>
-<a class="sourceLine" id="cb25-40" title="40"><span class="co"># the resulting dataframe</span></a>
-<a class="sourceLine" id="cb25-41" title="41"><span class="kw">head</span>(dengue_clean)</a>
-<a class="sourceLine" id="cb25-42" title="42"><span class="co">#&gt;         region  birthdate onset_date    sex                  dengue_type</span></a>
-<a class="sourceLine" id="cb25-43" title="43"><span class="co">#&gt; 1      Agrabah 1959-01-17 2024-07-14 Female Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-44" title="44"><span class="co">#&gt; 2      Agrabah 2022-01-01 2023-01-24 Female Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-45" title="45"><span class="co">#&gt; 3      Motunui 1974-01-13 2023-12-20 Female Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-46" title="46"><span class="co">#&gt; 4 Monstropolis 1956-01-18 2024-09-02   Male Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-47" title="47"><span class="co">#&gt; 5     Zootopia 1962-01-16 2023-08-01   Male Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-48" title="48"><span class="co">#&gt; 6    Atlantica 2022-01-01 2024-10-28   Male Dengue without warning signs</span></a>
-<a class="sourceLine" id="cb25-49" title="49"><span class="co">#&gt;   hospitalised lab_result onset_date_weekdate onset_date_epiyw</span></a>
-<a class="sourceLine" id="cb25-50" title="50"><span class="co">#&gt; 1           No   Positive          2024-07-14          2024-29</span></a>
-<a class="sourceLine" id="cb25-51" title="51"><span class="co">#&gt; 2           No   Positive          2023-01-22          2023-04</span></a>
-<a class="sourceLine" id="cb25-52" title="52"><span class="co">#&gt; 3           No   Positive          2023-12-17          2023-51</span></a>
-<a class="sourceLine" id="cb25-53" title="53"><span class="co">#&gt; 4           No   Negative          2024-09-01          2024-36</span></a>
-<a class="sourceLine" id="cb25-54" title="54"><span class="co">#&gt; 5           No   Positive          2023-07-30          2023-31</span></a>
-<a class="sourceLine" id="cb25-55" title="55"><span class="co">#&gt; 6          Yes    Pending          2024-10-27          2024-44</span></a>
-<a class="sourceLine" id="cb25-56" title="56"><span class="co">#&gt;   onset_date_monthdate onset_date_monthnumber onset_date_year</span></a>
-<a class="sourceLine" id="cb25-57" title="57"><span class="co">#&gt; 1           2024-07-01                      7            2024</span></a>
-<a class="sourceLine" id="cb25-58" title="58"><span class="co">#&gt; 2           2023-01-01                      1            2023</span></a>
-<a class="sourceLine" id="cb25-59" title="59"><span class="co">#&gt; 3           2023-12-01                     12            2023</span></a>
-<a class="sourceLine" id="cb25-60" title="60"><span class="co">#&gt; 4           2024-09-01                      9            2024</span></a>
-<a class="sourceLine" id="cb25-61" title="61"><span class="co">#&gt; 5           2023-08-01                      8            2023</span></a>
-<a class="sourceLine" id="cb25-62" title="62"><span class="co">#&gt; 6           2024-10-01                     10            2024</span></a></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true"></a>dengue_clean &lt;-<span class="st"> </span><span class="kw">d4h_clean</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true"></a>  <span class="dt">data =</span> example_dataset,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true"></a>  <span class="dt">cols_to_remove     =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true"></a>  <span class="dt">rename_columns =</span> <span class="kw">c</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true"></a>    <span class="dt">DATE_BRTHD         =</span> <span class="st">&quot;birthdate&quot;</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true"></a>    <span class="dt">DATE_INI         =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true"></a>    <span class="dt">NAME_GEO            =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true"></a>    <span class="dt">SEXO              =</span> <span class="st">&quot;sex&quot;</span>,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true"></a>    <span class="dt">DENGUE_TYPE       =</span> <span class="st">&quot;dengue_type&quot;</span>,</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true"></a>    <span class="dt">HOSPITALISED     =</span> <span class="st">&quot;hospitalised&quot;</span>,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true"></a>    <span class="dt">RESULT_LABORATORY     =</span> <span class="st">&quot;lab_result&quot;</span>,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true"></a>    <span class="dt">SEROTYPE      =</span> <span class="st">&quot;serotype&quot;</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true"></a>  ),</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true"></a>  <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>),</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true"></a>  <span class="dt">threshold_remove    =</span> <span class="dv">50</span>,</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true"></a>  <span class="dt">rename_categories   =</span> <span class="kw">list</span>(</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true"></a>    <span class="dt">sex               =</span> <span class="kw">c</span>(<span class="dt">M =</span> <span class="st">&quot;Male&quot;</span>,   <span class="dt">F =</span> <span class="st">&quot;Female&quot;</span>),</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true"></a>    <span class="dt">dengue_type       =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true"></a>                          <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true"></a>                          <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true"></a>    <span class="dt">hospitalised      =</span> <span class="kw">c</span>(<span class="dt">S =</span> <span class="st">&quot;Yes&quot;</span>,    <span class="dt">N =</span> <span class="st">&quot;No&quot;</span>)),</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true"></a>  <span class="dt">date_to_weekdate    =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true"></a>  <span class="dt">date_to_weeknumber  =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true"></a>  <span class="dt">date_to_monthdate   =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true"></a>  <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true"></a>  <span class="dt">date_to_yearnumber  =</span> <span class="st">&quot;onset_date&quot;</span></span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true"></a>)</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true"></a><span class="co">#&gt; ✅ Renaming columns completed successfully.</span></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true"></a><span class="co">#&gt; ✅ Removing columns completed successfully: The following columns were removed from your dataset: CODE_GEO, LOCALCOD, NOTES.</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true"></a><span class="co">#&gt; ✅ Removing rows with missing values completed successfully.</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true"></a><span class="co">#&gt;    Removed 20 rows due to missing entries.</span></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true"></a><span class="co">#&gt; ✅ Renaming categories completed successfully.</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to weekdate completed successfully: New column &#39;onset_date_weekdate&#39; was created.</span></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to weeknumber completed successfully: New column &#39;onset_date_epiyw&#39; was created.</span></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to monthdate completed successfully: New column &#39;onset_date_monthdate&#39; was created.</span></span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to monthnumber completed successfully: New column &#39;onset_date_monthnumber&#39; was created.</span></span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true"></a><span class="co">#&gt; ✅ Transforming date to yearnumber completed successfully: New column &#39;onset_date_year&#39; was created.</span></span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true"></a><span class="co">#&gt; ✅ The following columns were removed from your dataset  because they contain more missing data than the  established threshold of 50 : serotype</span></span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true"></a></span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true"></a><span class="co"># the resulting dataframe</span></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true"></a><span class="kw">head</span>(dengue_clean)</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true"></a><span class="co">#&gt;         region  birthdate onset_date    sex                  dengue_type</span></span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true"></a><span class="co">#&gt; 1      Agrabah 1959-01-17 2024-07-14 Female Dengue without warning signs</span></span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true"></a><span class="co">#&gt; 2      Agrabah 2022-01-01 2023-01-24 Female Dengue without warning signs</span></span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true"></a><span class="co">#&gt; 3      Motunui 1974-01-13 2023-12-20 Female Dengue without warning signs</span></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true"></a><span class="co">#&gt; 4 Monstropolis 1956-01-18 2024-09-02   Male Dengue without warning signs</span></span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true"></a><span class="co">#&gt; 5     Zootopia 1962-01-16 2023-08-01   Male Dengue without warning signs</span></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true"></a><span class="co">#&gt; 6    Atlantica 2022-01-01 2024-10-28   Male Dengue without warning signs</span></span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true"></a><span class="co">#&gt;   hospitalised lab_result onset_date_weekdate onset_date_epiyw</span></span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true"></a><span class="co">#&gt; 1           No   Positive          2024-07-14          2024-29</span></span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true"></a><span class="co">#&gt; 2           No   Positive          2023-01-22          2023-04</span></span>
+<span id="cb25-52"><a href="#cb25-52" aria-hidden="true"></a><span class="co">#&gt; 3           No   Positive          2023-12-17          2023-51</span></span>
+<span id="cb25-53"><a href="#cb25-53" aria-hidden="true"></a><span class="co">#&gt; 4           No   Negative          2024-09-01          2024-36</span></span>
+<span id="cb25-54"><a href="#cb25-54" aria-hidden="true"></a><span class="co">#&gt; 5           No   Positive          2023-07-30          2023-31</span></span>
+<span id="cb25-55"><a href="#cb25-55" aria-hidden="true"></a><span class="co">#&gt; 6          Yes    Pending          2024-10-27          2024-44</span></span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true"></a><span class="co">#&gt;   onset_date_monthdate onset_date_monthnumber onset_date_year</span></span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true"></a><span class="co">#&gt; 1           2024-07-01                      7            2024</span></span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true"></a><span class="co">#&gt; 2           2023-01-01                      1            2023</span></span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true"></a><span class="co">#&gt; 3           2023-12-01                     12            2023</span></span>
+<span id="cb25-60"><a href="#cb25-60" aria-hidden="true"></a><span class="co">#&gt; 4           2024-09-01                      9            2024</span></span>
+<span id="cb25-61"><a href="#cb25-61" aria-hidden="true"></a><span class="co">#&gt; 5           2023-08-01                      8            2023</span></span>
+<span id="cb25-62"><a href="#cb25-62" aria-hidden="true"></a><span class="co">#&gt; 6           2024-10-01                     10            2024</span></span></code></pre></div>
 <p>After cleaning, every row has a known onset date and sex, column names follow a consistent lower-case convention, and several derived time columns are ready for aggregation.</p>
 <p>For more information about <code>d4h_clean()</code> and its parameters, see <code>?d4h_clean</code>.</p>
 <hr />
@@ -801,16 +833,16 @@ h1.title {
 </tbody>
 </table>
 <p>To use <code>d4h_filter</code>, pass the column name you want to filter by as an argument, and the value of each argument is a list which contains the filter criteria.</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb26-1" title="1">dengue_filtered &lt;-<span class="st"> </span><span class="kw">d4h_filter</span>(</a>
-<a class="sourceLine" id="cb26-2" title="2">  <span class="dt">data =</span> dengue_clean,</a>
-<a class="sourceLine" id="cb26-3" title="3">  <span class="dt">lab_result =</span> <span class="kw">list</span>(<span class="dt">include =</span> <span class="st">&quot;Positive&quot;</span>),</a>
-<a class="sourceLine" id="cb26-4" title="4">  <span class="dt">onset_date =</span> <span class="kw">list</span>(<span class="dt">during =</span> <span class="kw">as.Date</span>(<span class="kw">c</span>(<span class="st">&quot;2023-01-01&quot;</span>, <span class="st">&quot;2023-12-31&quot;</span>))),</a>
-<a class="sourceLine" id="cb26-5" title="5">  <span class="dt">region     =</span> <span class="kw">list</span>(<span class="dt">exclude =</span> <span class="st">&quot;Arendelle&quot;</span>)</a>
-<a class="sourceLine" id="cb26-6" title="6">)</a>
-<a class="sourceLine" id="cb26-7" title="7"><span class="co">#&gt; ✅ Successfully filtered the dataset.</span></a>
-<a class="sourceLine" id="cb26-8" title="8"></a>
-<a class="sourceLine" id="cb26-9" title="9"><span class="kw">nrow</span>(dengue_filtered)</a>
-<a class="sourceLine" id="cb26-10" title="10"><span class="co">#&gt; [1] 84</span></a></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true"></a>dengue_filtered &lt;-<span class="st"> </span><span class="kw">d4h_filter</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true"></a>  <span class="dt">data =</span> dengue_clean,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true"></a>  <span class="dt">lab_result =</span> <span class="kw">list</span>(<span class="dt">include =</span> <span class="st">&quot;Positive&quot;</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true"></a>  <span class="dt">onset_date =</span> <span class="kw">list</span>(<span class="dt">during =</span> <span class="kw">as.Date</span>(<span class="kw">c</span>(<span class="st">&quot;2023-01-01&quot;</span>, <span class="st">&quot;2023-12-31&quot;</span>))),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true"></a>  <span class="dt">region     =</span> <span class="kw">list</span>(<span class="dt">exclude =</span> <span class="st">&quot;Arendelle&quot;</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true"></a>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true"></a><span class="co">#&gt; ✅ Successfully filtered the dataset.</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true"></a><span class="kw">nrow</span>(dengue_filtered)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true"></a><span class="co">#&gt; [1] 84</span></span></code></pre></div>
 <p>For more information about <code>d4h_filter()</code> and its parameters, see <code>?d4h_filter</code>.</p>
 <hr />
 </div>
@@ -818,65 +850,65 @@ h1.title {
 <h2>4. Aggregating data with <code>d4h_aggregate()</code></h2>
 <p><code>d4h_aggregate()</code> aggregates by counting the number of cases within defined groups (for example, the number of dengue cases per week and per region). This step transforms individual-level data into summary statistics suitable for reporting, visualisation, or modelling. For example, instead of analysing 500 individual patient records, you might analyse 52 weekly case counts. It also supports additional stratification variables via <code>add_col</code>, and can fill in zero-count cells for missing time-space combinations with <code>all_times</code> and <code>all_spaces</code>.</p>
 <p><strong>Simple spatio-temporal aggregation</strong></p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb27-1" title="1">weekly_by_region &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</a>
-<a class="sourceLine" id="cb27-2" title="2">  <span class="dt">data      =</span> dengue_filtered,</a>
-<a class="sourceLine" id="cb27-3" title="3">  <span class="dt">time_col  =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</a>
-<a class="sourceLine" id="cb27-4" title="4">  <span class="dt">space_col =</span> <span class="st">&quot;region&quot;</span></a>
-<a class="sourceLine" id="cb27-5" title="5">)</a>
-<a class="sourceLine" id="cb27-6" title="6"><span class="co">#&gt; ✅ Aggregation completed successfully.</span></a>
-<a class="sourceLine" id="cb27-7" title="7"></a>
-<a class="sourceLine" id="cb27-8" title="8"><span class="kw">head</span>(weekly_by_region)</a>
-<a class="sourceLine" id="cb27-9" title="9"><span class="co">#&gt;   onset_date_weekdate  region cases</span></a>
-<a class="sourceLine" id="cb27-10" title="10"><span class="co">#&gt; 1          2023-01-08 Agrabah     1</span></a>
-<a class="sourceLine" id="cb27-11" title="11"><span class="co">#&gt; 2          2023-01-22 Agrabah     1</span></a>
-<a class="sourceLine" id="cb27-12" title="12"><span class="co">#&gt; 3          2023-03-05 Agrabah     1</span></a>
-<a class="sourceLine" id="cb27-13" title="13"><span class="co">#&gt; 4          2023-03-19 Agrabah     1</span></a>
-<a class="sourceLine" id="cb27-14" title="14"><span class="co">#&gt; 5          2023-03-26 Agrabah     1</span></a>
-<a class="sourceLine" id="cb27-15" title="15"><span class="co">#&gt; 6          2023-04-02 Agrabah     1</span></a></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true"></a>weekly_by_region &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true"></a>  <span class="dt">data      =</span> dengue_filtered,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true"></a>  <span class="dt">time_col  =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true"></a>  <span class="dt">space_col =</span> <span class="st">&quot;region&quot;</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true"></a>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true"></a><span class="co">#&gt; ✅ Aggregation completed successfully.</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true"></a><span class="kw">head</span>(weekly_by_region)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true"></a><span class="co">#&gt;   onset_date_weekdate  region cases</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true"></a><span class="co">#&gt; 1          2023-01-08 Agrabah     1</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true"></a><span class="co">#&gt; 2          2023-01-22 Agrabah     1</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true"></a><span class="co">#&gt; 3          2023-03-05 Agrabah     1</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true"></a><span class="co">#&gt; 4          2023-03-19 Agrabah     1</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true"></a><span class="co">#&gt; 5          2023-03-26 Agrabah     1</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true"></a><span class="co">#&gt; 6          2023-04-02 Agrabah     1</span></span></code></pre></div>
 <p><strong>Monthly counts stratified by dengue severity</strong></p>
 <p>This is the typical input format for an epidemic curve or a time-series model.</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb28-1" title="1">monthly_by_type &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</a>
-<a class="sourceLine" id="cb28-2" title="2">  <span class="dt">data      =</span> dengue_filtered,</a>
-<a class="sourceLine" id="cb28-3" title="3">  <span class="dt">time_col  =</span> <span class="st">&quot;onset_date_monthdate&quot;</span>,</a>
-<a class="sourceLine" id="cb28-4" title="4">  <span class="dt">space_col =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb28-5" title="5">  <span class="dt">add_col   =</span> <span class="st">&quot;dengue_type&quot;</span></a>
-<a class="sourceLine" id="cb28-6" title="6">)</a>
-<a class="sourceLine" id="cb28-7" title="7"><span class="co">#&gt; ✅ Aggregation completed successfully.</span></a>
-<a class="sourceLine" id="cb28-8" title="8"></a>
-<a class="sourceLine" id="cb28-9" title="9"><span class="kw">head</span>(monthly_by_type, <span class="dv">12</span>)</a>
-<a class="sourceLine" id="cb28-10" title="10"><span class="co">#&gt;    onset_date_monthdate  region                  dengue_type cases</span></a>
-<a class="sourceLine" id="cb28-11" title="11"><span class="co">#&gt; 1            2023-01-01 Agrabah    Dengue with warning signs     0</span></a>
-<a class="sourceLine" id="cb28-12" title="12"><span class="co">#&gt; 2            2023-01-01 Agrabah Dengue without warning signs     1</span></a>
-<a class="sourceLine" id="cb28-13" title="13"><span class="co">#&gt; 3            2023-01-01 Agrabah                Severe dengue     1</span></a>
-<a class="sourceLine" id="cb28-14" title="14"><span class="co">#&gt; 4            2023-02-01 Agrabah    Dengue with warning signs     0</span></a>
-<a class="sourceLine" id="cb28-15" title="15"><span class="co">#&gt; 5            2023-02-01 Agrabah Dengue without warning signs     0</span></a>
-<a class="sourceLine" id="cb28-16" title="16"><span class="co">#&gt; 6            2023-02-01 Agrabah                Severe dengue     0</span></a>
-<a class="sourceLine" id="cb28-17" title="17"><span class="co">#&gt; 7            2023-03-01 Agrabah    Dengue with warning signs     1</span></a>
-<a class="sourceLine" id="cb28-18" title="18"><span class="co">#&gt; 8            2023-03-01 Agrabah Dengue without warning signs     1</span></a>
-<a class="sourceLine" id="cb28-19" title="19"><span class="co">#&gt; 9            2023-03-01 Agrabah                Severe dengue     1</span></a>
-<a class="sourceLine" id="cb28-20" title="20"><span class="co">#&gt; 10           2023-04-01 Agrabah    Dengue with warning signs     1</span></a>
-<a class="sourceLine" id="cb28-21" title="21"><span class="co">#&gt; 11           2023-04-01 Agrabah Dengue without warning signs     1</span></a>
-<a class="sourceLine" id="cb28-22" title="22"><span class="co">#&gt; 12           2023-04-01 Agrabah                Severe dengue     0</span></a></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true"></a>monthly_by_type &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true"></a>  <span class="dt">data      =</span> dengue_filtered,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true"></a>  <span class="dt">time_col  =</span> <span class="st">&quot;onset_date_monthdate&quot;</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true"></a>  <span class="dt">space_col =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true"></a>  <span class="dt">add_col   =</span> <span class="st">&quot;dengue_type&quot;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true"></a>)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true"></a><span class="co">#&gt; ✅ Aggregation completed successfully.</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true"></a><span class="kw">head</span>(monthly_by_type, <span class="dv">12</span>)</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true"></a><span class="co">#&gt;    onset_date_monthdate  region                  dengue_type cases</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true"></a><span class="co">#&gt; 1            2023-01-01 Agrabah    Dengue with warning signs     0</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true"></a><span class="co">#&gt; 2            2023-01-01 Agrabah Dengue without warning signs     1</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true"></a><span class="co">#&gt; 3            2023-01-01 Agrabah                Severe dengue     1</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true"></a><span class="co">#&gt; 4            2023-02-01 Agrabah    Dengue with warning signs     0</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true"></a><span class="co">#&gt; 5            2023-02-01 Agrabah Dengue without warning signs     0</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true"></a><span class="co">#&gt; 6            2023-02-01 Agrabah                Severe dengue     0</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true"></a><span class="co">#&gt; 7            2023-03-01 Agrabah    Dengue with warning signs     1</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true"></a><span class="co">#&gt; 8            2023-03-01 Agrabah Dengue without warning signs     1</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true"></a><span class="co">#&gt; 9            2023-03-01 Agrabah                Severe dengue     1</span></span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true"></a><span class="co">#&gt; 10           2023-04-01 Agrabah    Dengue with warning signs     1</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true"></a><span class="co">#&gt; 11           2023-04-01 Agrabah Dengue without warning signs     1</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true"></a><span class="co">#&gt; 12           2023-04-01 Agrabah                Severe dengue     0</span></span></code></pre></div>
 <p><strong>Ensuring a complete time series</strong></p>
 <p>In surveillance data, weeks with zero reported cases are often not explicitly recorded. This can lead to misleading analyses if missing weeks are interpreted as missing data rather than true zero counts. Pass a full date sequence via <code>all_times</code> so that the aggregated output contains explicit zero rows rather than silently missing weeks.</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb29-1" title="1">all_weeks &lt;-<span class="st"> </span><span class="kw">seq</span>(</a>
-<a class="sourceLine" id="cb29-2" title="2">  <span class="dt">from =</span> <span class="kw">as.Date</span>(<span class="st">&quot;2023-01-01&quot;</span>),</a>
-<a class="sourceLine" id="cb29-3" title="3">  <span class="dt">to   =</span> <span class="kw">as.Date</span>(<span class="st">&quot;2023-12-31&quot;</span>),</a>
-<a class="sourceLine" id="cb29-4" title="4">  <span class="dt">by   =</span> <span class="st">&quot;week&quot;</span></a>
-<a class="sourceLine" id="cb29-5" title="5">)</a>
-<a class="sourceLine" id="cb29-6" title="6"></a>
-<a class="sourceLine" id="cb29-7" title="7">weekly_complete &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</a>
-<a class="sourceLine" id="cb29-8" title="8">  <span class="dt">data       =</span> dengue_filtered,</a>
-<a class="sourceLine" id="cb29-9" title="9">  <span class="dt">time_col   =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</a>
-<a class="sourceLine" id="cb29-10" title="10">  <span class="dt">space_col  =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb29-11" title="11">  <span class="dt">all_times  =</span> all_weeks,</a>
-<a class="sourceLine" id="cb29-12" title="12">  <span class="dt">all_spaces =</span> <span class="kw">c</span>(<span class="st">&quot;Lima&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>)</a>
-<a class="sourceLine" id="cb29-13" title="13">)</a>
-<a class="sourceLine" id="cb29-14" title="14"><span class="co">#&gt; ✅ Aggregation completed successfully.</span></a>
-<a class="sourceLine" id="cb29-15" title="15"></a>
-<a class="sourceLine" id="cb29-16" title="16"><span class="co"># confirm zeros are present</span></a>
-<a class="sourceLine" id="cb29-17" title="17"><span class="kw">sum</span>(weekly_complete<span class="op">$</span>cases <span class="op">==</span><span class="st"> </span><span class="dv">0</span>)</a>
-<a class="sourceLine" id="cb29-18" title="18"><span class="co">#&gt; [1] 159</span></a></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true"></a>all_weeks &lt;-<span class="st"> </span><span class="kw">seq</span>(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true"></a>  <span class="dt">from =</span> <span class="kw">as.Date</span>(<span class="st">&quot;2023-01-01&quot;</span>),</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true"></a>  <span class="dt">to   =</span> <span class="kw">as.Date</span>(<span class="st">&quot;2023-12-31&quot;</span>),</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true"></a>  <span class="dt">by   =</span> <span class="st">&quot;week&quot;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true"></a>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true"></a>weekly_complete &lt;-<span class="st"> </span><span class="kw">d4h_aggregate</span>(</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true"></a>  <span class="dt">data       =</span> dengue_filtered,</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true"></a>  <span class="dt">time_col   =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true"></a>  <span class="dt">space_col  =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true"></a>  <span class="dt">all_times  =</span> all_weeks,</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true"></a>  <span class="dt">all_spaces =</span> <span class="kw">c</span>(<span class="st">&quot;Lima&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>)</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true"></a>)</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true"></a><span class="co">#&gt; ✅ Aggregation completed successfully.</span></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true"></a><span class="co"># confirm zeros are present</span></span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true"></a><span class="kw">sum</span>(weekly_complete<span class="op">$</span>cases <span class="op">==</span><span class="st"> </span><span class="dv">0</span>)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true"></a><span class="co">#&gt; [1] 159</span></span></code></pre></div>
 <p>For more information about d4h_aggregate() and its parameters, see <code>?d4h_aggregate</code>.</p>
 <hr />
 </div>
@@ -888,70 +920,70 @@ h1.title {
 <li>name: the name you want the file to have If you omit <code>name</code>, the file name will automatically include a timestamp (current date and time).</li>
 <li>format: to indicate in what format the data should be saved. Supported formats are <code>&quot;csv&quot;</code>, <code>&quot;csv2&quot;</code>, <code>&quot;rds&quot;</code>, <code>&quot;xls&quot;</code>, <code>&quot;dbf&quot;</code>, and <code>&quot;json&quot;</code>.</li>
 </ul>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb30-1" title="1"><span class="co"># Save the weekly aggregation as a CSV for sharing</span></a>
-<a class="sourceLine" id="cb30-2" title="2"><span class="kw">d4h_save</span>(</a>
-<a class="sourceLine" id="cb30-3" title="3">  <span class="dt">data   =</span> weekly_complete,</a>
-<a class="sourceLine" id="cb30-4" title="4">  <span class="dt">name   =</span> <span class="st">&quot;dengue_weekly_2023&quot;</span></a>
-<a class="sourceLine" id="cb30-5" title="5">)</a>
-<a class="sourceLine" id="cb30-6" title="6"></a>
-<a class="sourceLine" id="cb30-7" title="7"><span class="co"># Save the cleaned individual-level data as RDS for fast reloading in R</span></a>
-<a class="sourceLine" id="cb30-8" title="8"><span class="kw">d4h_save</span>(</a>
-<a class="sourceLine" id="cb30-9" title="9">  <span class="dt">data   =</span> dengue_filtered,</a>
-<a class="sourceLine" id="cb30-10" title="10">  <span class="dt">name   =</span> <span class="st">&quot;dengue_analysis_clean&quot;</span>,</a>
-<a class="sourceLine" id="cb30-11" title="11">  <span class="dt">format =</span> <span class="st">&quot;rds&quot;</span></a>
-<a class="sourceLine" id="cb30-12" title="12">)</a>
-<a class="sourceLine" id="cb30-13" title="13"></a>
-<a class="sourceLine" id="cb30-14" title="14"><span class="co"># Save for teams that use Excel</span></a>
-<a class="sourceLine" id="cb30-15" title="15"><span class="kw">d4h_save</span>(</a>
-<a class="sourceLine" id="cb30-16" title="16">  <span class="dt">data   =</span> monthly_by_type,</a>
-<a class="sourceLine" id="cb30-17" title="17">  <span class="dt">name   =</span> <span class="st">&quot;dengue_monthly_by_type&quot;</span>,</a>
-<a class="sourceLine" id="cb30-18" title="18">  <span class="dt">format =</span> <span class="st">&quot;xls&quot;</span></a>
-<a class="sourceLine" id="cb30-19" title="19">)</a></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true"></a><span class="co"># Save the weekly aggregation as a CSV for sharing</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true"></a><span class="kw">d4h_save</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true"></a>  <span class="dt">data   =</span> weekly_complete,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true"></a>  <span class="dt">name   =</span> <span class="st">&quot;dengue_weekly_2023&quot;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true"></a>)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true"></a><span class="co"># Save the cleaned individual-level data as RDS for fast reloading in R</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true"></a><span class="kw">d4h_save</span>(</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true"></a>  <span class="dt">data   =</span> dengue_filtered,</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true"></a>  <span class="dt">name   =</span> <span class="st">&quot;dengue_analysis_clean&quot;</span>,</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true"></a>  <span class="dt">format =</span> <span class="st">&quot;rds&quot;</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true"></a>)</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true"></a></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true"></a><span class="co"># Save for teams that use Excel</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true"></a><span class="kw">d4h_save</span>(</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true"></a>  <span class="dt">data   =</span> monthly_by_type,</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true"></a>  <span class="dt">name   =</span> <span class="st">&quot;dengue_monthly_by_type&quot;</span>,</span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true"></a>  <span class="dt">format =</span> <span class="st">&quot;xls&quot;</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true"></a>)</span></code></pre></div>
 <p>For more information about d4h_save() and its parameters, see <code>?d4h_save</code>.</p>
 <hr />
 </div>
 <div id="putting-it-all-together" class="section level2">
 <h2>Putting it all together</h2>
 <p>Together, these five functions form a concise and readable data-processing pipeline. Using the base R pipe (<code>|&gt;</code>, available since R 4.1) the full workflow above can be written as:</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb31-1" title="1"><span class="kw">d4h_load</span>(csv_path)                <span class="op">|</span><span class="er">&gt;</span></a>
-<a class="sourceLine" id="cb31-2" title="2"><span class="st">  </span><span class="kw">d4h_clean</span>(</a>
-<a class="sourceLine" id="cb31-3" title="3">    <span class="dt">cols_to_remove     =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>),</a>
-<a class="sourceLine" id="cb31-4" title="4">    <span class="dt">rename_columns     =</span> <span class="kw">c</span>(</a>
-<a class="sourceLine" id="cb31-5" title="5">      <span class="dt">DATE_BRTHD        =</span> <span class="st">&quot;birthdate&quot;</span>,</a>
-<a class="sourceLine" id="cb31-6" title="6">      <span class="dt">DATE_INI          =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb31-7" title="7">      <span class="dt">NAME_GEO          =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb31-8" title="8">      <span class="dt">SEXO              =</span> <span class="st">&quot;sex&quot;</span>,</a>
-<a class="sourceLine" id="cb31-9" title="9">      <span class="dt">DENGUE_TYPE       =</span> <span class="st">&quot;dengue_type&quot;</span>,</a>
-<a class="sourceLine" id="cb31-10" title="10">      <span class="dt">HOSPITALISED      =</span> <span class="st">&quot;hospitalised&quot;</span>,</a>
-<a class="sourceLine" id="cb31-11" title="11">      <span class="dt">RESULT_LABORATORY =</span> <span class="st">&quot;lab_result&quot;</span>,</a>
-<a class="sourceLine" id="cb31-12" title="12">      <span class="dt">SEROTYPE          =</span> <span class="st">&quot;serotype&quot;</span></a>
-<a class="sourceLine" id="cb31-13" title="13">    ),</a>
-<a class="sourceLine" id="cb31-14" title="14">    <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>),</a>
-<a class="sourceLine" id="cb31-15" title="15">    <span class="dt">threshold_remove    =</span> <span class="dv">50</span>,</a>
-<a class="sourceLine" id="cb31-16" title="16">    <span class="dt">rename_categories   =</span> <span class="kw">list</span>(</a>
-<a class="sourceLine" id="cb31-17" title="17">      <span class="dt">sex               =</span> <span class="kw">c</span>(<span class="dt">M =</span> <span class="st">&quot;Male&quot;</span>,   <span class="dt">F =</span> <span class="st">&quot;Female&quot;</span>),</a>
-<a class="sourceLine" id="cb31-18" title="18">      <span class="dt">dengue_type       =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb31-19" title="19">                            <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</a>
-<a class="sourceLine" id="cb31-20" title="20">                            <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</a>
-<a class="sourceLine" id="cb31-21" title="21">      <span class="dt">hospitalised      =</span> <span class="kw">c</span>(<span class="dt">S =</span> <span class="st">&quot;Yes&quot;</span>,    <span class="dt">N =</span> <span class="st">&quot;No&quot;</span>)),</a>
-<a class="sourceLine" id="cb31-22" title="22">    <span class="dt">date_to_weekdate    =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb31-23" title="23">    <span class="dt">date_to_weeknumber  =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb31-24" title="24">    <span class="dt">date_to_monthdate   =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb31-25" title="25">    <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</a>
-<a class="sourceLine" id="cb31-26" title="26">    <span class="dt">date_to_yearnumber  =</span> <span class="st">&quot;onset_date&quot;</span></a>
-<a class="sourceLine" id="cb31-27" title="27">  )                                              <span class="op">|</span><span class="er">&gt;</span></a>
-<a class="sourceLine" id="cb31-28" title="28"><span class="st">  </span><span class="kw">d4h_filter</span>(</a>
-<a class="sourceLine" id="cb31-29" title="29">    <span class="dt">lab_result =</span> <span class="kw">list</span>(<span class="dt">include =</span> <span class="st">&quot;Positive&quot;</span>),</a>
-<a class="sourceLine" id="cb31-30" title="30">    <span class="dt">onset_date =</span> <span class="kw">list</span>(<span class="dt">during =</span> <span class="kw">as.Date</span>(<span class="kw">c</span>(<span class="st">&quot;2023-01-01&quot;</span>, <span class="st">&quot;2023-12-31&quot;</span>))),</a>
-<a class="sourceLine" id="cb31-31" title="31">    <span class="dt">region     =</span> <span class="kw">list</span>(<span class="dt">exclude =</span> <span class="st">&quot;Arendelle&quot;</span>)</a>
-<a class="sourceLine" id="cb31-32" title="32">  )                                              <span class="op">|</span><span class="er">&gt;</span></a>
-<a class="sourceLine" id="cb31-33" title="33"><span class="st">  </span><span class="kw">d4h_aggregate</span>(</a>
-<a class="sourceLine" id="cb31-34" title="34">    <span class="dt">time_col   =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</a>
-<a class="sourceLine" id="cb31-35" title="35">    <span class="dt">space_col  =</span> <span class="st">&quot;region&quot;</span>,</a>
-<a class="sourceLine" id="cb31-36" title="36">    <span class="dt">all_times  =</span> all_weeks,</a>
-<a class="sourceLine" id="cb31-37" title="37">    <span class="dt">all_spaces =</span> <span class="kw">c</span>(<span class="st">&quot;Lima&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>)</a>
-<a class="sourceLine" id="cb31-38" title="38">  )                                              <span class="op">|</span><span class="er">&gt;</span></a>
-<a class="sourceLine" id="cb31-39" title="39"><span class="st">  </span><span class="kw">d4h_save</span>(<span class="dt">name =</span> <span class="st">&quot;dengue_weekly_confirmed&quot;</span>, <span class="dt">format =</span> <span class="st">&quot;csv&quot;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true"></a><span class="kw">d4h_load</span>(csv_path)                <span class="op">|</span><span class="er">&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true"></a><span class="st">  </span><span class="kw">d4h_clean</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true"></a>    <span class="dt">cols_to_remove     =</span> <span class="kw">c</span>(<span class="st">&quot;CODE_GEO&quot;</span>, <span class="st">&quot;LOCALCOD&quot;</span>, <span class="st">&quot;NOTES&quot;</span>),</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true"></a>    <span class="dt">rename_columns     =</span> <span class="kw">c</span>(</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true"></a>      <span class="dt">DATE_BRTHD        =</span> <span class="st">&quot;birthdate&quot;</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true"></a>      <span class="dt">DATE_INI          =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true"></a>      <span class="dt">NAME_GEO          =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true"></a>      <span class="dt">SEXO              =</span> <span class="st">&quot;sex&quot;</span>,</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true"></a>      <span class="dt">DENGUE_TYPE       =</span> <span class="st">&quot;dengue_type&quot;</span>,</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true"></a>      <span class="dt">HOSPITALISED      =</span> <span class="st">&quot;hospitalised&quot;</span>,</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true"></a>      <span class="dt">RESULT_LABORATORY =</span> <span class="st">&quot;lab_result&quot;</span>,</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true"></a>      <span class="dt">SEROTYPE          =</span> <span class="st">&quot;serotype&quot;</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true"></a>    ),</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true"></a>    <span class="dt">remove_rows_missing =</span> <span class="kw">c</span>(<span class="st">&quot;onset_date&quot;</span>, <span class="st">&quot;region&quot;</span>),</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true"></a>    <span class="dt">threshold_remove    =</span> <span class="dv">50</span>,</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true"></a>    <span class="dt">rename_categories   =</span> <span class="kw">list</span>(</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true"></a>      <span class="dt">sex               =</span> <span class="kw">c</span>(<span class="dt">M =</span> <span class="st">&quot;Male&quot;</span>,   <span class="dt">F =</span> <span class="st">&quot;Female&quot;</span>),</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true"></a>      <span class="dt">dengue_type       =</span> <span class="kw">c</span>(<span class="st">&quot;1&quot;</span> =<span class="st"> &quot;Dengue without warning signs&quot;</span>,</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true"></a>                            <span class="st">&quot;2&quot;</span> =<span class="st"> &quot;Dengue with warning signs&quot;</span>,</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true"></a>                            <span class="st">&quot;3&quot;</span> =<span class="st"> &quot;Severe dengue&quot;</span>),</span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true"></a>      <span class="dt">hospitalised      =</span> <span class="kw">c</span>(<span class="dt">S =</span> <span class="st">&quot;Yes&quot;</span>,    <span class="dt">N =</span> <span class="st">&quot;No&quot;</span>)),</span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true"></a>    <span class="dt">date_to_weekdate    =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true"></a>    <span class="dt">date_to_weeknumber  =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true"></a>    <span class="dt">date_to_monthdate   =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true"></a>    <span class="dt">date_to_monthnumber =</span> <span class="st">&quot;onset_date&quot;</span>,</span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true"></a>    <span class="dt">date_to_yearnumber  =</span> <span class="st">&quot;onset_date&quot;</span></span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true"></a>  )                                              <span class="op">|</span><span class="er">&gt;</span></span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true"></a><span class="st">  </span><span class="kw">d4h_filter</span>(</span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true"></a>    <span class="dt">lab_result =</span> <span class="kw">list</span>(<span class="dt">include =</span> <span class="st">&quot;Positive&quot;</span>),</span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true"></a>    <span class="dt">onset_date =</span> <span class="kw">list</span>(<span class="dt">during =</span> <span class="kw">as.Date</span>(<span class="kw">c</span>(<span class="st">&quot;2023-01-01&quot;</span>, <span class="st">&quot;2023-12-31&quot;</span>))),</span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true"></a>    <span class="dt">region     =</span> <span class="kw">list</span>(<span class="dt">exclude =</span> <span class="st">&quot;Arendelle&quot;</span>)</span>
+<span id="cb31-32"><a href="#cb31-32" aria-hidden="true"></a>  )                                              <span class="op">|</span><span class="er">&gt;</span></span>
+<span id="cb31-33"><a href="#cb31-33" aria-hidden="true"></a><span class="st">  </span><span class="kw">d4h_aggregate</span>(</span>
+<span id="cb31-34"><a href="#cb31-34" aria-hidden="true"></a>    <span class="dt">time_col   =</span> <span class="st">&quot;onset_date_weekdate&quot;</span>,</span>
+<span id="cb31-35"><a href="#cb31-35" aria-hidden="true"></a>    <span class="dt">space_col  =</span> <span class="st">&quot;region&quot;</span>,</span>
+<span id="cb31-36"><a href="#cb31-36" aria-hidden="true"></a>    <span class="dt">all_times  =</span> all_weeks,</span>
+<span id="cb31-37"><a href="#cb31-37" aria-hidden="true"></a>    <span class="dt">all_spaces =</span> <span class="kw">c</span>(<span class="st">&quot;Lima&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>)</span>
+<span id="cb31-38"><a href="#cb31-38" aria-hidden="true"></a>  )                                              <span class="op">|</span><span class="er">&gt;</span></span>
+<span id="cb31-39"><a href="#cb31-39" aria-hidden="true"></a><span class="st">  </span><span class="kw">d4h_save</span>(<span class="dt">name =</span> <span class="st">&quot;dengue_weekly_confirmed&quot;</span>, <span class="dt">format =</span> <span class="st">&quot;csv&quot;</span>)</span></code></pre></div>
 <p>The workflow is concise and readable, making it easy to follow the process from data loading to final output. Each step is clearly defined and can be easily modified or extended as needed.</p>
 <p>Once you have executed the full workflow, you will have a cleaned, filtered, and aggregated dataset that is ready for analysis or reporting. We recommend the following next steps:</p>
 <ul>
